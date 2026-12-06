@@ -52,10 +52,10 @@
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 5px;
       margin-bottom: 16px;
-      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
     }
 
     .top-tabs {
@@ -70,10 +70,11 @@
       bottom: 0;
       left: 0;
       width: 25%;
-      background: var(--inner-bg);
+      background: linear-gradient(135deg, var(--inner-bg), var(--inner-tint));
       border: 1.5px solid var(--inner-border);
-      border-radius: 15px;
-      transition: transform 0.48s var(--spring), background 0.38s var(--smooth), border-color 0.38s var(--smooth);
+      border-radius: 17px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      transition: transform 0.52s var(--spring), background 0.4s var(--smooth), border-color 0.4s var(--smooth);
       pointer-events: none;
     }
 
@@ -82,36 +83,61 @@
       z-index: 1;
       background: transparent;
       border: none;
-      padding: 9px 6px;
-      font-size: 0.78rem;
+      padding: 10px 6px;
+      font-size: 0.79rem;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
-      transition: color 0.25s ease, transform 0.22s var(--spring);
+      transition: color 0.25s ease, transform 0.25s var(--spring);
+    }
+
+    .top-tab-btn:hover {
+      transform: translateY(-1px);
     }
 
     .top-tab-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.92);
     }
 
     .top-tab-btn.active {
       color: var(--inner-accent);
+      font-weight: 800;
+    }
+
+    /* Section & Bottom Panes with Smooth Entrance */
+    .section-pane, .bottom-pane {
+      display: none;
+    }
+    .section-pane.active, .bottom-pane.active {
+      display: block;
+      animation: paneGlide 0.48s var(--spring);
+    }
+
+    @keyframes paneGlide {
+      0% {
+        opacity: 0;
+        transform: translateX(18px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
     }
 
     /* Clean White Outer Card */
     .white-card {
       background: var(--page-bg);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
-      animation: cardGlideIn 0.42s var(--spring);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+      transition: transform 0.35s var(--spring), box-shadow 0.35s var(--smooth);
     }
 
-    @keyframes cardGlideIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .white-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
     }
 
     .card-top {
@@ -122,7 +148,7 @@
     }
 
     .card-title {
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--ink);
     }
@@ -130,40 +156,46 @@
     .badge-chip {
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: var(--inner-bg);
       color: var(--inner-accent);
       border: 1px solid var(--inner-border);
-      transition: all 0.35s var(--smooth);
+      animation: gentleFloat 3s ease-in-out infinite;
+      transition: all 0.38s var(--smooth);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
     }
 
     /* Filled Colored Inner Box */
     .colored-inner-box {
-      background: linear-gradient(160deg, var(--inner-bg) 0%, var(--inner-tint) 100%);
+      background: linear-gradient(155deg, var(--inner-bg) 0%, var(--inner-tint) 100%);
       border: 1.5px solid var(--inner-border);
-      border-radius: 20px;
-      padding: 15px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 6px 18px rgba(15, 23, 42, 0.04);
-      transition: background 0.45s var(--smooth), border-color 0.45s var(--smooth);
-      animation: boxPop 0.4s var(--spring);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 20px rgba(15, 23, 42, 0.05);
+      transition: background 0.48s var(--smooth), border-color 0.48s var(--smooth), transform 0.38s var(--spring);
+      animation: boxSpringIn 0.48s var(--spring);
     }
 
-    @keyframes boxPop {
-      from { opacity: 0.7; transform: scale(0.975); }
-      to { opacity: 1; transform: scale(1); }
+    @keyframes boxSpringIn {
+      0% { opacity: 0.5; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    /* Animated Legend Bar */
+    /* Animated Legend Strip */
     .legend-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      margin-bottom: 12px;
-      padding: 9px 11px;
-      border-radius: 15px;
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      margin-bottom: 13px;
+      padding: 10px 11px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.96);
     }
 
     .legend-chip {
@@ -174,16 +206,31 @@
       font-weight: 700;
       color: var(--ink);
       background: #FFFFFF;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       cursor: pointer;
-      transition: transform 0.25s var(--spring), border-color 0.25s ease;
+      animation: chipBob 3.2s ease-in-out infinite;
+      transition: transform 0.28s var(--spring), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .legend-chip:nth-child(2) { animation-delay: 0.25s; }
+    .legend-chip:nth-child(3) { animation-delay: 0.5s; }
+    .legend-chip:nth-child(4) { animation-delay: 0.75s; }
+
+    @keyframes chipBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
     }
 
     .legend-chip:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px) scale(1.04);
       border-color: var(--inner-accent);
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.09);
+    }
+
+    .legend-chip:active {
+      transform: scale(0.93);
     }
 
     .legend-dot {
@@ -191,68 +238,80 @@
       height: 9px;
       border-radius: 50%;
       flex-shrink: 0;
-      animation: dotPulse 2.2s ease-in-out infinite;
+      animation: dotPulse 1.9s ease-in-out infinite;
     }
-
-    .legend-chip:nth-child(2) .legend-dot { animation-delay: 0.35s; }
-    .legend-chip:nth-child(3) .legend-dot { animation-delay: 0.7s; }
 
     @keyframes dotPulse {
-      0%, 100% { transform: scale(1); opacity: 0.95; }
-      50% { transform: scale(1.35); opacity: 0.65; }
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.42); opacity: 0.6; }
     }
 
-    .section-pane, .bottom-pane { display: none; }
-    .section-pane.active, .bottom-pane.active { display: block; }
-
+    /* Buttons & Inputs */
     button.action-btn {
       background: var(--inner-accent);
       color: #FFFFFF;
       border: none;
-      border-radius: 14px;
-      padding: 10px 14px;
+      border-radius: 15px;
+      padding: 10px 15px;
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.22s var(--spring), filter 0.2s, background 0.35s ease;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14);
+      transition: transform 0.28s var(--spring), filter 0.2s, background 0.38s ease;
     }
 
-    button.action-btn:active { transform: scale(0.93); }
+    button.action-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    button.action-btn:active {
+      transform: scale(0.92);
+    }
 
     button.ghost-btn {
       background: #FFFFFF;
       color: var(--ink);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
+      border-radius: 15px;
+      padding: 10px 15px;
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.22s var(--spring), background 0.2s;
+      transition: transform 0.28s var(--spring), background 0.2s;
     }
 
-    button.ghost-btn:active { transform: scale(0.93); }
+    button.ghost-btn:hover {
+      transform: translateY(-2px);
+      background: #F8FAFC;
+    }
+
+    button.ghost-btn:active {
+      transform: scale(0.92);
+    }
 
     input, select, textarea {
       width: 100%;
       background: #FFFFFF;
       color: var(--ink);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 10px 12px;
       font-size: 0.88rem;
       margin-bottom: 10px;
       outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
     }
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--inner-accent);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.07);
     }
 
     .progress-track {
-      height: 11px;
+      height: 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(15, 23, 42, 0.08);
       overflow: hidden;
       margin-top: 6px;
@@ -262,7 +321,7 @@
       height: 100%;
       border-radius: 999px;
       background: var(--inner-accent);
-      transition: width 0.6s var(--spring), background 0.35s ease;
+      transition: width 0.7s var(--spring), background 0.38s ease;
     }
 
     .stat-row {
@@ -271,28 +330,44 @@
       align-items: center;
       background: rgba(255, 255, 255, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.98);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 10px 12px;
       margin-bottom: 8px;
       font-size: 0.85rem;
+      transition: transform 0.25s var(--spring), box-shadow 0.25s ease;
+    }
+
+    .stat-row:hover {
+      transform: translateX(3px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
 
     .clock-readout {
-      font-size: 2.35rem;
+      font-size: 2.4rem;
       font-weight: 800;
       text-align: center;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
-      background: rgba(255, 255, 255, 0.84);
-      border-radius: 16px;
-      padding: 10px;
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: 18px;
+      padding: 11px;
       margin: 4px 0 10px;
+      transition: transform 0.3s var(--spring), box-shadow 0.3s ease;
+    }
+
+    .clock-readout.ticking {
+      animation: timerGlow 1.6s ease-in-out infinite;
+    }
+
+    @keyframes timerGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(180, 83, 9, 0); transform: scale(1); }
+      50% { box-shadow: 0 0 18px rgba(180, 83, 9, 0.22); transform: scale(1.015); }
     }
 
     .sub-card-box {
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 17px;
       padding: 12px;
       margin-top: 10px;
     }
@@ -321,7 +396,7 @@
     .bottom-btn {
       background: transparent;
       border: none;
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 7px 4px;
       display: flex;
       flex-direction: column;
@@ -331,14 +406,25 @@
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.28s var(--spring);
+      transition: all 0.32s var(--spring);
     }
 
-    .bottom-btn .ico { font-size: 1.12rem; transition: transform 0.28s var(--spring); }
-    .bottom-btn.active { background: var(--inner-bg); color: var(--inner-accent); font-weight: 800; }
-    .bottom-btn.active .ico { transform: translateY(-2px) scale(1.12); }
+    .bottom-btn .ico {
+      font-size: 1.14rem;
+      transition: transform 0.34s var(--spring);
+    }
 
-    /* Ringing Alarm Banner */
+    .bottom-btn.active {
+      background: var(--inner-bg);
+      color: var(--inner-accent);
+      font-weight: 800;
+    }
+
+    .bottom-btn.active .ico {
+      transform: translateY(-3px) scale(1.15);
+    }
+
+    /* Ringing Alarm Overlay */
     .ring-alert {
       display: none;
       position: fixed;
@@ -346,7 +432,7 @@
       z-index: 100;
       background: #0F172A;
       color: #FFFFFF;
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 24px;
       flex-direction: column;
       align-items: center;
@@ -354,7 +440,7 @@
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .ring-alert.show { display: flex; }
+    .ring-alert.show { display: flex; animation: paneGlide 0.4s var(--spring); }
   </style>
 </head>
 <body>
@@ -365,10 +451,10 @@
   <div class="top-bar-wrap">
     <div class="top-tabs">
       <div class="top-indicator" id="topIndicator"></div>
-      <button class="top-tab-btn active" id="topBtn0" onclick="selectTopSection(0)">Study</button>
-      <button class="top-tab-btn" id="topBtn1" onclick="selectTopSection(1)">Athlete</button>
-      <button class="top-tab-btn" id="topBtn2" onclick="selectTopSection(2)">Timer</button>
-      <button class="top-tab-btn" id="topBtn3" onclick="selectTopSection(3)">Goals</button>
+      <button type="button" class="top-tab-btn active" id="topBtn0" onclick="selectTopSection(0)">Study</button>
+      <button type="button" class="top-tab-btn" id="topBtn1" onclick="selectTopSection(1)">Athlete</button>
+      <button type="button" class="top-tab-btn" id="topBtn2" onclick="selectTopSection(2)">Timer</button>
+      <button type="button" class="top-tab-btn" id="topBtn3" onclick="selectTopSection(3)">Goals</button>
     </div>
   </div>
 
@@ -382,7 +468,7 @@
           <span class="card-title">Study & Subject Progress</span>
           <span class="badge-chip">Indigo Fill</span>
         </div>
-        <div class="colored-inner-box">
+        <div class="colored-inner-box" id="box0">
           <div class="legend-strip">
             <span class="legend-chip" onclick="pickSubjectIndex(0)"><span class="legend-dot" style="background:#4338CA;"></span>IOQM Math</span>
             <span class="legend-chip" onclick="pickSubjectIndex(1)"><span class="legend-dot" style="background:#0EA5E9;"></span>Science</span>
@@ -403,7 +489,7 @@
               <option value="72">English & Hindi — 72%</option>
               <option value="65">Social Science — 65%</option>
             </select>
-            <button class="action-btn" onclick="bumpStudy(5)">+5%</button>
+            <button type="button" class="action-btn" onclick="bumpStudy(5)">+5%</button>
           </div>
           <div class="sub-card-box">
             <div class="stat-row" style="margin-bottom:6px;"><span>Active Focus Topic</span><strong>Number Theory & Algebra</strong></div>
@@ -420,7 +506,7 @@
           <span class="card-title">Athlete & Veg Diet</span>
           <span class="badge-chip">Emerald Fill</span>
         </div>
-        <div class="colored-inner-box">
+        <div class="colored-inner-box" id="box1">
           <div class="legend-strip">
             <span class="legend-chip" onclick="logQuickWorkout()"><span class="legend-dot" style="background:#059669;"></span>Push-ups / Core</span>
             <span class="legend-chip" onclick="logQuickMeal()"><span class="legend-dot" style="background:#D97706;"></span>Sprouts & Chapatis</span>
@@ -439,8 +525,8 @@
             <strong id="drillScore">30m • 20 Made</strong>
           </div>
           <div style="display:flex;gap:8px;margin-top:10px;">
-            <button class="action-btn" style="flex:1;" onclick="logQuickWorkout()">+10 Workout Reps</button>
-            <button class="ghost-btn" style="flex:1;" onclick="logQuickMeal()">+1 Meal Logged</button>
+            <button type="button" class="action-btn" style="flex:1;" onclick="logQuickWorkout()">+10 Workout Reps</button>
+            <button type="button" class="ghost-btn" style="flex:1;" onclick="logQuickMeal()">+1 Meal Logged</button>
           </div>
         </div>
       </div>
@@ -453,7 +539,7 @@
           <span class="card-title">Custom Timer & Exam Alarm</span>
           <span class="badge-chip">Amber Fill</span>
         </div>
-        <div class="colored-inner-box">
+        <div class="colored-inner-box" id="box2">
           <div class="legend-strip">
             <span class="legend-chip" onclick="applyCustomMinutes(180)"><span class="legend-dot" style="background:#D97706;"></span>180m Exam</span>
             <span class="legend-chip" onclick="applyCustomMinutes(60)"><span class="legend-dot" style="background:#EA580C;"></span>60m Session</span>
@@ -462,25 +548,23 @@
 
           <div class="clock-readout" id="timerDisplay">60:00</div>
 
-          <!-- User-Editable Custom Minutes Field -->
           <div style="display:flex;gap:8px;align-items:center;">
             <input type="number" id="customMinutesInput" min="1" max="999" value="60" placeholder="Enter minutes..." style="margin:0;flex:1;" />
-            <button class="action-btn" onclick="setFromInput()">Set Mins</button>
+            <button type="button" class="action-btn" onclick="setFromInput()">Set Mins</button>
           </div>
 
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-            <button class="action-btn" style="flex:1;" onclick="toggleTimer()" id="startPauseBtn">Start</button>
-            <button class="ghost-btn" style="flex:1;" onclick="resetCustomTimer()">Reset</button>
-            <button class="ghost-btn" onclick="beepNow()">🔔 Sound</button>
+            <button type="button" class="action-btn" style="flex:1;" onclick="toggleTimer()" id="startPauseBtn">Start</button>
+            <button type="button" class="ghost-btn" style="flex:1;" onclick="resetCustomTimer()">Reset</button>
+            <button type="button" class="ghost-btn" onclick="beepNow()">🔔 Sound</button>
           </div>
 
-          <!-- Dedicated Exam Alarm Section -->
           <div class="sub-card-box">
             <div style="font-size:0.84rem;font-weight:800;margin-bottom:8px;">Exam Alarm</div>
             <div style="display:flex;gap:8px;">
               <input type="time" id="examAlarmTime" value="09:00" style="margin:0;flex:1;" />
               <input type="text" id="examAlarmLabel" value="Exam Alert" placeholder="Exam name..." style="margin:0;flex:1.3;" />
-              <button class="action-btn" onclick="saveExamAlarm()">Set Alarm</button>
+              <button type="button" class="action-btn" onclick="saveExamAlarm()">Set Alarm</button>
             </div>
             <div id="examAlarmList" style="margin-top:8px;"></div>
           </div>
@@ -495,7 +579,7 @@
           <span class="card-title">Exam & Goal Marks</span>
           <span class="badge-chip">Rose Fill</span>
         </div>
-        <div class="colored-inner-box">
+        <div class="colored-inner-box" id="box3">
           <div class="legend-strip">
             <span class="legend-chip"><span class="legend-dot" style="background:#E11D48;"></span>Exam Date</span>
             <span class="legend-chip"><span class="legend-dot" style="background:#059669;"></span>Target Mark</span>
@@ -504,7 +588,7 @@
           <input type="date" id="goalDateInput" />
           <div style="display:flex;gap:8px;">
             <input type="text" id="goalTextInput" placeholder="Enter target or exam date..." style="margin:0;flex:1;" />
-            <button class="action-btn" onclick="saveGoal()">Add</button>
+            <button type="button" class="action-btn" onclick="saveGoal()">Add</button>
           </div>
           <div id="goalList" style="margin-top:10px;"></div>
         </div>
@@ -528,7 +612,7 @@
         <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:6px;">Gemini API Key</label>
         <div style="display:flex;gap:8px;">
           <input type="password" id="apiKeyInput" placeholder="Paste AIza... key" style="margin:0;flex:1;" />
-          <button class="action-btn" onclick="saveKey()">Save</button>
+          <button type="button" class="action-btn" onclick="saveKey()">Save</button>
         </div>
         <p id="keyStatus" style="font-size:0.78rem;color:var(--muted);margin-top:8px;">Saved locally in browser storage.</p>
       </div>
@@ -545,177 +629,4 @@
       <div class="colored-inner-box">
         <div class="legend-strip">
           <span class="legend-chip"><span class="legend-dot" style="background:#4338CA;"></span>Concept Help</span>
-          <span class="legend-chip"><span class="legend-dot" style="background:#059669;"></span>Workout Tips</span>
-        </div>
-        <textarea rows="2" id="coachPrompt" placeholder="Ask a study question or drill tip..."></textarea>
-        <button class="action-btn" onclick="runCoach()" id="coachBtn" style="width:100%;">Ask Coach</button>
-        <div id="coachReply" style="margin-top:10px;font-size:0.85rem;line-height:1.5;white-space:pre-wrap;"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- BOTTOM MODE D: PLAN -->
-  <div id="bottomPane3" class="bottom-pane">
-    <div class="white-card">
-      <div class="card-top">
-        <span class="card-title">Daily Plan</span>
-        <span class="badge-chip">Routine</span>
-      </div>
-      <div class="colored-inner-box">
-        <div class="legend-strip">
-          <span class="legend-chip"><span class="legend-dot" style="background:#059669;"></span>Sprouts & Chapatis</span>
-          <span class="legend-chip"><span class="legend-dot" style="background:#D97706;"></span>Timed Study</span>
-        </div>
-        <div class="stat-row"><span>Morning</span><strong>Sprouts + Study</strong></div>
-        <div class="stat-row"><span>10:30 AM</span><strong>2 Chapatis</strong></div>
-        <div class="stat-row"><span>1:45 PM</span><strong>2 Chapatis + Chaas</strong></div>
-        <div class="stat-row"><span>Evening & Night</span><strong>Sprouts + 2 Chapatis</strong></div>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<!-- Ringing Alarm Modal -->
-<div class="ring-alert" id="ringAlert">
-  <div style="font-size:2.4rem;margin-bottom:10px;">⏰</div>
-  <h2 id="ringAlertText" style="font-size:1.4rem;margin-bottom:8px;">Exam Alarm</h2>
-  <p style="color:#CBD5E1;margin-bottom:20px;">Tap to stop alarm</p>
-  <button class="action-btn" onclick="dismissAlarm()">Stop Alarm</button>
-</div>
-
-<!-- 4 BOTTOM TABS -->
-<nav class="bottom-dock">
-  <div class="bottom-grid">
-    <button class="bottom-btn active" id="bBtn0" onclick="selectBottomTab(0)">
-      <span class="ico">🏠</span>
-      <span>Home</span>
-    </button>
-    <button class="bottom-btn" id="bBtn1" onclick="selectBottomTab(1)">
-      <span class="ico">⚙️</span>
-      <span>Settings</span>
-    </button>
-    <button class="bottom-btn" id="bBtn2" onclick="selectBottomTab(2)">
-      <span class="ico">🎯</span>
-      <span>Coach</span>
-    </button>
-    <button class="bottom-btn" id="bBtn3" onclick="selectBottomTab(3)">
-      <span class="ico">📋</span>
-      <span>Plan</span>
-    </button>
-  </div>
-</nav>
-
-<script>
-  const innerPalettes = [
-    { bg: '#E0E7FF', tint: '#C7D2FE', border: '#818CF8', accent: '#4338CA' },
-    { bg: '#D1FAE5', tint: '#A7F3D0', border: '#34D399', accent: '#047857' },
-    { bg: '#FEF3C7', tint: '#FDE68A', border: '#FBBF24', accent: '#B45309' },
-    { bg: '#FFE4E6', tint: '#FECDD3', border: '#FB7185', accent: '#BE123C' }
-  ];
-
-  function selectTopSection(idx) {
-    const p = innerPalettes[idx];
-    const root = document.documentElement.style;
-    root.setProperty('--inner-bg', p.bg);
-    root.setProperty('--inner-tint', p.tint);
-    root.setProperty('--inner-border', p.border);
-    root.setProperty('--inner-accent', p.accent);
-
-    document.getElementById('topIndicator').style.transform = `translateX(${idx * 100}\%)`; document.querySelectorAll('.top-tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx)); document.querySelectorAll('.section-pane').forEach((s, i) => s.classList.toggle('active', i === idx)); selectBottomTab(0); }  function selectBottomTab(idx) { document.querySelectorAll('.bottom-btn').forEach((b, i) => b.classList.toggle('active', i === idx)); document.querySelectorAll('.bottom-pane').forEach((p, i) => p.classList.toggle('active', i === idx)); }  // Study function syncStudyBar() { const sel = document.getElementById('studyPicker'); const pct = Number(sel.value); const label = sel.selectedOptions[0].text.split('—')[0].trim(); document.getElementById('studySubjName').textContent = label; document.getElementById('studyPctText').textContent = `${pct}%`;
-    document.getElementById('studyBar').style.width = `${pct}\%`; } function pickSubjectIndex(i) { const sel = document.getElementById('studyPicker'); sel.selectedIndex = i; syncStudyBar(); } function bumpStudy(delta) { const sel = document.getElementById('studyPicker'); const next = Math.max(0, Math.min(100, Number(sel.value) + delta)); sel.value = String(next); const opt = sel.selectedOptions[0]; const baseName = opt.text.split('—')[0].trim(); opt.text = `${baseName} — ${next}\%`; syncStudyBar(); }  // Athlete & Diet let reps = [20, 15, 10]; let mealsDone = 3; let madeShots = 20; function logQuickWorkout() { reps[0] += 10; madeShots += 5; document.getElementById('workoutScore').textContent = `${reps[0]} / ${reps[1]} /${reps[2]}`;
-    document.getElementById('drillScore').textContent = `30m • ${madeShots} Made`; } function logQuickMeal() { mealsDone = mealsDone >= 5 ? 0 : mealsDone + 1; document.getElementById('mealScore').textContent = `${mealsDone} / 5 Done`;
-  }
-
-  // Custom Timer (User sets any minutes)
-  let customMins = 60;
-  let secs = customMins * 60;
-  let timerRef = null;
-
-  function drawTimer() {
-    const m = String(Math.floor(secs / 60)).padStart(2, '0');
-    const s = String(secs % 60).padStart(2, '0');
-    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
-  }
-  function applyCustomMinutes(mins) {
-    const clean = Math.max(1, Math.min(999, Number(mins) || 1));
-    clearInterval(timerRef);
-    timerRef = null;
-    document.getElementById('startPauseBtn').textContent = 'Start';
-    customMins = clean;
-    document.getElementById('customMinutesInput').value = clean;
-    secs = clean * 60;
-    drawTimer();
-  }
-  function setFromInput() {
-    applyCustomMinutes(document.getElementById('customMinutesInput').value);
-  }
-  function resetCustomTimer() {
-    applyCustomMinutes(customMins);
-  }
-  function toggleTimer() {
-    const btn = document.getElementById('startPauseBtn');
-    if (timerRef) {
-      clearInterval(timerRef);
-      timerRef = null;
-      btn.textContent = 'Start';
-    } else {
-      btn.textContent = 'Pause';
-      timerRef = setInterval(() => {
-        if (secs > 0) {
-          secs--;
-          drawTimer();
-        } else {
-          clearInterval(timerRef);
-          timerRef = null;
-          btn.textContent = 'Start';
-          showRinging('Custom Timer Finished!');
-        }
-      }, 1000);
-    }
-  }
-
-  // Sound + Ringing Alert + Exam Alarms
-  let alarmInterval = null;
-  function beepNow() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.frequency.value = 880;
-      g.gain.setValueAtTime(0.22, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-      osc.connect(g);
-      g.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.36);
-    } catch (e) {}
-  }
-  function showRinging(msg) {
-    document.getElementById('ringAlertText').textContent = msg;
-    document.getElementById('ringAlert').classList.add('show');
-    beepNow();
-    if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
-    clearInterval(alarmInterval);
-    alarmInterval = setInterval(() => {
-      beepNow();
-      if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
-    }, 1800);
-  }
-  function dismissAlarm() {
-    clearInterval(alarmInterval);
-    document.getElementById('ringAlert').classList.remove('show');
-  }
-
-  let examAlarms = JSON.parse(localStorage.getItem('pl_exam_alarms') || JSON.stringify([
-    { time: '09:00', label: 'IOQM / Exam Alert', on: true }
-  ]));
-  let lastRingMin = '';
-
-  function renderExamAlarms() {
-    const box = document.getElementById('examAlarmList');
-    box.innerHTML = examAlarms.map((a, i) => `
-      <div class="stat-row" style="margin-bottom:6px;">
-        <span><strong>${a.time}</strong> —${a.label}</span>
-        <div style="display:flex;gap:6px;">
-          <button class="action-btn" style="padding
+          <span class="legend-chip"><span class="legend-dot" style="background:#059669;"></span>Workout
