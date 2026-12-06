@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prolife-os-v11';
+const CACHE_NAME = 'prolife-os-v12';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
