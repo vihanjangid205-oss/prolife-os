@@ -3,23 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#F8FAFC" />
-  <title>ProLife OS • Legend</title>
+  <meta name="theme-color" content="#F5F1EA" />
+  <title>ProLife OS • Natural Glass</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --glass-white: rgba(255, 255, 255, 0.64);
-      --glass-heavy: rgba(255, 255, 255, 0.84);
-      --glass-edge: rgba(255, 255, 255, 0.92);
-      --border-soft: rgba(15, 23, 42, 0.09);
-      --ink: #0F172A;
-      --muted: #475569;
+      /* Wispr Flow–Inspired Warm Natural Canvas & Deep Liquid Glass */
+      --canvas: #F5F1EA;
+      --glass-surface: rgba(255, 253, 249, 0.62);
+      --glass-strong: rgba(255, 253, 249, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.90);
+      --hairline: rgba(34, 42, 36, 0.09);
 
-      /* Color-Shifting Inner Box Variables */
-      --inner-bg: rgba(224, 231, 255, 0.78);
-      --inner-tint: rgba(199, 210, 254, 0.82);
-      --inner-border: rgba(99, 102, 241, 0.42);
-      --inner-accent: #4338CA;
+      --ink: #1B201C;
+      --ink-soft: #566058;
+      --ink-faint: #7E8780;
+
+      /* Dynamic Natural Inner Box Variables (Shift per Top Section) */
+      --inner-bg: rgba(226, 236, 230, 0.72);
+      --inner-tint: rgba(208, 224, 215, 0.76);
+      --inner-border: rgba(45, 90, 67, 0.28);
+      --inner-accent: #2D5A43;
+      --inner-accent-soft: rgba(45, 90, 67, 0.12);
 
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -29,86 +34,185 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background:
-        radial-gradient(circle at 12% 8%, rgba(199, 210, 254, 0.55), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(167, 243, 208, 0.45), transparent 44%),
-        radial-gradient(circle at 50% 92%, rgba(254, 215, 170, 0.45), transparent 48%),
-        #F8FAFC;
+      background: var(--canvas);
       color: var(--ink);
       min-height: 100vh;
-      padding: 14px 16px 104px;
       overflow-x: hidden;
+      padding: 16px 16px 104px;
+      position: relative;
     }
 
-    .app-shell {
-      max-width: 600px;
+    /* Soft Organic Ambient Washes (Visible Through Deep Liquid Glass) */
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .wash {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.55;
+      animation: organicDrift 18s ease-in-out infinite alternate;
+    }
+    .wash-1 { width: 380px; height: 380px; background: #C8DDD0; top: -110px; left: -90px; }
+    .wash-2 { width: 340px; height: 340px; background: #EED9C4; top: 18%; right: -100px; animation-delay: -6s; }
+    .wash-3 { width: 320px; height: 320px; background: #D7E2E5; bottom: -80px; left: 25%; animation-delay: -11s; }
+
+    @keyframes organicDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, 22px) scale(1.08); }
+    }
+
+    /* Responsive Desktop 2-Column Workspace + Mobile Single Column */
+    .workspace {
+      max-width: 1080px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
     }
 
-    /* Deep Liquid Glass Greeting Banner */
-    .greeting-card {
-      background: var(--glass-white);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
-      border: 1.5px solid var(--glass-edge);
-      border-radius: 24px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
+    @media (min-width: 920px) {
+      body { padding: 24px 28px 40px; }
+      .workspace {
+        grid-template-columns: minmax(0, 1.35fr) 360px;
+      }
+      .mobile-only-btn { display: none !important; }
+      .bottom-dock { display: none !important; }
+      .sidebar-backdrop { display: none !important; }
+      .ai-sidebar {
+        position: sticky !important;
+        top: 24px !important;
+        right: auto !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        max-height: calc(100vh - 48px) !important;
+        border-radius: 28px !important;
+        border: 1.5px solid var(--glass-border) !important;
+        box-shadow: 0 18px 40px rgba(27, 32, 28, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      }
+      .sidebar-close-btn { display: none !important; }
+    }
+
+    /* Deep Liquid Glass Mixin Style */
+    .liquid-panel {
+      background: var(--glass-surface);
+      backdrop-filter: blur(28px) saturate(155%);
+      -webkit-backdrop-filter: blur(28px) saturate(155%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 26px;
+      box-shadow:
+        0 14px 34px rgba(27, 32, 28, 0.06),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(120, 110, 95, 0.06);
+    }
+
+    /* Top Greeting Header (Editorial Wispr-Style Clarity) */
+    .greeting-bar {
+      padding: 16px 20px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      animation: legendIn 0.5s var(--spring);
+      gap: 12px;
+      animation: smoothRise 0.55s var(--smooth);
     }
 
-    .greet-sub {
-      font-size: 0.73rem;
+    .greet-eyebrow {
+      font-size: 0.72rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
       color: var(--inner-accent);
-      letter-spacing: 0.2px;
+      transition: color 0.35s ease;
     }
 
-    .greet-title {
-      font-size: 1.18rem;
-      font-weight: 800;
+    .greet-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.48rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
       color: var(--ink);
-      margin-top: 1px;
+      margin-top: 2px;
+      line-height: 1.2;
     }
 
-    .drawer-trigger {
-      background: var(--glass-heavy);
-      backdrop-filter: blur(18px);
-      border: 1.5px solid var(--glass-edge);
-      color: var(--ink);
-      border-radius: 16px;
-      padding: 9px 13px;
+    .greet-note {
       font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
-      transition: transform 0.28s var(--spring), background 0.2s;
+      color: var(--ink-soft);
+      margin-top: 3px;
     }
-    .drawer-trigger:active { transform: scale(0.92); }
 
-    /* Top Section Switcher */
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .pill-icon-btn {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(27, 32, 28, 0.05);
+      transition: transform 0.25s var(--spring), background 0.2s, border-color 0.2s;
+    }
+    .pill-icon-btn:hover { background: #FFFFFF; transform: translateY(-1px); }
+    .pill-icon-btn:active { transform: scale(0.94); }
+
+    /* Desktop Secondary Switcher (Home / Plan / Settings) */
+    .desktop-nav-strip {
+      display: none;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 920px) {
+      .desktop-nav-strip { display: flex; }
+    }
+    .desktop-nav-pill {
+      background: var(--glass-surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s var(--spring);
+    }
+    .desktop-nav-pill.active {
+      background: var(--inner-accent);
+      color: #FAF8F5;
+      border-color: transparent;
+    }
+
+    /* Sticky Top Section Switcher */
     .top-bar-wrap {
       position: sticky;
       top: 10px;
-      z-index: 45;
-      background: var(--glass-heavy);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
-      border: 1.5px solid var(--glass-edge);
-      border-radius: 22px;
+      z-index: 40;
       padding: 5px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+      margin-bottom: 16px;
+      border-radius: 22px;
     }
 
     .top-tabs {
@@ -126,7 +230,8 @@
       background: var(--inner-tint);
       border: 1.5px solid var(--inner-border);
       border-radius: 17px;
-      transition: transform 0.5s var(--spring), background 0.38s var(--smooth), border-color 0.38s var(--smooth);
+      box-shadow: 0 4px 12px rgba(27, 32, 28, 0.06);
+      transition: transform 0.48s var(--spring), background 0.4s var(--smooth), border-color 0.4s var(--smooth);
       pointer-events: none;
     }
 
@@ -136,46 +241,45 @@
       background: transparent;
       border: none;
       padding: 10px 6px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--ink-soft);
       cursor: pointer;
-      transition: color 0.25s ease, transform 0.25s var(--spring);
+      transition: color 0.25s ease, transform 0.22s var(--spring);
     }
-    .top-tab-btn:active { transform: scale(0.92); }
+    .top-tab-btn:active { transform: scale(0.94); }
     .top-tab-btn.active { color: var(--inner-accent); font-weight: 800; }
 
-    .section-pane, .bottom-pane { display: none; }
-    .section-pane.is-open, .bottom-pane.is-open { display: block; }
+    /* Visibility Control */
+    .section-pane, .mode-pane { display: none; }
+    .section-pane.is-open, .mode-pane.is-open { display: block; }
 
-    .motion-in {
-      animation: motionSlide 0.48s var(--spring);
-    }
-    @keyframes motionSlide {
-      0% { opacity: 0.2; transform: translateY(14px) scale(0.98); }
+    .motion-in { animation: smoothRise 0.46s var(--spring); }
+    @keyframes smoothRise {
+      0% { opacity: 0; transform: translateY(12px) scale(0.985); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Translucent Liquid Glass Outer Card */
-    .liquid-card {
-      background: var(--glass-white);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
-      border: 1.5px solid var(--glass-edge);
-      border-radius: 26px;
+    /* Outer Liquid Card + Color-Shifting Natural Inner Box */
+    .content-card {
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      transition: transform 0.32s var(--spring);
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
+      gap: 10px;
     }
-    .card-title { font-size: 1.04rem; font-weight: 800; color: var(--ink); }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+    }
 
     .badge-chip {
       font-size: 0.72rem;
@@ -185,37 +289,30 @@
       background: var(--inner-bg);
       color: var(--inner-accent);
       border: 1px solid var(--inner-border);
-      animation: badgeFloat 3s ease-in-out infinite;
       transition: all 0.35s var(--smooth);
     }
-    @keyframes badgeFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
-    }
 
-    /* Color-Shifting Inner Box */
     .colored-inner-box {
-      background: linear-gradient(155deg, var(--inner-bg) 0%, var(--inner-tint) 100%);
+      background: linear-gradient(160deg, var(--inner-bg) 0%, var(--inner-tint) 100%);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1.5px solid var(--inner-border);
-      border-radius: 22px;
+      border-radius: 21px;
       padding: 16px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 8px 20px rgba(15, 23, 42, 0.05);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 6px 18px rgba(27, 32, 28, 0.04);
       transition: background 0.45s var(--smooth), border-color 0.45s var(--smooth);
     }
 
-    /* Animated Legend Strip */
+    /* Animated Legend Bar */
     .legend-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      margin-bottom: 13px;
-      padding: 10px 11px;
+      margin-bottom: 14px;
+      padding: 9px 10px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 253, 249, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.92);
     }
 
     .legend-chip {
@@ -225,128 +322,89 @@
       font-size: 0.74rem;
       font-weight: 700;
       color: var(--ink);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--hairline);
       cursor: pointer;
-      animation: chipWave 3.2s ease-in-out infinite;
-      transition: transform 0.25s var(--spring), border-color 0.25s ease;
+      transition: transform 0.25s var(--spring), border-color 0.2s, box-shadow 0.2s;
     }
-    .legend-chip:nth-child(2) { animation-delay: 0.25s; }
-    .legend-chip:nth-child(3) { animation-delay: 0.5s; }
-    .legend-chip:nth-child(4) { animation-delay: 0.75s; }
-
-    @keyframes chipWave {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2.5px); }
+    .legend-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--inner-accent);
+      box-shadow: 0 4px 10px rgba(27, 32, 28, 0.06);
     }
-    .legend-chip:hover { transform: translateY(-3px) scale(1.03); border-color: var(--inner-accent); }
-    .legend-chip:active { transform: scale(0.93); }
+    .legend-chip:active { transform: scale(0.94); }
 
     .legend-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
-      animation: dotBeat 1.8s ease-in-out infinite;
+      animation: softPulse 2.4s ease-in-out infinite;
     }
-    @keyframes dotBeat {
+    .legend-chip:nth-child(2) .legend-dot { animation-delay: 0.4s; }
+    .legend-chip:nth-child(3) .legend-dot { animation-delay: 0.8s; }
+    .legend-chip:nth-child(4) .legend-dot { animation-delay: 1.2s; }
+
+    @keyframes softPulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.42); opacity: 0.65; }
+      50% { transform: scale(1.35); opacity: 0.65; }
     }
 
-    /* Legend Timer Ring */
-    .timer-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 148px;
-      height: 148px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .timer-svg {
-      width: 148px;
-      height: 148px;
-      transform: rotate(-90deg);
-    }
-    .timer-track { fill: none; stroke: rgba(15, 23, 42, 0.1); stroke-width: 10; }
-    .timer-arc {
-      fill: none;
-      stroke: var(--inner-accent);
-      stroke-width: 10;
-      stroke-linecap: round;
-      stroke-dasharray: 396;
-      stroke-dashoffset: 0;
-      transition: stroke-dashoffset 0.35s linear, stroke 0.35s ease;
-    }
-
-    .ring-center-time {
-      position: absolute;
-      font-size: 1.65rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-    }
-
+    /* Controls */
     button.action-btn {
       background: var(--inner-accent);
-      color: #FFFFFF;
+      color: #FAF8F5;
       border: none;
-      border-radius: 15px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 10px 15px;
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(27, 32, 28, 0.12);
       transition: transform 0.25s var(--spring), filter 0.2s, background 0.35s ease;
     }
     button.action-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    button.action-btn:active { transform: scale(0.92); }
+    button.action-btn:active { transform: scale(0.94); }
 
     button.ghost-btn {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 253, 249, 0.88);
       color: var(--ink);
-      border: 1px solid var(--border-soft);
-      border-radius: 15px;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
       padding: 10px 14px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.25s var(--spring), background 0.2s;
     }
-    button.ghost-btn:active { transform: scale(0.92); }
+    button.ghost-btn:hover { background: #FFFFFF; }
+    button.ghost-btn:active { transform: scale(0.94); }
 
     input, select, textarea {
       width: 100%;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 254, 252, 0.92);
       color: var(--ink);
-      border: 1px solid var(--border-soft);
-      border-radius: 15px;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
       padding: 10px 12px;
       font-size: 0.88rem;
       margin-bottom: 10px;
       outline: none;
+      transition: border-color 0.22s, box-shadow 0.22s;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--inner-accent); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--inner-accent);
+      box-shadow: 0 0 0 3px var(--inner-accent-soft);
+    }
 
+    /* Progress Bars & Data Rows */
     .progress-track {
-      height: 12px;
+      height: 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: rgba(255, 253, 249, 0.8);
+      border: 1px solid var(--hairline);
       overflow: hidden;
       margin-top: 6px;
     }
@@ -361,82 +419,197 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(12px);
+      gap: 8px;
+      background: rgba(255, 253, 249, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: 15px;
-      padding: 10px 12px;
+      padding: 10px 13px;
       margin-bottom: 8px;
       font-size: 0.85rem;
-      transition: transform 0.25s var(--spring);
+      transition: transform 0.22s var(--spring), background 0.2s;
     }
-    .stat-row:hover { transform: translateX(3px); }
+    .stat-row:hover { transform: translateX(2px); background: #FFFFFF; }
+    .stat-row.is-done {
+      background: rgba(226, 238, 229, 0.95);
+      border-color: rgba(45, 90, 67, 0.25);
+    }
 
-    .sub-card-box {
-      background: rgba(255, 255, 255, 0.74);
+    .sub-glass {
+      background: rgba(255, 253, 249, 0.72);
       backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.92);
       border-radius: 18px;
-      padding: 12px;
-      margin-top: 10px;
+      padding: 13px;
+      margin-top: 12px;
     }
 
-    .ai-reply-box {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--inner-border);
-      border-radius: 16px;
-      padding: 12px;
-      margin-top: 10px;
-      font-size: 0.85rem;
-      line-height: 1.55;
-      white-space: pre-wrap;
+    /* Legend Dual-Mode Timer Stage */
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(255, 253, 249, 0.75);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 3px;
+      margin-bottom: 12px;
+    }
+    .mode-switch button {
+      background: transparent;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.25s var(--spring);
+    }
+    .mode-switch button.active {
+      background: var(--inner-accent);
+      color: #FAF8F5;
     }
 
-    /* Slide-Out Liquid Glass Sidebar */
+    .timer-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 253, 249, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 22px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+      transition: box-shadow 0.4s ease;
+    }
+    .timer-stage.running {
+      box-shadow: 0 0 0 4px var(--inner-accent-soft), 0 12px 28px rgba(168, 100, 29, 0.12);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .timer-svg { width: 164px; height: 164px; transform: rotate(-90deg); }
+    .timer-track { fill: none; stroke: rgba(27, 32, 28, 0.08); stroke-width: 10; }
+    .timer-arc {
+      fill: none;
+      stroke: var(--inner-accent);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 440;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.35s linear, stroke 0.35s ease;
+    }
+    .ring-center {
+      position: absolute;
+      text-align: center;
+    }
+    .ring-time {
+      font-size: 1.78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+    .ring-caption {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-top: 2px;
+    }
+
+    /* Slide-Out / Dedicated AI Studio Sidebar */
     .sidebar-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.28);
+      background: rgba(27, 32, 28, 0.25);
       backdrop-filter: blur(6px);
       z-index: 80;
       display: none;
     }
     .sidebar-backdrop.open { display: block; }
 
-    .legend-sidebar {
+    .ai-sidebar {
       position: fixed;
       top: 0;
-      right: -360px;
-      width: 340px;
-      max-width: 88vw;
+      right: -380px;
+      width: 350px;
+      max-width: 90vw;
       height: 100vh;
       z-index: 90;
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(32px) saturate(180%);
-      -webkit-backdrop-filter: blur(32px) saturate(180%);
-      border-left: 1.5px solid var(--glass-edge);
-      padding: 20px 16px;
+      background: rgba(252, 249, 243, 0.88);
+      backdrop-filter: blur(32px) saturate(165%);
+      -webkit-backdrop-filter: blur(32px) saturate(165%);
+      border-left: 1.5px solid var(--glass-border);
+      padding: 20px 18px;
       overflow-y: auto;
-      box-shadow: -16px 0 40px rgba(15, 23, 42, 0.14);
+      box-shadow: -16px 0 40px rgba(27, 32, 28, 0.14);
       transition: right 0.42s var(--spring);
     }
-    .legend-sidebar.open { right: 0; }
+    .ai-sidebar.open { right: 0; }
 
-    /* 4 Bottom Tabs */
+    .ai-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .ai-mode-btn {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--hairline);
+      border-radius: 13px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.22s var(--spring);
+    }
+    .ai-mode-btn.active {
+      background: var(--inner-bg);
+      border-color: var(--inner-border);
+      color: var(--inner-accent);
+    }
+
+    .ai-output {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 13px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-wrap;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .mic-listening {
+      background: #B04E35 !important;
+      color: #FFF !important;
+      animation: softPulse 1.2s infinite;
+    }
+
+    /* Bottom Dock (Mobile) */
     .bottom-dock {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--glass-heavy);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
-      border-top: 1.5px solid var(--glass-edge);
+      background: var(--glass-strong);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border-top: 1.5px solid var(--glass-border);
       padding: 6px 10px 10px;
       z-index: 60;
-      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -6px 24px rgba(27, 32, 28, 0.06);
     }
-
     .bottom-grid {
       max-width: 600px;
       margin: 0 auto;
@@ -444,7 +617,6 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
-
     .bottom-btn {
       background: transparent;
       border: none;
@@ -456,321 +628,376 @@
       gap: 2px;
       font-size: 0.72rem;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--ink-soft);
       cursor: pointer;
-      transition: all 0.3s var(--spring);
+      transition: all 0.28s var(--spring);
     }
-    .bottom-btn .ico { font-size: 1.14rem; transition: transform 0.32s var(--spring); }
+    .bottom-btn .ico { font-size: 1.12rem; transition: transform 0.3s var(--spring); }
     .bottom-btn.active { background: var(--inner-bg); color: var(--inner-accent); font-weight: 800; }
-    .bottom-btn.active .ico { transform: translateY(-3px) scale(1.14); }
+    .bottom-btn.active .ico { transform: translateY(-2px) scale(1.1); }
 
-    /* Ringing Alarm Modal with Snooze & Stop */
+    /* Full-Screen Liquid Glass Alarm Overlay */
     .ring-alert {
       display: none;
       position: fixed;
-      inset: 16px;
+      inset: 18px;
       z-index: 120;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(24px);
-      color: #FFFFFF;
-      border-radius: 26px;
-      padding: 24px;
+      background: rgba(27, 32, 28, 0.90);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FAF8F5;
+      border-radius: 28px;
+      padding: 28px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
     }
-    .ring-alert.show { display: flex; animation: motionSlide 0.4s var(--spring); }
+    .ring-alert.show { display: flex; animation: smoothRise 0.4s var(--spring); }
   </style>
 </head>
 <body>
 
-<div class="app-shell">
+<div class="ambient-field">
+  <div class="wash wash-1"></div>
+  <div class="wash wash-2"></div>
+  <div class="wash wash-3"></div>
+</div>
 
-  <!-- TOP GREETING HEADER -->
-  <header class="greeting-card">
-    <div>
-      <div class="greet-sub" id="greetingDateLine">ProLife OS • Legend Edition</div>
-      <div class="greet-title" id="greetingTitle">Hello, Legend</div>
+<div class="workspace">
+
+  <!-- MAIN COLUMN -->
+  <main>
+
+    <!-- TOP GREETING HEADER -->
+    <header class="liquid-panel greeting-bar">
+      <div>
+        <div class="greet-eyebrow" id="greetingDateLine">ProLife OS • Natural Edition</div>
+        <h1 class="greet-heading" id="greetingTitle">Good Afternoon, Legend</h1>
+        <div class="greet-note" id="greetingSubNote">Focus, train, and build calmly today.</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="pill-icon-btn mobile-only-btn" onclick="toggleSidebar(true)">✨ AI Studio</button>
+      </div>
+    </header>
+
+    <!-- DESKTOP VIEW SWITCHER -->
+    <div class="desktop-nav-strip">
+      <button type="button" class="desktop-nav-pill active" data-mode="0">🏠 Home Workspace</button>
+      <button type="button" class="desktop-nav-pill" data-mode="3">📋 Daily Routine</button>
+      <button type="button" class="desktop-nav-pill" data-mode="1">⚙️ Settings</button>
     </div>
-    <button type="button" class="drawer-trigger" onclick="toggleSidebar(true)">✨ AI Sidebar</button>
-  </header>
 
-  <!-- TOP SECTION SWITCHER -->
-  <div class="top-bar-wrap">
-    <div class="top-tabs">
-      <div class="top-indicator" id="topIndicator"></div>
-      <button type="button" class="top-tab-btn active" data-top="0">Study</button>
-      <button type="button" class="top-tab-btn" data-top="1">Athlete</button>
-      <button type="button" class="top-tab-btn" data-top="2">Timer</button>
-      <button type="button" class="top-tab-btn" data-top="3">Goals</button>
+    <!-- MODE 0: HOME (TOP SECTION SWITCHER + COLOR-SHIFTING INNER BOX) -->
+    <div id="modePane0" class="mode-pane is-open">
+
+      <div class="liquid-panel top-bar-wrap">
+        <div class="top-tabs">
+          <div class="top-indicator" id="topIndicator"></div>
+          <button type="button" class="top-tab-btn active" data-top="0">Study</button>
+          <button type="button" class="top-tab-btn" data-top="1">Athlete</button>
+          <button type="button" class="top-tab-btn" data-top="2">Timer</button>
+          <button type="button" class="top-tab-btn" data-top="3">Goals</button>
+        </div>
+      </div>
+
+      <!-- SECTION 0: STUDY (FOREST SAGE) -->
+      <section id="sec0" class="section-pane is-open">
+        <div class="liquid-panel content-card motion-in">
+          <div class="card-top">
+            <span class="card-title">Study & Subject Mastery</span>
+            <span class="badge-chip" id="studyAvgChip">72% Avg</span>
+          </div>
+          <div class="colored-inner-box">
+            <div class="legend-strip">
+              <span class="legend-chip" onclick="pickSubjectIndex(0)"><span class="legend-dot" style="background:#2D5A43;"></span>IOQM Math</span>
+              <span class="legend-chip" onclick="pickSubjectIndex(1)"><span class="legend-dot" style="background:#4A6670;"></span>Science</span>
+              <span class="legend-chip" onclick="pickSubjectIndex(2)"><span class="legend-dot" style="background:#7A6248;"></span>Eng / Hindi</span>
+              <span class="legend-chip" onclick="pickSubjectIndex(3)"><span class="legend-dot" style="background:#9C5845;"></span>Soc. Sci</span>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:800;">
+              <span id="studySubjName">Mathematics (IOQM)</span>
+              <span id="studyPctText">75%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="studyBar" style="width:75%;"></div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <select id="studyPicker" onchange="syncStudyBar()" style="margin:0;flex:1;">
+                <option value="0">Mathematics (IOQM)</option>
+                <option value="1">Science</option>
+                <option value="2">English & Hindi</option>
+                <option value="3">Social Science</option>
+                <option value="4">Computer / AI</option>
+              </select>
+              <button type="button" class="action-btn" onclick="bumpStudy(5)">+5%</button>
+              <button type="button" class="ghost-btn" onclick="bumpStudy(-5)">-5%</button>
+            </div>
+
+            <div class="sub-glass">
+              <div class="stat-row" style="margin-bottom:6px;">
+                <span>IOQM Focus Pillar</span>
+                <strong>Number Theory & Algebra</strong>
+              </div>
+              <div class="stat-row" style="margin-bottom:0;">
+                <span>Today's Practice Target</span>
+                <strong>25 Problems • Timed</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: ATHLETE & DIET (BOTANICAL MOSS) -->
+      <section id="sec1" class="section-pane">
+        <div class="liquid-panel content-card motion-in">
+          <div class="card-top">
+            <span class="card-title">Athlete & Vegetarian Fuel</span>
+            <span class="badge-chip" id="fuelChip">0 / 5 Meals</span>
+          </div>
+          <div class="colored-inner-box">
+            <div class="legend-strip">
+              <span class="legend-chip" onclick="addReps('pushups', 10)"><span class="legend-dot" style="background:#4A6B2C;"></span>+10 Push-ups</span>
+              <span class="legend-chip" onclick="addReps('abs', 15)"><span class="legend-dot" style="background:#A8641D;"></span>+15 Abs</span>
+              <span class="legend-chip" onclick="addReps('legs', 10)"><span class="legend-dot" style="background:#4A6670;"></span>+10 Leg Raises</span>
+              <span class="legend-chip" onclick="addReps('shots', 10)"><span class="legend-dot" style="background:#B04E35;"></span>+10 Shots</span>
+            </div>
+
+            <div class="stat-row">
+              <span>Push-ups / Abs / Leg Raises</span>
+              <strong id="workoutScore">20 / 15 / 10</strong>
+            </div>
+            <div class="stat-row">
+              <span>Basketball Drills & Made Shots</span>
+              <strong id="drillScore">30m • 20 Made</strong>
+            </div>
+
+            <div class="sub-glass">
+              <div style="font-size:0.8rem;font-weight:800;margin-bottom:8px;color:var(--ink-soft);">Daily Vegetarian Meal Checklist (Tap to Toggle)</div>
+              <div id="mealChecklist"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEGEND TIMER & UPGRADED ALARMS (HONEY OCHRE) -->
+      <section id="sec2" class="section-pane">
+        <div class="liquid-panel content-card motion-in">
+          <div class="card-top">
+            <span class="card-title">Legend Timer & Alarms</span>
+            <span class="badge-chip" id="focusTotalChip">0m Focused</span>
+          </div>
+          <div class="colored-inner-box">
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div class="mode-switch">
+                <button type="button" id="modeCountdownBtn" class="active" onclick="setTimerMode('countdown')">Countdown</button>
+                <button type="button" id="modeStopwatchBtn" onclick="setTimerMode('stopwatch')">Stopwatch</button>
+              </div>
+              <span style="font-size:0.75rem;font-weight:700;color:var(--ink-soft);" id="timerStatusText">Ready</span>
+            </div>
+
+            <div class="legend-strip" id="countdownPresets">
+              <span class="legend-chip" onclick="applyCustomMinutes(180)"><span class="legend-dot" style="background:#A8641D;"></span>180m Exam</span>
+              <span class="legend-chip" onclick="applyCustomMinutes(60)"><span class="legend-dot" style="background:#2D5A43;"></span>60m Study</span>
+              <span class="legend-chip" onclick="applyCustomMinutes(45)"><span class="legend-dot" style="background:#4A6670;"></span>45m Sprint</span>
+              <span class="legend-chip" onclick="applyCustomMinutes(25)"><span class="legend-dot" style="background:#B04E35;"></span>25m Focus</span>
+            </div>
+
+            <div class="timer-stage" id="timerStage">
+              <div class="ring-wrap">
+                <svg class="timer-svg" viewBox="0 0 164 164">
+                  <circle class="timer-track" cx="82" cy="82" r="70"></circle>
+                  <circle class="timer-arc" id="timerRingArc" cx="82" cy="82" r="70"></circle>
+                </svg>
+                <div class="ring-center">
+                  <div class="ring-time" id="timerDisplay">60:00</div>
+                  <div class="ring-caption" id="ringCaption">Countdown</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Minutes Row (Countdown Mode) -->
+            <div id="customMinRow" style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+              <input type="number" id="customMinutesInput" min="1" max="999" value="60" placeholder="Custom minutes..." style="margin:0;flex:1;" />
+              <button type="button" class="action-btn" onclick="setFromInput()">Set Mins</button>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="action-btn" style="flex:1;" onclick="toggleTimer()" id="startPauseBtn">Start</button>
+              <button type="button" class="ghost-btn" style="flex:1;" onclick="resetTimerAction()">Reset</button>
+              <button type="button" class="ghost-btn" id="lapBtn" style="display:none;" onclick="recordLap()">Lap</button>
+            </div>
+
+            <div id="lapListBox" class="sub-glass" style="display:none;">
+              <div style="font-size:0.78rem;font-weight:800;margin-bottom:6px;">Recorded Laps</div>
+              <div id="lapItems"></div>
+            </div>
+
+            <!-- Upgraded Multi-Tone Alarms -->
+            <div class="sub-glass">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:0.86rem;">Upgraded Alarms</strong>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.74rem;font-weight:600;margin:0;cursor:pointer;">
+                    <input type="checkbox" id="voiceAlarmToggle" checked style="width:auto;margin:0;" />
+                    <span>Voice</span>
+                  </label>
+                  <button type="button" class="ghost-btn" style="padding:5px 10px;font-size:0.74rem;" onclick="playSelectedTone()">🔔 Test</button>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:8px;">
+                <input type="time" id="examAlarmTime" value="09:00" style="margin:0;" />
+                <select id="alarmToneSelect" style="margin:0;">
+                  <option value="forest">Tone: Forest Chime</option>
+                  <option value="bell">Tone: Soft Bell</option>
+                  <option value="pulse">Tone: Crisp Pulse</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:8px;">
+                <input type="text" id="examAlarmLabel" placeholder="Alarm label (e.g., IOQM Mock / Study)" style="margin:0;flex:1;" />
+                <button type="button" class="action-btn" onclick="saveExamAlarm()">Add Alarm</button>
+              </div>
+
+              <div id="examAlarmList" style="margin-top:10px;"></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: GOALS & MARKS (CLAY TERRACOTTA) -->
+      <section id="sec3" class="section-pane">
+        <div class="liquid-panel content-card motion-in">
+          <div class="card-top">
+            <span class="card-title">Exam Dates & Goal Marks</span>
+            <span class="badge-chip" id="goalCountChip">1 Active</span>
+          </div>
+          <div class="colored-inner-box">
+            <div class="legend-strip">
+              <span class="legend-chip"><span class="legend-dot" style="background:#B04E35;"></span>Exam Date</span>
+              <span class="legend-chip"><span class="legend-dot" style="background:#2D5A43;"></span>Target Score</span>
+              <span class="legend-chip"><span class="legend-dot" style="background:#A8641D;"></span>Practice Milestone</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input type="date" id="goalDateInput" style="margin:0;" />
+              <select id="goalTagInput" style="margin:0;">
+                <option value="Exam">Exam Date</option>
+                <option value="Target">Target Score</option>
+                <option value="Practice">Practice Milestone</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <input type="text" id="goalTextInput" placeholder="e.g., Math Mock 75/80 or IOQM Revision..." style="margin:0;flex:1;" />
+              <button type="button" class="action-btn" onclick="saveGoal()">Pin</button>
+            </div>
+
+            <div id="goalList" style="margin-top:12px;"></div>
+          </div>
+        </div>
+      </section>
+
     </div>
-  </div>
 
-  <!-- BOTTOM MODE A: HOME -->
-  <div id="bottomPane0" class="bottom-pane is-open">
-
-    <!-- Section 0: Study -->
-    <section id="sec0" class="section-pane is-open">
-      <div class="liquid-card motion-in">
+    <!-- MODE 1: SETTINGS -->
+    <div id="modePane1" class="mode-pane">
+      <div class="liquid-panel content-card motion-in">
         <div class="card-top">
-          <span class="card-title">Study & Subject Progress</span>
-          <span class="badge-chip">Study • Indigo</span>
+          <span class="card-title">Settings & Personalization</span>
+          <span class="badge-chip">Local Storage</span>
         </div>
         <div class="colored-inner-box">
-          <div class="legend-strip">
-            <span class="legend-chip" onclick="pickSubjectIndex(0)"><span class="legend-dot" style="background:#4338CA;"></span>IOQM Math</span>
-            <span class="legend-chip" onclick="pickSubjectIndex(1)"><span class="legend-dot" style="background:#0EA5E9;"></span>Science</span>
-            <span class="legend-chip" onclick="pickSubjectIndex(2)"><span class="legend-dot" style="background:#8B5CF6;"></span>Eng / Hindi</span>
-            <span class="legend-chip" onclick="pickSubjectIndex(3)"><span class="legend-dot" style="background:#EC4899;"></span>Soc. Sci</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:800;">
-            <span id="studySubjName">Mathematics (IOQM)</span>
-            <span id="studyPctText">75%</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="studyBar" style="width:75%;"></div>
-          </div>
-          <div style="display:flex;gap:8px;margin-top:12px;">
-            <select id="studyPicker" onchange="syncStudyBar()" style="margin:0;flex:1;">
-              <option value="75">Mathematics (IOQM) — 75%</option>
-              <option value="68">Science — 68%</option>
-              <option value="72">English & Hindi — 72%</option>
-              <option value="65">Social Science — 65%</option>
-            </select>
-            <button type="button" class="action-btn" onclick="bumpStudy(5)">+5%</button>
-          </div>
-          <div class="sub-card-box">
-            <div class="stat-row" style="margin-bottom:6px;"><span>Active Focus Topic</span><strong>Number Theory & Algebra</strong></div>
-            <div class="stat-row" style="margin-bottom:0;"><span>Today's Practice Target</span><strong>25 Questions</strong></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 1: Athlete & Diet -->
-    <section id="sec1" class="section-pane">
-      <div class="liquid-card motion-in">
-        <div class="card-top">
-          <span class="card-title">Athlete & Veg Diet</span>
-          <span class="badge-chip">Athlete • Emerald</span>
-        </div>
-        <div class="colored-inner-box">
-          <div class="legend-strip">
-            <span class="legend-chip" onclick="logQuickWorkout()"><span class="legend-dot" style="background:#059669;"></span>Push-ups / Core</span>
-            <span class="legend-chip" onclick="logQuickMeal()"><span class="legend-dot" style="background:#D97706;"></span>Sprouts & Chapatis</span>
-            <span class="legend-chip" onclick="logQuickMeal()"><span class="legend-dot" style="background:#0284C7;"></span>Chaas & Water</span>
-          </div>
-          <div class="stat-row">
-            <span>Push-ups / Abs / Leg Raises</span>
-            <strong id="workoutScore">20 / 15 / 10</strong>
-          </div>
-          <div class="stat-row">
-            <span>Veg Diet (Sprouts, Chapatis, Chaas)</span>
-            <strong id="mealScore">3 / 5 Done</strong>
-          </div>
-          <div class="stat-row">
-            <span>Basketball Drills & Shots</span>
-            <strong id="drillScore">30m • 20 Made</strong>
-          </div>
-          <div style="display:flex;gap:8px;margin-top:10px;">
-            <button type="button" class="action-btn" style="flex:1;" onclick="logQuickWorkout()">+10 Workout Reps</button>
-            <button type="button" class="ghost-btn" style="flex:1;" onclick="logQuickMeal()">+1 Meal Logged</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Legend Timer + Upgraded Alarms -->
-    <section id="sec2" class="section-pane">
-      <div class="liquid-card motion-in">
-        <div class="card-top">
-          <span class="card-title">Legend Timer & Upgraded Alarms</span>
-          <span class="badge-chip" id="timerModeBadge">Countdown</span>
-        </div>
-        <div class="colored-inner-box">
-          <div class="legend-strip">
-            <span class="legend-chip" onclick="applyCustomMinutes(180)"><span class="legend-dot" style="background:#D97706;"></span>180m Exam</span>
-            <span class="legend-chip" onclick="applyCustomMinutes(60)"><span class="legend-dot" style="background:#EA580C;"></span>60m Study</span>
-            <span class="legend-chip" onclick="applyCustomMinutes(45)"><span class="legend-dot" style="background:#4F46E5;"></span>45m Sprint</span>
-            <span class="legend-chip" onclick="beepNow()"><span class="legend-dot" style="background:#16A34A;"></span>Test Alarm</span>
+          <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:5px;">Greeting Name</label>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input type="text" id="userNameInput" placeholder="Enter your name..." style="margin:0;flex:1;" />
+            <button type="button" class="action-btn" onclick="saveGreetingName()">Save</button>
           </div>
 
-          <div class="timer-stage">
-            <div class="ring-wrap">
-              <svg class="timer-svg" viewBox="0 0 148 148">
-                <circle class="timer-track" cx="74" cy="74" r="63"></circle>
-                <circle class="timer-arc" id="timerRingArc" cx="74" cy="74" r="63"></circle>
-              </svg>
-              <div class="ring-center-time" id="timerDisplay">60:00</div>
-            </div>
-          </div>
-
-          <div style="display:flex;gap:8px;align-items:center;">
-            <input type="number" id="customMinutesInput" min="1" max="999" value="60" placeholder="Enter custom minutes..." style="margin:0;flex:1;" />
-            <button type="button" class="action-btn" onclick="setFromInput()">Set Mins</button>
-          </div>
-
-          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-            <button type="button" class="action-btn" style="flex:1;" onclick="toggleTimer()" id="startPauseBtn">Start</button>
-            <button type="button" class="ghost-btn" style="flex:1;" onclick="resetCustomTimer()">Reset</button>
-            <button type="button" class="ghost-btn" onclick="beepNow()">🔔 Sound</button>
-          </div>
-
-          <!-- Upgraded Alarms -->
-          <div class="sub-card-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <strong style="font-size:0.86rem;">Upgraded Alarms</strong>
-              <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.75rem;margin:0;cursor:pointer;">
-                <input type="checkbox" id="voiceAlarmToggle" checked style="width:auto;margin:0;" />
-                <span>Voice Alert</span>
-              </label>
-            </div>
-            <div style="display:flex;gap:8px;">
-              <input type="time" id="examAlarmTime" value="09:00" style="margin:0;flex:1;" />
-              <input type="text" id="examAlarmLabel" value="Exam & Practice Alarm" placeholder="Alarm label..." style="margin:0;flex:1.3;" />
-              <button type="button" class="action-btn" onclick="saveExamAlarm()">Add</button>
-            </div>
-            <div id="examAlarmList" style="margin-top:8px;"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Calendar & Goals -->
-    <section id="sec3" class="section-pane">
-      <div class="liquid-card motion-in">
-        <div class="card-top">
-          <span class="card-title">Exam & Goal Marks</span>
-          <span class="badge-chip">Goals • Rose</span>
-        </div>
-        <div class="colored-inner-box">
-          <div class="legend-strip">
-            <span class="legend-chip"><span class="legend-dot" style="background:#E11D48;"></span>Exam Date</span>
-            <span class="legend-chip"><span class="legend-dot" style="background:#059669;"></span>Target Mark</span>
-            <span class="legend-chip"><span class="legend-dot" style="background:#4F46E5;"></span>Practice Milestone</span>
-          </div>
-          <input type="date" id="goalDateInput" />
+          <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:5px;">Gemini API Key (For AI Studio)</label>
           <div style="display:flex;gap:8px;">
-            <input type="text" id="goalTextInput" placeholder="Enter target or exam date..." style="margin:0;flex:1;" />
-            <button type="button" class="action-btn" onclick="saveGoal()">Add</button>
+            <input type="password" id="apiKeyInput" placeholder="Paste AIza... key" style="margin:0;flex:1;" />
+            <button type="button" class="action-btn" onclick="saveKey()">Save Key</button>
           </div>
-          <div id="goalList" style="margin-top:10px;"></div>
+          <p id="keyStatus" style="font-size:0.78rem;color:var(--ink-soft);margin-top:8px;">Stored safely in your browser only.</p>
         </div>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- BOTTOM MODE B: SETTINGS -->
-  <div id="bottomPane1" class="bottom-pane">
-    <div class="liquid-card motion-in">
-      <div class="card-top">
-        <span class="card-title">Settings</span>
-        <span class="badge-chip">Legend Config</span>
-      </div>
-      <div class="colored-inner-box">
-        <div class="legend-strip">
-          <span class="legend-chip"><span class="legend-dot" style="background:#4338CA;"></span>Gemini Key</span>
-          <span class="legend-chip"><span class="legend-dot" style="background:#059669;"></span>Greeting Name</span>
-        </div>
-        <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:5px;">Your Display Name for Greeting</label>
-        <div style="display:flex;gap:8px;margin-bottom:10px;">
-          <input type="text" id="userNameInput" placeholder="e.g., Vihan" style="margin:0;flex:1;" />
-          <button type="button" class="action-btn" onclick="saveGreetingName()">Update</button>
-        </div>
-        <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:5px;">Gemini API Key</label>
-        <div style="display:flex;gap:8px;">
-          <input type="password" id="apiKeyInput" placeholder="Paste AIza... key" style="margin:0;flex:1;" />
-          <button type="button" class="action-btn" onclick="saveKey()">Save</button>
-        </div>
-        <p id="keyStatus" style="font-size:0.78rem;color:var(--muted);margin-top:8px;">Saved locally in browser storage.</p>
       </div>
     </div>
-  </div>
 
-  <!-- BOTTOM MODE C: AI COLUMN -->
-  <div id="bottomPane2" class="bottom-pane">
-    <div class="liquid-card motion-in">
-      <div class="card-top">
-        <span class="card-title">AI Coach & Studio Column</span>
-        <span class="badge-chip">Gemini AI</span>
-      </div>
-      <div class="colored-inner-box">
-        <div class="legend-strip">
-          <span class="legend-chip" onclick="setAiTool('coach')"><span class="legend-dot" style="background:#4338CA;"></span>AI Coach</span>
-          <span class="legend-chip" onclick="setAiTool('solver')"><span class="legend-dot" style="background:#059669;"></span>Concept Solver</span>
-          <span class="legend-chip" onclick="setAiTool('quiz')"><span class="legend-dot" style="background:#D97706;"></span>Practice Quiz</span>
+    <!-- MODE 3: DAILY PLAN / ROUTINE -->
+    <div id="modePane3" class="mode-pane">
+      <div class="liquid-panel content-card motion-in">
+        <div class="card-top">
+          <span class="card-title">Daily Rhythm & Diet Plan</span>
+          <span class="badge-chip">Routine</span>
         </div>
-        <select id="aiToolSelect">
-          <option value="coach">AI Coach (Study & Workout Strategy)</option>
-          <option value="solver">AI Concept & Olympiad Solver</option>
-          <option value="quiz">AI Practice Quiz Generator</option>
-        </select>
-        <textarea rows="2" id="coachPrompt" placeholder="Ask AI Coach, request a concept breakdown, or ask for 5 practice questions..."></textarea>
-        <button type="button" class="action-btn" onclick="runAiStudio('coachPrompt', 'coachReply', 'coachBtn')" id="coachBtn" style="width:100%;">Run Legend AI</button>
-        <div class="ai-reply-box" id="coachReply">Ready. Choose AI Coach, Concept Solver, or Practice Quiz above and ask anything.</div>
+        <div class="colored-inner-box">
+          <div class="stat-row"><span>Morning Breakfast</span><strong>Sprouts + Core Warmup</strong></div>
+          <div class="stat-row"><span>10:30 AM School Lunch</span><strong>2 Chapatis</strong></div>
+          <div class="stat-row"><span>1:45 PM After School</span><strong>2 Chapatis with Chaas</strong></div>
+          <div class="stat-row"><span>Evening Session</span><strong>Sprouts + Basketball / Study</strong></div>
+          <div class="stat-row" style="margin-bottom:0;"><span>Dinner</span><strong>2 Chapatis with Less Butter</strong></div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- BOTTOM MODE D: PLAN -->
-  <div id="bottomPane3" class="bottom-pane">
-    <div class="liquid-card motion-in">
-      <div class="card-top">
-        <span class="card-title">Daily Plan</span>
-        <span class="badge-chip">Routine</span>
+  </main>
+
+  <!-- DEDICATED AI STUDIO SIDEBAR (Persistent Column on Desktop, Slide-Out Drawer on Mobile) -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+  <aside class="ai-sidebar" id="aiSidebar">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div>
+        <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:var(--inner-accent);">AI Studio Column</div>
+        <strong style="font-family:Georgia,serif;font-size:1.18rem;">Coach & Intelligence</strong>
       </div>
-      <div class="colored-inner-box">
-        <div class="legend-strip">
-          <span class="legend-chip"><span class="legend-dot" style="background:#059669;"></span>Sprouts & Chapatis</span>
-          <span class="legend-chip"><span class="legend-dot" style="background:#D97706;"></span>Timed Study</span>
-        </div>
-        <div class="stat-row"><span>Morning</span><strong>Sprouts + Study</strong></div>
-        <div class="stat-row"><span>10:30 AM</span><strong>2 Chapatis</strong></div>
-        <div class="stat-row"><span>1:45 PM</span><strong>2 Chapatis + Chaas</strong></div>
-        <div class="stat-row"><span>Evening & Night</span><strong>Sprouts + 2 Chapatis</strong></div>
-      </div>
+      <button type="button" class="ghost-btn sidebar-close-btn" style="padding:6px 11px;" onclick="toggleSidebar(false)">✕</button>
     </div>
-  </div>
+
+    <div class="ai-mode-grid">
+      <button type="button" class="ai-mode-btn active" data-aimode="coach">🎯 AI Coach</button>
+      <button type="button" class="ai-mode-btn" data-aimode="solver">📐 Concept Solver</button>
+      <button type="button" class="ai-mode-btn" data-aimode="quiz">📝 Quiz Builder</button>
+      <button type="button" class="ai-mode-btn" data-aimode="routine">🌿 Routine Plan</button>
+    </div>
+
+    <textarea rows="3" id="aiPromptInput" placeholder="Ask AI Coach, dictate a question, or request practice problems..."></textarea>
+
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="action-btn" style="flex:1;" id="aiRunBtn" onclick="runAiStudio()">Ask AI</button>
+      <button type="button" class="ghost-btn" id="voiceDictateBtn" onclick="startVoiceDictation()" title="Voice Input">🎤</button>
+      <button type="button" class="ghost-btn" onclick="copyAiOutput()" title="Copy Reply">📋</button>
+    </div>
+
+    <div class="ai-output" id="aiOutputBox">Select a mode above and ask anything—IOQM math concepts, school subjects, exam strategy, or workout drills.</div>
+
+    <div class="sub-glass" style="margin-top:12px;">
+      <div style="font-size:0.75rem;font-weight:800;color:var(--ink-soft);margin-bottom:7px;">Quick Legend Prompts</div>
+      <button type="button" class="ghost-btn" style="width:100%;text-align:left;margin-bottom:6px;font-size:0.78rem;" onclick="useQuickPrompt('solver', 'Explain modular arithmetic basics for IOQM with 2 short examples.')">📐 IOQM Number Theory Primer</button>
+      <button type="button" class="ghost-btn" style="width:100%;text-align:left;margin-bottom:6px;font-size:0.78rem;" onclick="useQuickPrompt('quiz', 'Give me 4 mixed Math & Science exam questions with a brief answer key at the bottom.')">📝 Generate 4-Question Drill</button>
+      <button type="button" class="ghost-btn" style="width:100%;text-align:left;font-size:0.78rem;" onclick="useQuickPrompt('coach', 'Build a calm 90-minute evening routine balancing study and basketball practice.')">🎯 90-Min Study & Sports Split</button>
+    </div>
+  </aside>
 
 </div>
 
-<!-- Slide-Out Sidebar with AI Coach & Other AI Tools -->
-<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
-<aside class="legend-sidebar" id="legendSidebar">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-    <strong style="font-size:1.05rem;">✨ Legend AI Sidebar</strong>
-    <button type="button" class="ghost-btn" style="padding:6px 11px;" onclick="toggleSidebar(false)">✕</button>
-  </div>
-
-  <div class="sub-card-box" style="margin-top:0;">
-    <div style="font-size:0.8rem;font-weight:800;margin-bottom:6px;">Quick AI Coach</div>
-    <textarea rows="2" id="sidebarAiInput" placeholder="Ask AI Coach for study plan, exam tip, or drill..."></textarea>
-    <button type="button" class="action-btn" style="width:100%;" onclick="runAiStudio('sidebarAiInput', 'sidebarAiReply', null)">Ask AI Coach</button>
-    <div class="ai-reply-box" id="sidebarAiReply" style="font-size:0.8rem;">AI Coach responses appear here.</div>
-  </div>
-
-  <div class="sub-card-box">
-    <div style="font-size:0.8rem;font-weight:800;margin-bottom:8px;">AI Shortcuts</div>
-    <button type="button" class="ghost-btn" style="width:100%;margin-bottom:6px;text-align:left;" onclick="quickPrompt('Give me 3 IOQM-style math & science practice problems with hints.')">🧠 Generate Practice Set</button>
-    <button type="button" class="ghost-btn" style="width:100%;margin-bottom:6px;text-align:left;" onclick="quickPrompt('Create a focused 60-minute study + 20-minute workout schedule.')">⚡ Build 80-Min Sprint Plan</button>
-    <button type="button" class="ghost-btn" style="width:100%;text-align:left;" onclick="openAiColumn()">📊 Open Full AI Column</button>
-  </div>
-</aside>
-
-<!-- Ringing Alarm Modal with Snooze & Stop -->
+<!-- FULL-SCREEN FROSTED ALARM OVERLAY -->
 <div class="ring-alert" id="ringAlert">
-  <div style="font-size:2.5rem;margin-bottom:10px;">⏰</div>
-  <h2 id="ringAlertText" style="font-size:1.4rem;margin-bottom:8px;">Alarm Ringing</h2>
-  <p style="color:#CBD5E1;margin-bottom:20px;">Choose Stop or Snooze (+5 min)</p>
-  <div style="display:flex;gap:10px;">
+  <div style="font-size:2.6rem;margin-bottom:10px;">⏰</div>
+  <h2 id="ringAlertText" style="font-family:Georgia,serif;font-size:1.55rem;margin-bottom:8px;">Alarm Ringing</h2>
+  <p style="color:#CBD5CD;font-size:0.9rem;margin-bottom:22px;">Dismiss or snooze for a quick buffer</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
     <button type="button" class="action-btn" onclick="dismissAlarm()">Stop Alarm</button>
     <button type="button" class="ghost-btn" onclick="snoozeAlarm(5)">Snooze +5m</button>
+    <button type="button" class="ghost-btn" onclick="snoozeAlarm(10)">Snooze +10m</button>
   </div>
 </div>
 
-<!-- 4 BOTTOM TABS -->
+<!-- 4 BOTTOM TABS (MOBILE) -->
 <nav class="bottom-dock">
   <div class="bottom-grid">
     <button type="button" class="bottom-btn active" data-bottom="0">
@@ -782,7 +1009,7 @@
       <span>Settings</span>
     </button>
     <button type="button" class="bottom-btn" data-bottom="2">
-      <span class="ico">🤖</span>
+      <span class="ico">✨</span>
       <span>AI</span>
     </button>
     <button type="button" class="bottom-btn" data-bottom="3">
@@ -793,64 +1020,86 @@
 </nav>
 
 <script>
-  const innerPalettes = [
-    { bg: 'rgba(224, 231, 255, 0.78)', tint: 'rgba(199, 210, 254, 0.84)', border: 'rgba(99, 102, 241, 0.45)', accent: '#4338CA' },
-    { bg: 'rgba(209, 250, 229, 0.78)', tint: 'rgba(167, 243, 208, 0.84)', border: 'rgba(16, 185, 129, 0.45)', accent: '#047857' },
-    { bg: 'rgba(254, 243, 199, 0.82)', tint: 'rgba(253, 230, 138, 0.86)', border: 'rgba(245, 158, 11, 0.48)', accent: '#B45309' },
-    { bg: 'rgba(255, 228, 230, 0.80)', tint: 'rgba(254, 205, 211, 0.85)', border: 'rgba(244, 63, 94, 0.45)', accent: '#BE123C' }
+  // Natural Botanical Color Worlds (Only Inner Box & Accents Shift)
+  const naturalPalettes = [
+    {
+      bg: 'rgba(226, 236, 230, 0.72)',
+      tint: 'rgba(208, 224, 215, 0.78)',
+      border: 'rgba(45, 90, 67, 0.30)',
+      accent: '#2D5A43',
+      soft: 'rgba(45, 90, 67, 0.12)'
+    },
+    {
+      bg: 'rgba(235, 241, 226, 0.74)',
+      tint: 'rgba(218, 230, 202, 0.80)',
+      border: 'rgba(74, 107, 44, 0.30)',
+      accent: '#4A6B2C',
+      soft: 'rgba(74, 107, 44, 0.12)'
+    },
+    {
+      bg: 'rgba(250, 240, 224, 0.76)',
+      tint: 'rgba(244, 225, 196, 0.82)',
+      border: 'rgba(168, 100, 29, 0.32)',
+      accent: '#A8641D',
+      soft: 'rgba(168, 100, 29, 0.12)'
+    },
+    {
+      bg: 'rgba(248, 234, 229, 0.76)',
+      tint: 'rgba(242, 217, 208, 0.82)',
+      border: 'rgba(176, 78, 53, 0.32)',
+      accent: '#B04E35',
+      soft: 'rgba(176, 78, 53, 0.12)'
+    }
   ];
 
-  // Top Greeting Header
+  function safeParse(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  // Top Greetings
   function updateGreeting() {
     const now = new Date();
     const hr = now.getHours();
-    const part = hr < 12 ? 'Good Morning' : (hr < 17 ? 'Good Afternoon' : 'Good Evening');
-    const savedName = (localStorage.getItem('pl_user_name') || '').trim();
-    document.getElementById('greetingTitle').textContent = savedName ? `${part}, ${savedName}` : `${part}, Legend`;
-    const dateStr = now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    const salutation = hr < 12 ? 'Good Morning' : (hr < 17 ? 'Good Afternoon' : 'Good Evening');
+    const note = hr < 12
+      ? 'Start crisp—morning focus builds the whole day.'
+      : (hr < 17 ? 'Steady momentum—keep your study and fuel on rhythm.' : 'Wind down strong—review targets and log today’s work.');
+    const name = (localStorage.getItem('pl_user_name') || '').trim();
+    document.getElementById('greetingTitle').textContent = name ? `${salutation}, ${name}` : `${salutation}, Legend`;
+    document.getElementById('greetingSubNote').textContent = note;
+    const dateStr = now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
     document.getElementById('greetingDateLine').textContent = `ProLife OS • ${dateStr}`;
   }
+
   function saveGreetingName() {
-    const val = document.getElementById('userNameInput').value.trim();
-    localStorage.setItem('pl_user_name', val);
+    localStorage.setItem('pl_user_name', document.getElementById('userNameInput').value.trim());
     updateGreeting();
   }
 
   // Sidebar Drawer
   function toggleSidebar(open) {
     document.getElementById('sidebarBackdrop').classList.toggle('open', open);
-    document.getElementById('legendSidebar').classList.toggle('open', open);
-  }
-  function openAiColumn() {
-    toggleSidebar(false);
-    selectBottomTab(2);
-  }
-  function quickPrompt(text) {
-    toggleSidebar(false);
-    selectBottomTab(2);
-    document.getElementById('coachPrompt').value = text;
-    runAiStudio('coachPrompt', 'coachReply', 'coachBtn');
-  }
-  function setAiTool(val) {
-    document.getElementById('aiToolSelect').value = val;
+    document.getElementById('aiSidebar').classList.toggle('open', open);
   }
 
-  // Top & Bottom Navigation
+  // Navigation (Bulletproof Top & Bottom / Desktop Sync)
   function selectTopSection(idx) {
     const i = Number(idx);
-    const p = innerPalettes[i] || innerPalettes[0];
-    const root = document.documentElement.style;
-    root.setProperty('--inner-bg', p.bg);
-    root.setProperty('--inner-tint', p.tint);
-    root.setProperty('--inner-border', p.border);
-    root.setProperty('--inner-accent', p.accent);
+    const p = naturalPalettes[i] || naturalPalettes[0];
+    const r = document.documentElement.style;
+    r.setProperty('--inner-bg', p.bg);
+    r.setProperty('--inner-tint', p.tint);
+    r.setProperty('--inner-border', p.border);
+    r.setProperty('--inner-accent', p.accent);
+    r.setProperty('--inner-accent-soft', p.soft);
 
-    const ind = document.getElementById('topIndicator');
-    if (ind) ind.style.transform = `translateX(${i * 100}%)`;
-
-    document.querySelectorAll('.top-tab-btn').forEach((btn, bIdx) => {
-      btn.classList.toggle('active', bIdx === i);
-    });
+    document.getElementById('topIndicator').style.transform = `translateX(${i * 100}%)`;
+    document.querySelectorAll('.top-tab-btn').forEach((btn, bIdx) => btn.classList.toggle('active', bIdx === i));
 
     document.querySelectorAll('.section-pane').forEach((pane, pIdx) => {
       pane.classList.toggle('is-open', pIdx === i);
@@ -863,25 +1112,25 @@
         }
       }
     });
-
-    selectBottomTab(0);
+    selectMainMode(0);
   }
 
-  function selectBottomTab(idx) {
-    const i = Number(idx);
-    document.querySelectorAll('.bottom-btn').forEach((btn, bIdx) => {
-      btn.classList.toggle('active', bIdx === i);
+  function selectMainMode(mode) {
+    const m = Number(mode);
+    if (m === 2) {
+      toggleSidebar(true);
+      return;
+    }
+    const paneMap = { 0: 'modePane0', 1: 'modePane1', 3: 'modePane3' };
+    document.querySelectorAll('.mode-pane').forEach((p) => p.classList.remove('is-open'));
+    const target = document.getElementById(paneMap[m] || 'modePane0');
+    if (target) target.classList.add('is-open');
+
+    document.querySelectorAll('.bottom-btn').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.getAttribute('data-bottom')) === m);
     });
-    document.querySelectorAll('.bottom-pane').forEach((pane, pIdx) => {
-      pane.classList.toggle('is-open', pIdx === i);
-      if (pIdx === i) {
-        const card = pane.querySelector('.motion-in');
-        if (card) {
-          card.classList.remove('motion-in');
-          void card.offsetWidth;
-          card.classList.add('motion-in');
-        }
-      }
+    document.querySelectorAll('.desktop-nav-pill').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.getAttribute('data-mode')) === m);
     });
   }
 
@@ -889,265 +1138,420 @@
     btn.addEventListener('click', () => selectTopSection(btn.getAttribute('data-top')));
   });
   document.querySelectorAll('.bottom-btn').forEach((btn) => {
-    btn.addEventListener('click', () => selectBottomTab(btn.getAttribute('data-bottom')));
+    btn.addEventListener('click', () => selectMainMode(btn.getAttribute('data-bottom')));
+  });
+  document.querySelectorAll('.desktop-nav-pill').forEach((btn) => {
+    btn.addEventListener('click', () => selectMainMode(btn.getAttribute('data-mode')));
   });
 
-  // Study
+  // SECTION 0: STUDY
+  const defaultSubjects = [
+    { name: 'Mathematics (IOQM)', pct: 75 },
+    { name: 'Science', pct: 68 },
+    { name: 'English & Hindi', pct: 72 },
+    { name: 'Social Science', pct: 65 },
+    { name: 'Computer / AI', pct: 80 }
+  ];
+  let subjects = safeParse('pl_nat_subjects', defaultSubjects);
+
   function syncStudyBar() {
-    const sel = document.getElementById('studyPicker');
-    const pct = Number(sel.value);
-    const label = sel.selectedOptions[0].text.split('—')[0].trim();
-    document.getElementById('studySubjName').textContent = label;
-    document.getElementById('studyPctText').textContent = `${pct}%`;
-    document.getElementById('studyBar').style.width = `${pct}%`;
+    const idx = Number(document.getElementById('studyPicker').value) || 0;
+    const s = subjects[idx] || subjects[0];
+    document.getElementById('studySubjName').textContent = s.name;
+    document.getElementById('studyPctText').textContent = `${s.pct}%`;
+    document.getElementById('studyBar').style.width = `${s.pct}%`;
+    const avg = Math.round(subjects.reduce((acc, item) => acc + item.pct, 0) / subjects.length);
+    document.getElementById('studyAvgChip').textContent = `${avg}% Avg`;
+    localStorage.setItem('pl_nat_subjects', JSON.stringify(subjects));
   }
   function pickSubjectIndex(i) {
-    const sel = document.getElementById('studyPicker');
-    sel.selectedIndex = i;
+    document.getElementById('studyPicker').value = String(i);
     syncStudyBar();
   }
   function bumpStudy(delta) {
-    const sel = document.getElementById('studyPicker');
-    const next = Math.max(0, Math.min(100, Number(sel.value) + delta));
-    sel.value = String(next);
-    const opt = sel.selectedOptions[0];
-    const baseName = opt.text.split('—')[0].trim();
-    opt.text = `${baseName} — ${next}%`;
+    const idx = Number(document.getElementById('studyPicker').value) || 0;
+    subjects[idx].pct = Math.max(0, Math.min(100, subjects[idx].pct + delta));
     syncStudyBar();
   }
 
-  // Athlete & Diet
-  let reps = [20, 15, 10];
-  let mealsDone = 3;
-  let madeShots = 20;
-  function logQuickWorkout() {
-    reps[0] += 10;
-    madeShots += 5;
-    document.getElementById('workoutScore').textContent = `${reps[0]} / ${reps[1]} / ${reps[2]}`;
-    document.getElementById('drillScore').textContent = `30m • ${madeShots} Made`;
+  // SECTION 1: ATHLETE & VEG DIET
+  let athleteData = safeParse('pl_nat_athlete', {
+    pushups: 20, abs: 15, legs: 10, shots: 20,
+    meals: [
+      { label: 'Morning — Sprouts', done: false },
+      { label: '10:30 AM — 2 Chapatis', done: false },
+      { label: '1:45 PM — 2 Chapatis + Chaas', done: false },
+      { label: 'Evening — Sprouts', done: false },
+      { label: 'Dinner — 2 Chapatis (Less Butter)', done: false }
+    ]
+  });
+
+  function renderAthlete() {
+    document.getElementById('workoutScore').textContent = `${athleteData.pushups} / ${athleteData.abs} / ${athleteData.legs}`;
+    document.getElementById('drillScore').textContent = `30m • ${athleteData.shots} Made`;
+    const doneCount = athleteData.meals.filter((m) => m.done).length;
+    document.getElementById('fuelChip').textContent = `${doneCount} / ${athleteData.meals.length} Meals`;
+    document.getElementById('mealChecklist').innerHTML = athleteData.meals.map((m, i) => `
+      <div class="stat-row ${m.done ? 'is-done' : ''}" style="cursor:pointer;" onclick="toggleMeal(${i})">
+        <span>${m.label}</span>
+        <strong>${m.done ? '✓ Done' : '○'}</strong>
+      </div>
+    `).join('');
+    localStorage.setItem('pl_nat_athlete', JSON.stringify(athleteData));
   }
-  function logQuickMeal() {
-    mealsDone = mealsDone >= 5 ? 0 : mealsDone + 1;
-    document.getElementById('mealScore').textContent = `${mealsDone} / 5 Done`;
+  function addReps(key, amt) {
+    athleteData[key] = (athleteData[key] || 0) + amt;
+    renderAthlete();
+  }
+  function toggleMeal(i) {
+    athleteData.meals[i].done = !athleteData.meals[i].done;
+    renderAthlete();
   }
 
-  // Legend Timer with Ring Arc
+  // SECTION 2: LEGEND DUAL-MODE TIMER
+  let timerMode = 'countdown';
   let customMins = 60;
-  let totalSecs = customMins * 60;
+  let totalSecs = 60 * 60;
   let secs = totalSecs;
+  let swSecs = 0;
   let timerRef = null;
-  const RING_CIRC = 396;
+  let laps = [];
+  let focusMinutesToday = Number(localStorage.getItem('pl_focus_mins') || '0');
+  const ARC_CIRC = 440;
+
+  function formatTime(s) {
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const rem = s % 60;
+    if (hrs > 0) return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  }
 
   function drawTimer() {
-    const m = String(Math.floor(secs / 60)).padStart(2, '0');
-    const s = String(secs % 60).padStart(2, '0');
-    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
-    const ratio = totalSecs > 0 ? Math.max(0, Math.min(1, secs / totalSecs)) : 0;
-    document.getElementById('timerRingArc').style.strokeDashoffset = RING_CIRC * (1 - ratio);
+    document.getElementById('focusTotalChip').textContent = `${focusMinutesToday}m Focused`;
+    const arc = document.getElementById('timerRingArc');
+    if (timerMode === 'countdown') {
+      document.getElementById('timerDisplay').textContent = formatTime(secs);
+      const ratio = totalSecs > 0 ? Math.max(0, Math.min(1, secs / totalSecs)) : 0;
+      arc.style.strokeDashoffset = ARC_CIRC * (1 - ratio);
+    } else {
+      document.getElementById('timerDisplay').textContent = formatTime(swSecs);
+      const cycleRatio = (swSecs % 60) / 60;
+      arc.style.strokeDashoffset = ARC_CIRC * (1 - cycleRatio);
+    }
   }
+
+  function setTimerMode(mode) {
+    clearInterval(timerRef);
+    timerRef = null;
+    timerMode = mode;
+    document.getElementById('timerStage').classList.remove('running');
+    document.getElementById('startPauseBtn').textContent = 'Start';
+    document.getElementById('timerStatusText').textContent = 'Ready';
+    document.getElementById('modeCountdownBtn').classList.toggle('active', mode === 'countdown');
+    document.getElementById('modeStopwatchBtn').classList.toggle('active', mode === 'stopwatch');
+    document.getElementById('countdownPresets').style.display = mode === 'countdown' ? 'flex' : 'none';
+    document.getElementById('customMinRow').style.display = mode === 'countdown' ? 'flex' : 'none';
+    document.getElementById('lapBtn').style.display = mode === 'stopwatch' ? 'inline-block' : 'none';
+    document.getElementById('lapListBox').style.display = (mode === 'stopwatch' && laps.length) ? 'block' : 'none';
+    document.getElementById('ringCaption').textContent = mode === 'countdown' ? 'Countdown' : 'Stopwatch';
+    drawTimer();
+  }
+
   function applyCustomMinutes(mins) {
     const clean = Math.max(1, Math.min(999, Number(mins) || 1));
     clearInterval(timerRef);
     timerRef = null;
-    document.getElementById('startPauseBtn').textContent = 'Start';
-    document.getElementById('timerModeBadge').textContent = 'Countdown';
     customMins = clean;
     totalSecs = clean * 60;
     secs = totalSecs;
     document.getElementById('customMinutesInput').value = clean;
+    document.getElementById('timerStage').classList.remove('running');
+    document.getElementById('startPauseBtn').textContent = 'Start';
+    document.getElementById('timerStatusText').textContent = `${clean}m Ready`;
     drawTimer();
   }
-  function setFromInput() {
-    applyCustomMinutes(document.getElementById('customMinutesInput').value);
+
+  function setFromInput() { applyCustomMinutes(document.getElementById('customMinutesInput').value); }
+
+  function resetTimerAction() {
+    clearInterval(timerRef);
+    timerRef = null;
+    document.getElementById('timerStage').classList.remove('running');
+    document.getElementById('startPauseBtn').textContent = 'Start';
+    document.getElementById('timerStatusText').textContent = 'Ready';
+    if (timerMode === 'countdown') {
+      secs = customMins * 60;
+      totalSecs = secs;
+    } else {
+      swSecs = 0;
+      laps = [];
+      document.getElementById('lapItems').innerHTML = '';
+      document.getElementById('lapListBox').style.display = 'none';
+    }
+    drawTimer();
   }
-  function resetCustomTimer() {
-    applyCustomMinutes(customMins);
-  }
+
   function toggleTimer() {
     const btn = document.getElementById('startPauseBtn');
+    const stage = document.getElementById('timerStage');
     if (timerRef) {
       clearInterval(timerRef);
       timerRef = null;
+      stage.classList.remove('running');
       btn.textContent = 'Start';
-      document.getElementById('timerModeBadge').textContent = 'Paused';
+      document.getElementById('timerStatusText').textContent = 'Paused';
     } else {
+      stage.classList.add('running');
       btn.textContent = 'Pause';
-      document.getElementById('timerModeBadge').textContent = 'Running';
+      document.getElementById('timerStatusText').textContent = 'Running';
       timerRef = setInterval(() => {
-        if (secs > 0) {
-          secs--;
-          drawTimer();
+        if (timerMode === 'countdown') {
+          if (secs > 0) {
+            secs--;
+            drawTimer();
+          } else {
+            clearInterval(timerRef);
+            timerRef = null;
+            stage.classList.remove('running');
+            btn.textContent = 'Start';
+            document.getElementById('timerStatusText').textContent = 'Complete';
+            focusMinutesToday += customMins;
+            localStorage.setItem('pl_focus_mins', String(focusMinutesToday));
+            drawTimer();
+            showRinging(`Focus Session Complete (${customMins}m)`);
+          }
         } else {
-          clearInterval(timerRef);
-          timerRef = null;
-          btn.textContent = 'Start';
-          document.getElementById('timerModeBadge').textContent = 'Done';
-          showRinging('Legend Timer Complete!');
+          swSecs++;
+          drawTimer();
         }
       }, 1000);
     }
   }
 
-  // Upgraded Alarms (Sound + Vibration + Optional Voice + Snooze)
-  let alarmInterval = null;
-  let lastAlarmMessage = 'Alarm Ringing';
+  function recordLap() {
+    laps.unshift(formatTime(swSecs));
+    document.getElementById('lapListBox').style.display = 'block';
+    document.getElementById('lapItems').innerHTML = laps.slice(0, 6).map((t, i) => `
+      <div class="stat-row" style="margin-bottom:5px;padding:7px 10px;">
+        <span>Lap ${laps.length - i}</span>
+        <strong>${t}</strong>
+      </div>
+    `).join('');
+  }
 
-  function beepNow() {
+  // UPGRADED ALARMS (3 Natural Tones + Voice + Snooze)
+  let alarmLoop = null;
+  let lastAlarmMsg = 'Alarm Ringing';
+
+  function playSelectedTone(toneOverride) {
+    const tone = toneOverride || document.getElementById('alarmToneSelect').value;
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      [659.25, 880, 1174.66].forEach((freq, i) => {
+      const patterns = {
+        forest: [523.25, 659.25, 783.99],
+        bell: [880, 1174.66],
+        pulse: [740, 740, 987.77]
+      };
+      (patterns[tone] || patterns.forest).forEach((freq, i) => {
         const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
-        g.gain.setValueAtTime(0.22, ctx.currentTime + i * 0.12);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.4);
-        osc.connect(g);
-        g.connect(ctx.destination);
-        osc.start(ctx.currentTime + i * 0.12);
-        osc.stop(ctx.currentTime + i * 0.12 + 0.42);
+        const gain = ctx.createGain();
+        osc.type = tone === 'pulse' ? 'triangle' : 'sine';
+        const start = ctx.currentTime + i * 0.16;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.22, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.48);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.5);
       });
     } catch (e) {}
   }
 
-  function speakAlarmText(msg) {
+  function speakAlarm(msg) {
     try {
       if (document.getElementById('voiceAlarmToggle').checked && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(msg);
-        utter.rate = 1.0;
-        window.speechSynthesis.speak(utter);
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(msg));
       }
     } catch (e) {}
   }
 
-  function showRinging(msg) {
-    lastAlarmMessage = msg;
+  function showRinging(msg, tone) {
+    lastAlarmMsg = msg;
     document.getElementById('ringAlertText').textContent = msg;
     document.getElementById('ringAlert').classList.add('show');
-    beepNow();
-    speakAlarmText(msg);
-    if (navigator.vibrate) navigator.vibrate([350, 150, 350, 150, 400]);
-    clearInterval(alarmInterval);
-    alarmInterval = setInterval(() => {
-      beepNow();
-      if (navigator.vibrate) navigator.vibrate([350, 150, 350]);
-    }, 2000);
+    playSelectedTone(tone);
+    speakAlarm(msg);
+    if (navigator.vibrate) navigator.vibrate([320, 140, 320, 140, 380]);
+    clearInterval(alarmLoop);
+    alarmLoop = setInterval(() => {
+      playSelectedTone(tone);
+      if (navigator.vibrate) navigator.vibrate([300, 140, 300]);
+    }, 2200);
   }
 
   function dismissAlarm() {
-    clearInterval(alarmInterval);
+    clearInterval(alarmLoop);
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     document.getElementById('ringAlert').classList.remove('show');
   }
 
-  function snoozeAlarm(addMins) {
+  function snoozeAlarm(mins) {
     dismissAlarm();
-    const d = new Date(Date.now() + addMins * 60000);
-    const hh = String(d.getHours()).padStart(2, '0');
-    const mm = String(d.getMinutes()).padStart(2, '0');
-    examAlarms.push({ time: `${hh}:${mm}`, label: `Snoozed: ${lastAlarmMessage}`, on: true });
+    const d = new Date(Date.now() + mins * 60000);
+    const t = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    examAlarms.push({ time: t, label: `Snoozed: ${lastAlarmMsg}`, tone: 'forest', on: true });
     renderExamAlarms();
   }
 
-  let examAlarms = JSON.parse(localStorage.getItem('pl_exam_alarms') || JSON.stringify([
-    { time: '09:00', label: 'IOQM & Exam Alarm', on: true }
-  ]));
-  let lastRingMin = '';
+  let examAlarms = safeParse('pl_nat_alarms', [
+    { time: '09:00', label: 'Exam & IOQM Practice', tone: 'forest', on: true },
+    { time: '10:30', label: 'School Lunch (2 Chapatis)', tone: 'bell', on: true },
+    { time: '13:45', label: 'After School Meal + Chaas', tone: 'bell', on: true }
+  ]);
+  let lastRingKey = '';
 
   function renderExamAlarms() {
-    const box = document.getElementById('examAlarmList');
-    box.innerHTML = examAlarms.map((a, i) => `
+    document.getElementById('examAlarmList').innerHTML = examAlarms.map((a, i) => `
       <div class="stat-row" style="margin-bottom:6px;">
-        <span><strong>${a.time}</strong> — ${a.label}</span>
+        <div>
+          <strong>${a.time}</strong> — ${a.label}
+          <div style="font-size:0.7rem;color:var(--ink-faint);text-transform:capitalize;">${a.tone || 'forest'} tone</div>
+        </div>
         <div style="display:flex;gap:6px;">
-          <button type="button" class="action-btn" style="padding:5px 10px;" onclick="toggleExamAlarm(${i})">${a.on ? 'ON' : 'OFF'}</button>
-          <button type="button" class="ghost-btn" style="padding:5px 8px;" onclick="removeExamAlarm(${i})">✕</button>
+          <button type="button" class="${a.on ? 'action-btn' : 'ghost-btn'}" style="padding:5px 10px;font-size:0.75rem;" onclick="toggleExamAlarm(${i})">${a.on ? 'ON' : 'OFF'}</button>
+          <button type="button" class="ghost-btn" style="padding:5px 8px;font-size:0.75rem;" onclick="removeExamAlarm(${i})">✕</button>
         </div>
       </div>
     `).join('');
-    localStorage.setItem('pl_exam_alarms', JSON.stringify(examAlarms));
+    localStorage.setItem('pl_nat_alarms', JSON.stringify(examAlarms));
   }
+
   function saveExamAlarm() {
     const time = document.getElementById('examAlarmTime').value;
     const label = document.getElementById('examAlarmLabel').value.trim() || 'Exam Alarm';
+    const tone = document.getElementById('alarmToneSelect').value;
     if (!time) return;
-    examAlarms.push({ time, label, on: true });
+    examAlarms.push({ time, label, tone, on: true });
+    document.getElementById('examAlarmLabel').value = '';
     renderExamAlarms();
   }
-  function toggleExamAlarm(i) {
-    examAlarms[i].on = !examAlarms[i].on;
-    renderExamAlarms();
-  }
-  function removeExamAlarm(i) {
-    examAlarms.splice(i, 1);
-    renderExamAlarms();
-  }
+  function toggleExamAlarm(i) { examAlarms[i].on = !examAlarms[i].on; renderExamAlarms(); }
+  function removeExamAlarm(i) { examAlarms.splice(i, 1); renderExamAlarms(); }
 
   setInterval(() => {
     const now = new Date();
     const cur = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    if (cur !== lastRingMin) {
-      examAlarms.forEach(a => {
+    if (cur !== lastRingKey) {
+      examAlarms.forEach((a) => {
         if (a.on && a.time === cur) {
-          lastRingMin = cur;
-          showRinging(`${a.label} (${a.time})`);
+          lastRingKey = cur;
+          showRinging(`${a.label} (${a.time})`, a.tone);
         }
       });
     }
   }, 1000);
 
-  // Goals
-  let goals = JSON.parse(localStorage.getItem('pl_white_goals') || JSON.stringify([
-    { date: new Date().toISOString().slice(0, 10), text: 'Daily Math & Exercise Target' }
-  ]));
+  // SECTION 3: GOALS & EXAM MARKS
+  let goals = safeParse('pl_nat_goals', [
+    { date: new Date().toISOString().slice(0, 10), tag: 'Target', text: 'Complete 25 Math & Science Practice Questions' }
+  ]);
   function renderGoals() {
-    const box = document.getElementById('goalList');
-    box.innerHTML = goals.map((g, i) => `
+    document.getElementById('goalCountChip').textContent = `${goals.length} Active`;
+    document.getElementById('goalList').innerHTML = goals.map((g, i) => `
       <div class="stat-row">
-        <span><strong>${g.date || 'Target'}:</strong> ${g.text}</span>
-        <button type="button" class="ghost-btn" style="padding:4px 9px;" onclick="removeGoal(${i})">✕</button>
+        <div>
+          <span style="font-size:0.7rem;font-weight:800;color:var(--inner-accent);text-transform:uppercase;">${g.tag || 'Goal'} • ${g.date || 'Soon'}</span>
+          <div style="font-weight:600;margin-top:2px;">${g.text}</div>
+        </div>
+        <button type="button" class="ghost-btn" style="padding:5px 9px;" onclick="removeGoal(${i})">✕</button>
       </div>
     `).join('');
-    localStorage.setItem('pl_white_goals', JSON.stringify(goals));
+    localStorage.setItem('pl_nat_goals', JSON.stringify(goals));
   }
   function saveGoal() {
     const date = document.getElementById('goalDateInput').value;
+    const tag = document.getElementById('goalTagInput').value;
     const text = document.getElementById('goalTextInput').value.trim();
     if (!text) return;
-    goals.unshift({ date, text });
+    goals.unshift({ date, tag, text });
     document.getElementById('goalTextInput').value = '';
     renderGoals();
   }
-  function removeGoal(i) {
-    goals.splice(i, 1);
-    renderGoals();
+  function removeGoal(i) { goals.splice(i, 1); renderGoals(); }
+
+  // AI STUDIO SIDEBAR & VOICE DICTATION
+  let activeAiMode = 'coach';
+  document.querySelectorAll('.ai-mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeAiMode = btn.getAttribute('data-aimode');
+      document.querySelectorAll('.ai-mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  function useQuickPrompt(mode, promptText) {
+    activeAiMode = mode;
+    document.querySelectorAll('.ai-mode-btn').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-aimode') === mode);
+    });
+    document.getElementById('aiPromptInput').value = promptText;
+    runAiStudio();
   }
 
-  // Settings & Multi-Mode AI Studio (Coach, Concept Solver, Quiz)
+  function startVoiceDictation() {
+    const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const btn = document.getElementById('voiceDictateBtn');
+    const out = document.getElementById('aiOutputBox');
+    if (!Rec) {
+      out.textContent = 'Voice dictation requires Chrome over HTTPS.';
+      return;
+    }
+    const rec = new Rec();
+    rec.lang = 'en-IN';
+    btn.classList.add('mic-listening');
+    rec.onresult = (e) => {
+      document.getElementById('aiPromptInput').value = e.results[0][0].transcript;
+      btn.classList.remove('mic-listening');
+    };
+    rec.onerror = () => btn.classList.remove('mic-listening');
+    rec.onend = () => btn.classList.remove('mic-listening');
+    rec.start();
+  }
+
+  function copyAiOutput() {
+    const text = document.getElementById('aiOutputBox').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(text);
+  }
+
   function saveKey() {
     const val = document.getElementById('apiKeyInput').value.trim();
     if (!val) return;
     localStorage.setItem('acc_gemini_key', val);
-    document.getElementById('keyStatus').textContent = 'API key saved.';
+    document.getElementById('keyStatus').textContent = 'Gemini API key saved locally.';
   }
 
-  async function runAiStudio(inputId, replyId, btnId) {
+  async function runAiStudio() {
     const key = (localStorage.getItem('acc_gemini_key') || '').trim();
-    const q = document.getElementById(inputId).value.trim();
-    const out = document.getElementById(replyId);
-    const mode = document.getElementById('aiToolSelect') ? document.getElementById('aiToolSelect').value : 'coach';
-    if (!key) { out.textContent = 'Save your Gemini API key in Settings first.'; return; }
+    const q = document.getElementById('aiPromptInput').value.trim();
+    const out = document.getElementById('aiOutputBox');
+    const btn = document.getElementById('aiRunBtn');
+    if (!key) {
+      out.textContent = 'Please save your Gemini API key (AIza...) in Settings first.';
+      return;
+    }
     if (!q) return;
 
-    const btn = btnId ? document.getElementById(btnId) : null;
-    if (btn) btn.disabled = true;
-    out.textContent = 'Thinking with Gemini...';
+    btn.disabled = true;
+    btn.textContent = 'Thinking...';
+    out.textContent = 'Contacting Gemini...';
 
-    const modeMap = {
-      coach: 'You are an encouraging AI Coach for a student-athlete. Give crisp, actionable study and training advice.',
-      solver: 'You are an expert Olympiad and school subject tutor. Break down concepts step by step clearly.',
-      quiz: 'You are an exam practice creator. Generate clear practice questions followed by brief answer keys.'
+    const instructions = {
+      coach: 'You are a calm, focused AI Coach for a student-athlete. Give clear, concise, actionable guidance.',
+      solver: 'You are an expert Olympiad and school tutor. Explain step by step cleanly without clutter.',
+      quiz: 'You are an exam drill generator. Write crisp practice questions followed by a short answer key.',
+      routine: 'You are a daily schedule designer. Create realistic, balanced study, workout, and meal blocks.'
     };
 
     try {
@@ -1155,21 +1559,22 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: modeMap[mode] || modeMap.coach }] },
+          systemInstruction: { parts: [{ text: instructions[activeAiMode] || instructions.coach }] },
           contents: [{ role: 'user', parts: [{ text: q }] }]
         })
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || 'Request failed');
-      out.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response.';
+      if (!res.ok) throw new Error(data.error?.message || 'API request failed');
+      out.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
     } catch (e) {
       out.textContent = 'Error: ' + e.message;
     } finally {
-      if (btn) btn.disabled = false;
+      btn.disabled = false;
+      btn.textContent = 'Ask AI';
     }
   }
 
-  // Init
+  // Initialize Everything
   updateGreeting();
   document.getElementById('goalDateInput').value = new Date().toISOString().slice(0, 10);
   if (localStorage.getItem('pl_user_name')) {
@@ -1177,8 +1582,10 @@
   }
   if (localStorage.getItem('acc_gemini_key')) {
     document.getElementById('apiKeyInput').value = localStorage.getItem('acc_gemini_key');
-    document.getElementById('keyStatus').textContent = 'API key active.';
+    document.getElementById('keyStatus').textContent = 'Gemini API key active.';
   }
+  syncStudyBar();
+  renderAthlete();
   drawTimer();
   renderExamAlarms();
   renderGoals();
