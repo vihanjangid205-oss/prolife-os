@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#F3EFE8" id="metaThemeColor" />
-  <title>ProLife OS • Extreme Liquid Glass</title>
+  <title>ProLife OS • Final Legend Edition</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -12,7 +12,7 @@
       --canvas: #F3EFE8;
       --glass-ultra: rgba(255, 253, 249, 0.26);
       --glass-mid: rgba(255, 253, 249, 0.42);
-      --glass-strong: rgba(255, 253, 249, 0.62);
+      --glass-strong: rgba(255, 253, 249, 0.64);
       --glass-rim: rgba(255, 255, 255, 0.78);
       --glass-rim-soft: rgba(255, 255, 255, 0.45);
       --glass-shadow: rgba(24, 34, 28, 0.10);
@@ -24,16 +24,15 @@
       --ink-faint: #67756B;
       --input-bg: rgba(255, 255, 255, 0.48);
       --row-bg: rgba(255, 255, 255, 0.44);
-      --row-hover: rgba(255, 255, 255, 0.66);
+      --row-hover: rgba(255, 255, 255, 0.68);
 
-      /* Ambient Liquid Orbs (Light) */
       --orb-1: #7FC8A9;
       --orb-2: #F0B67F;
       --orb-3: #8CC0DE;
       --orb-4: #E8998D;
       --orb-opacity: 0.72;
 
-      /* Dynamic Section Inner Glass (Updated by JS) */
+      /* Dynamic Section Inner Glass */
       --inner-bg: rgba(196, 224, 208, 0.30);
       --inner-tint: rgba(164, 206, 184, 0.34);
       --inner-border: rgba(45, 90, 67, 0.34);
@@ -50,7 +49,7 @@
       --canvas: #0B0F0D;
       --glass-ultra: rgba(20, 27, 23, 0.30);
       --glass-mid: rgba(24, 33, 28, 0.44);
-      --glass-strong: rgba(22, 30, 26, 0.68);
+      --glass-strong: rgba(22, 30, 26, 0.70);
       --glass-rim: rgba(255, 255, 255, 0.24);
       --glass-rim-soft: rgba(255, 255, 255, 0.12);
       --glass-shadow: rgba(0, 0, 0, 0.52);
@@ -64,7 +63,6 @@
       --row-bg: rgba(255, 255, 255, 0.08);
       --row-hover: rgba(255, 255, 255, 0.15);
 
-      /* Ambient Liquid Orbs (Dark) */
       --orb-1: #1F7A54;
       --orb-2: #B86B24;
       --orb-3: #286678;
@@ -90,9 +88,7 @@
       transition: background 0.65s var(--smooth), color 0.45s var(--smooth);
     }
 
-    /* =====================================================
-       EXTREME ANIMATED LIQUID FIELD (REFRACTS THROUGH GLASS)
-       ===================================================== */
+    /* Animated Liquid Backdrop */
     .liquid-backdrop {
       position: fixed;
       inset: 0;
@@ -100,7 +96,6 @@
       overflow: hidden;
       pointer-events: none;
     }
-
     .liquid-orb {
       position: absolute;
       filter: blur(72px);
@@ -108,7 +103,6 @@
       will-change: transform, border-radius;
       transition: background 0.7s var(--smooth), opacity 0.6s ease;
     }
-
     .orb-1 {
       width: 420px; height: 420px;
       background: radial-gradient(circle at 30% 30%, var(--orb-1), transparent 72%);
@@ -154,9 +148,7 @@
       100% { transform: translate(-65px, -75px) scale(1.22); border-radius: 62% 38% 40% 60% / 58% 42% 58% 42%; }
     }
 
-    /* =====================================================
-       WORKSPACE LAYOUT — LEFT SIDEBAR ON DESKTOP & MOBILE
-       ===================================================== */
+    /* Workspace Layout — Left Sidebar on Laptop & Slide-Out from Left on Phone */
     .workspace {
       max-width: 1120px;
       margin: 0 auto;
@@ -168,10 +160,7 @@
 
     @media (min-width: 920px) {
       body { padding: 24px 28px 40px; }
-      .workspace {
-        /* SIDEBAR ON LEFT SIDE */
-        grid-template-columns: 350px minmax(0, 1fr);
-      }
+      .workspace { grid-template-columns: 356px minmax(0, 1fr); }
       .mobile-only-btn { display: none !important; }
       .bottom-dock { display: none !important; }
       .sidebar-backdrop { display: none !important; }
@@ -189,9 +178,7 @@
       .sidebar-close-btn { display: none !important; }
     }
 
-    /* =====================================================
-       EXTREME LIQUID GLASS PANEL + SPECULAR REFRACTION
-       ===================================================== */
+    /* Extreme Liquid Glass Panel */
     .liquid-panel {
       position: relative;
       overflow: hidden;
@@ -204,24 +191,16 @@
         0 18px 42px var(--glass-shadow),
         inset 0 1.5px 1px var(--glass-rim),
         inset 0 -1.5px 2px var(--glass-rim-soft);
-      transition: background 0.5s var(--smooth), border-color 0.5s var(--smooth), transform 0.35s var(--spring), box-shadow 0.35s var(--smooth);
+      transition: background 0.5s var(--smooth), border-color 0.5s var(--smooth), transform 0.35s var(--spring);
     }
-
-    /* Animated Refractive Glare Sweep */
     .liquid-panel::before {
       content: "";
       position: absolute;
       inset: -1px;
-      background: radial-gradient(
-        340px circle at var(--mx, 22%) var(--my, 16%),
-        var(--glare),
-        transparent 62%
-      );
+      background: radial-gradient(340px circle at var(--mx, 22%) var(--my, 16%), var(--glare), transparent 62%);
       opacity: 0.72;
       pointer-events: none;
-      transition: opacity 0.4s ease;
     }
-
     .liquid-panel::after {
       content: "";
       position: absolute;
@@ -235,20 +214,13 @@
       pointer-events: none;
       animation: liquidSweep 9s ease-in-out infinite;
     }
-
     @keyframes liquidSweep {
       0%, 62% { left: -140%; }
       100% { left: 165%; }
     }
+    .liquid-panel > * { position: relative; z-index: 1; }
 
-    .liquid-panel > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* =====================================================
-       LEFT SIDEBAR (SLIDES FROM LEFT ON MOBILE)
-       ===================================================== */
+    /* Left Sidebar */
     .sidebar-backdrop {
       position: fixed;
       inset: 0;
@@ -260,16 +232,13 @@
       pointer-events: none;
       transition: opacity 0.35s var(--smooth);
     }
-    .sidebar-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .left-sidebar {
       position: fixed;
       top: 0;
       left: -380px;
-      width: 342px;
+      width: 344px;
       max-width: 89vw;
       height: 100vh;
       z-index: 90;
@@ -291,7 +260,6 @@
       gap: 6px;
       margin-bottom: 14px;
     }
-
     .side-nav-btn {
       background: var(--row-bg);
       backdrop-filter: blur(14px);
@@ -312,9 +280,42 @@
       box-shadow: 0 6px 16px var(--inner-accent-soft);
     }
 
-    /* =====================================================
-       TOP GREETING BAR
-       ===================================================== */
+    /* 4 AI Voices Selector */
+    .voice-box {
+      background: var(--glass-ultra);
+      border: 1px solid var(--glass-rim-soft);
+      border-radius: 16px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .voice-chip {
+      background: var(--row-bg);
+      border: 1px solid var(--glass-rim-soft);
+      border-radius: 12px;
+      padding: 7px 8px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.25s var(--spring);
+    }
+    .voice-chip:hover { background: var(--row-hover); transform: translateY(-1px); }
+    .voice-chip.active {
+      background: var(--inner-bg);
+      border-color: var(--inner-accent);
+      color: var(--inner-accent);
+      box-shadow: 0 4px 12px var(--inner-accent-soft);
+    }
+    .voice-name { font-size: 0.76rem; font-weight: 800; display: block; }
+    .voice-desc { font-size: 0.66rem; color: var(--ink-faint); display: block; margin-top: 1px; }
+    .voice-chip.active .voice-desc { color: var(--inner-accent); opacity: 0.85; }
+
+    /* Top Greeting Header */
     .greeting-bar {
       padding: 15px 18px;
       margin-bottom: 14px;
@@ -324,14 +325,7 @@
       gap: 12px;
       animation: smoothRise 0.55s var(--spring);
     }
-
-    .greet-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
+    .greet-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .greet-eyebrow {
       font-size: 0.7rem;
       font-weight: 800;
@@ -340,7 +334,6 @@
       color: var(--inner-accent);
       transition: color 0.35s ease;
     }
-
     .greet-heading {
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1.42rem;
@@ -350,12 +343,7 @@
       margin-top: 1px;
       line-height: 1.2;
     }
-
-    .greet-note {
-      font-size: 0.76rem;
-      color: var(--ink-soft);
-      margin-top: 2px;
-    }
+    .greet-note { font-size: 0.76rem; color: var(--ink-soft); margin-top: 2px; }
 
     .pill-glass-btn {
       background: var(--glass-mid);
@@ -378,9 +366,7 @@
     .pill-glass-btn:hover { background: var(--glass-strong); transform: translateY(-2px); }
     .pill-glass-btn:active { transform: scale(0.92); }
 
-    /* =====================================================
-       STICKY TOP SECTION SWITCHER
-       ===================================================== */
+    /* Top Section Switcher */
     .top-bar-wrap {
       position: sticky;
       top: 10px;
@@ -389,18 +375,10 @@
       margin-bottom: 16px;
       border-radius: 22px;
     }
-
-    .top-tabs {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-    }
-
+    .top-tabs { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); }
     .top-indicator {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
+      top: 0; bottom: 0; left: 0;
       width: 25%;
       background: var(--inner-tint);
       backdrop-filter: blur(18px);
@@ -410,7 +388,6 @@
       transition: transform 0.52s var(--spring), background 0.42s var(--smooth), border-color 0.42s var(--smooth);
       pointer-events: none;
     }
-
     .top-tab-btn {
       position: relative;
       z-index: 1;
@@ -427,7 +404,6 @@
     .top-tab-btn:active { transform: scale(0.92); }
     .top-tab-btn.active { color: var(--inner-accent); font-weight: 800; }
 
-    /* Panes & Smooth Spring Entrance */
     .section-pane, .mode-pane { display: none; }
     .section-pane.is-open, .mode-pane.is-open { display: block; }
 
@@ -437,18 +413,8 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .content-card {
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 13px;
-      gap: 10px;
-    }
+    .content-card { padding: 18px; margin-bottom: 16px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; gap: 10px; }
     .card-title { font-size: 1.06rem; font-weight: 800; letter-spacing: -0.2px; color: var(--ink); }
 
     .badge-chip {
@@ -463,7 +429,6 @@
       transition: all 0.35s var(--smooth);
     }
 
-    /* Ultra-Translucent Color-Shifting Inner Box */
     .colored-inner-box {
       background: linear-gradient(155deg, var(--inner-bg) 0%, var(--inner-tint) 100%);
       backdrop-filter: blur(26px) saturate(180%);
@@ -487,7 +452,6 @@
       backdrop-filter: blur(18px);
       border: 1px solid var(--glass-rim-soft);
     }
-
     .legend-chip {
       display: inline-flex;
       align-items: center;
@@ -506,21 +470,15 @@
     .legend-chip:nth-child(2) { animation-delay: 0.35s; }
     .legend-chip:nth-child(3) { animation-delay: 0.7s; }
     .legend-chip:nth-child(4) { animation-delay: 1.05s; }
-
     @keyframes floatChip {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-2.5px); }
     }
-    .legend-chip:hover {
-      transform: translateY(-3px) scale(1.04);
-      border-color: var(--inner-accent);
-      background: var(--glass-strong);
-    }
+    .legend-chip:hover { transform: translateY(-3px) scale(1.04); border-color: var(--inner-accent); background: var(--glass-strong); }
     .legend-chip:active { transform: scale(0.92); }
 
     .legend-dot {
-      width: 8px;
-      height: 8px;
+      width: 8px; height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
       animation: softPulse 2.2s ease-in-out infinite;
@@ -579,7 +537,6 @@
       box-shadow: 0 0 0 3px var(--inner-accent-soft);
     }
 
-    /* Progress & Rows */
     .progress-track {
       height: 12px;
       border-radius: 999px;
@@ -610,10 +567,7 @@
       transition: transform 0.26s var(--spring), background 0.22s ease;
     }
     .stat-row:hover { transform: translateX(3px); background: var(--row-hover); }
-    .stat-row.is-done {
-      border-color: var(--inner-accent);
-      background: var(--inner-accent-soft);
-    }
+    .stat-row.is-done { border-color: var(--inner-accent); background: var(--inner-accent-soft); }
 
     .sub-glass {
       background: var(--glass-ultra);
@@ -622,6 +576,56 @@
       border-radius: 19px;
       padding: 13px;
       margin-top: 12px;
+    }
+
+    /* Interactive Liquid Glass Calendar */
+    .cal-box {
+      background: var(--glass-ultra);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-rim-soft);
+      border-radius: 20px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+    .cal-head { font-size: 0.7rem; font-weight: 800; color: var(--ink-faint); padding-bottom: 3px; }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 13px;
+      background: var(--row-bg);
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.24s var(--spring), background 0.2s ease, border-color 0.2s ease;
+    }
+    .cal-day:hover { background: var(--row-hover); transform: translateY(-2px); }
+    .cal-day:active { transform: scale(0.9); }
+    .cal-day.is-today { border-color: var(--inner-accent); color: var(--inner-accent); }
+    .cal-day.is-selected {
+      background: var(--inner-accent);
+      color: var(--inner-accent-text);
+      box-shadow: 0 6px 16px var(--inner-accent-soft);
+    }
+    .cal-dots { display: flex; gap: 2px; margin-top: 2px; min-height: 5px; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; }
+
+    .countdown-pill {
+      display: inline-block;
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--inner-accent-soft);
+      color: var(--inner-accent);
+      margin-left: 6px;
     }
 
     /* Legend Dual-Mode Timer Stage */
@@ -644,10 +648,7 @@
       cursor: pointer;
       transition: all 0.28s var(--spring);
     }
-    .mode-switch button.active {
-      background: var(--inner-accent);
-      color: var(--inner-accent-text);
-    }
+    .mode-switch button.active { background: var(--inner-accent); color: var(--inner-accent-text); }
 
     .timer-stage {
       display: flex;
@@ -661,22 +662,13 @@
       margin-bottom: 12px;
       transition: box-shadow 0.45s ease, transform 0.35s var(--spring);
     }
-    .timer-stage.running {
-      animation: timerBreath 2.2s ease-in-out infinite;
-    }
+    .timer-stage.running { animation: timerBreath 2.2s ease-in-out infinite; }
     @keyframes timerBreath {
       0%, 100% { box-shadow: 0 0 0 2px var(--inner-accent-soft); transform: scale(1); }
       50% { box-shadow: 0 0 28px 6px var(--inner-accent-soft); transform: scale(1.015); }
     }
 
-    .ring-wrap {
-      position: relative;
-      width: 166px;
-      height: 166px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .ring-wrap { position: relative; width: 166px; height: 166px; display: flex; align-items: center; justify-content: center; }
     .timer-svg { width: 166px; height: 166px; transform: rotate(-90deg); }
     .timer-track { fill: none; stroke: var(--hairline); stroke-width: 10; }
     .timer-arc {
@@ -692,13 +684,8 @@
     .ring-time { font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
     .ring-caption { font-size: 0.7rem; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.7px; margin-top: 2px; }
 
-    /* AI Studio Controls inside Left Sidebar */
-    .ai-mode-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    /* AI Studio Controls */
+    .ai-mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
     .ai-mode-btn {
       background: var(--row-bg);
       border: 1px solid var(--glass-rim-soft);
@@ -712,11 +699,7 @@
       transition: all 0.25s var(--spring);
     }
     .ai-mode-btn:hover { background: var(--row-hover); }
-    .ai-mode-btn.active {
-      background: var(--inner-bg);
-      border-color: var(--inner-border);
-      color: var(--inner-accent);
-    }
+    .ai-mode-btn.active { background: var(--inner-bg); border-color: var(--inner-border); color: var(--inner-accent); }
 
     .ai-output {
       background: var(--input-bg);
@@ -729,22 +712,16 @@
       line-height: 1.55;
       color: var(--ink);
       white-space: pre-wrap;
-      max-height: 240px;
+      max-height: 220px;
       overflow-y: auto;
     }
 
-    .mic-listening {
-      background: #B84C35 !important;
-      color: #FFF !important;
-      animation: softPulse 1.1s infinite;
-    }
+    .mic-listening { background: #B84C35 !important; color: #FFF !important; animation: softPulse 1.1s infinite; }
 
-    /* Mobile Floating Liquid Glass Bottom Dock */
+    /* Mobile Floating Bottom Dock */
     .bottom-dock {
       position: fixed;
-      bottom: 10px;
-      left: 12px;
-      right: 12px;
+      bottom: 10px; left: 12px; right: 12px;
       max-width: 580px;
       margin: 0 auto;
       background: var(--glass-strong);
@@ -796,79 +773,10 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
     .ring-alert.show { display: flex; animation: smoothRise 0.45s var(--spring); }
-    /* Interactive Liquid Glass Calendar */
-    .cal-box {
-      background: var(--glass-ultra);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-rim-soft);
-      border-radius: 20px;
-      padding: 13px;
-      margin-bottom: 12px;
-    }
-    .cal-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      text-align: center;
-    }
-    .cal-head {
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--ink-faint);
-      padding-bottom: 3px;
-    }
-    .cal-day {
-      aspect-ratio: 1;
-      border-radius: 13px;
-      background: var(--row-bg);
-      border: 1px solid transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink);
-      cursor: pointer;
-      transition: transform 0.24s var(--spring), background 0.2s ease, border-color 0.2s ease;
-    }
-    .cal-day:hover {
-      background: var(--row-hover);
-      transform: translateY(-2px);
-    }
-    .cal-day:active { transform: scale(0.9); }
-    .cal-day.is-today {
-      border-color: var(--inner-accent);
-      color: var(--inner-accent);
-    }
-    .cal-day.is-selected {
-      background: var(--inner-accent);
-      color: var(--inner-accent-text);
-      box-shadow: 0 6px 16px var(--inner-accent-soft);
-    }
-    .cal-dots {
-      display: flex;
-      gap: 2px;
-      margin-top: 2px;
-      min-height: 5px;
-    }
-    .cal-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-    }
   </style>
 </head>
 <body>
 
-<!-- EXTREME MORPHING LIQUID BACKDROP -->
 <div class="liquid-backdrop">
   <div class="liquid-orb orb-1"></div>
   <div class="liquid-orb orb-2"></div>
@@ -876,14 +784,11 @@
   <div class="liquid-orb orb-4"></div>
 </div>
 
-<!-- SIDEBAR BACKDROP (MOBILE) -->
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
 
 <div class="workspace">
 
-  <!-- =====================================================
-       LEFT SIDEBAR (PERMANENT LEFT COLUMN ON LAPTOP, SLIDE-IN FROM LEFT ON MOBILE)
-       ===================================================== -->
+  <!-- LEFT SIDEBAR (AI STUDIO + 4 AI VOICES) -->
   <aside class="left-sidebar liquid-panel" id="leftSidebar">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
       <div>
@@ -896,11 +801,39 @@
       </div>
     </div>
 
-    <!-- Workspace Navigation Inside Left Sidebar -->
     <div class="side-nav-group">
       <button type="button" class="side-nav-btn active" data-mode="0">🏠 Home</button>
       <button type="button" class="side-nav-btn" data-mode="3">📋 Plan</button>
       <button type="button" class="side-nav-btn" data-mode="1">⚙️ Setup</button>
+    </div>
+
+    <!-- 4 AI VOICES PANEL -->
+    <div class="voice-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.74rem;font-weight:800;color:var(--ink-soft);">🎙️ AI Voice (4 Profiles)</span>
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:0.7rem;font-weight:700;cursor:pointer;margin:0;">
+          <input type="checkbox" id="autoSpeakAiToggle" checked style="width:auto;margin:0;" />
+          <span>Auto-Speak</span>
+        </label>
+      </div>
+      <div class="voice-grid">
+        <button type="button" class="voice-chip active" data-voice="nova" onclick="selectAiVoice('nova', true)">
+          <span class="voice-name">🌿 Nova</span>
+          <span class="voice-desc">Warm & Natural</span>
+        </button>
+        <button type="button" class="voice-chip" data-voice="atlas" onclick="selectAiVoice('atlas', true)">
+          <span class="voice-name">🏔️ Atlas</span>
+          <span class="voice-desc">Deep Calm Coach</span>
+        </button>
+        <button type="button" class="voice-chip" data-voice="aria" onclick="selectAiVoice('aria', true)">
+          <span class="voice-name">✨ Aria</span>
+          <span class="voice-desc">Crisp & Energetic</span>
+        </button>
+        <button type="button" class="voice-chip" data-voice="orion" onclick="selectAiVoice('orion', true)">
+          <span class="voice-name">🧭 Orion</span>
+          <span class="voice-desc">Pro Assistant</span>
+        </button>
+      </div>
     </div>
 
     <!-- AI Modes -->
@@ -913,13 +846,14 @@
 
     <textarea rows="3" id="aiPromptInput" placeholder="Ask AI Coach, dictate a question, or build a quiz..."></textarea>
 
-    <div style="display:flex;gap:8px;">
+    <div style="display:flex;gap:6px;">
       <button type="button" class="action-btn" style="flex:1;" id="aiRunBtn" onclick="runAiStudio()">Ask AI</button>
       <button type="button" class="ghost-btn" id="voiceDictateBtn" onclick="startVoiceDictation()" title="Voice Input">🎤</button>
+      <button type="button" class="ghost-btn" id="speakReplyBtn" onclick="toggleSpeakReply()" title="Speak / Stop Reply">🔊</button>
       <button type="button" class="ghost-btn" onclick="copyAiOutput()" title="Copy Reply">📋</button>
     </div>
 
-    <div class="ai-output" id="aiOutputBox">Choose an AI mode above and ask anything—IOQM math concepts, school subjects, exam strategy, or workout drills.</div>
+    <div class="ai-output" id="aiOutputBox">Pick any of the 4 AI voices above and ask anything—IOQM concepts, school subjects, exam plans, or workout drills.</div>
 
     <div class="sub-glass" style="margin-top:12px;">
       <div style="font-size:0.74rem;font-weight:800;color:var(--ink-soft);margin-bottom:7px;">Quick Legend Prompts</div>
@@ -929,12 +863,9 @@
     </div>
   </aside>
 
-  <!-- =====================================================
-       MAIN CONTENT COLUMN (RIGHT OF LEFT SIDEBAR ON LAPTOP)
-       ===================================================== -->
+  <!-- MAIN CONTENT COLUMN -->
   <main>
 
-    <!-- TOP GREETING HEADER + LEFT SIDEBAR TRIGGER + DARK/LIGHT SWITCH -->
     <header class="liquid-panel greeting-bar">
       <div class="greet-left">
         <button type="button" class="pill-glass-btn mobile-only-btn" onclick="toggleSidebar(true)" aria-label="Open Left Sidebar">☰</button>
@@ -1094,14 +1025,13 @@
               <div id="lapItems"></div>
             </div>
 
-            <!-- Upgraded Multi-Tone Alarms -->
             <div class="sub-glass">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;gap:8px;flex-wrap:wrap;">
                 <strong style="font-size:0.86rem;">Upgraded Alarms</strong>
                 <div style="display:flex;align-items:center;gap:10px;">
                   <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.74rem;font-weight:600;margin:0;cursor:pointer;">
                     <input type="checkbox" id="voiceAlarmToggle" checked style="width:auto;margin:0;" />
-                    <span>Voice</span>
+                    <span>AI Voice</span>
                   </label>
                   <button type="button" class="ghost-btn" style="padding:5px 10px;font-size:0.74rem;" onclick="playSelectedTone()">🔔 Test</button>
                 </div>
@@ -1127,11 +1057,11 @@
         </div>
       </section>
 
-      <!-- SECTION 3: GOALS & EXAM MARKS -->
+      <!-- SECTION 3: CALENDAR & ASCENDING REMINDERS -->
       <section id="sec3" class="section-pane">
         <div class="liquid-panel content-card motion-in">
           <div class="card-top">
-            <span class="card-title">Exam Dates & Goal Marks</span>
+            <span class="card-title">Calendar & Reminders (Ascending)</span>
             <span class="badge-chip" id="goalCountChip">1 Active</span>
           </div>
           <div class="colored-inner-box">
@@ -1140,7 +1070,8 @@
               <span class="legend-chip"><span class="legend-dot" style="background:#2E8B57;"></span>Target Score</span>
               <span class="legend-chip"><span class="legend-dot" style="background:#C27D2C;"></span>Practice Milestone</span>
             </div>
-<div class="cal-box">
+
+            <div class="cal-box">
               <div class="cal-nav">
                 <button type="button" class="ghost-btn" style="padding:5px 12px;" onclick="shiftCalMonth(-1)">‹</button>
                 <strong id="calMonthLabel" style="font-size:0.9rem;">Month</strong>
@@ -1153,9 +1084,10 @@
               <div class="cal-grid" id="calGrid"></div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:8px;font-size:0.75rem;color:var(--ink-soft);">
                 <span id="calPickedLabel">Selected Date</span>
-                <button type="button" class="ghost-btn" style="padding:4px 10px;font-size:0.72rem;" id="calFilterBtn" onclick="toggleCalFilter()">Showing: All</button>
+                <button type="button" class="ghost-btn" style="padding:4px 10px;font-size:0.72rem;" id="calFilterBtn" onclick="toggleCalFilter()">Showing: All (Ascending)</button>
               </div>
             </div>
+
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <input type="date" id="goalDateInput" style="margin:0;" />
               <select id="goalTagInput" style="margin:0;">
@@ -1165,7 +1097,7 @@
               </select>
             </div>
             <div style="display:flex;gap:8px;margin-top:8px;">
-              <input type="text" id="goalTextInput" placeholder="e.g., Math Mock 75/80 or IOQM Revision..." style="margin:0;flex:1;" />
+              <input type="text" id="goalTextInput" placeholder="Add reminder (auto-sorts earliest date first)..." style="margin:0;flex:1;" />
               <button type="button" class="action-btn" onclick="saveGoal()">Pin</button>
             </div>
 
@@ -1238,7 +1170,7 @@
   </div>
 </div>
 
-<!-- FLOATING LIQUID GLASS BOTTOM DOCK (MOBILE) -->
+<!-- MOBILE FLOATING BOTTOM DOCK -->
 <nav class="bottom-dock">
   <div class="bottom-grid">
     <button type="button" class="bottom-btn active" data-bottom="0">
@@ -1261,7 +1193,6 @@
 </nav>
 
 <script>
-  // Natural Botanical Translucent Inner Palettes (Light & Dark Pairs)
   const sectionPalettes = {
     light: [
       { bg: 'rgba(196, 224, 208, 0.30)', tint: 'rgba(164, 206, 184, 0.34)', border: 'rgba(34, 84, 61, 0.34)', accent: '#22543D', text: '#FAF9F6', soft: 'rgba(34, 84, 61, 0.16)' },
@@ -1289,10 +1220,16 @@
     }
   }
 
-  // Interactive Liquid Specular Shimmer on Glass Panels
+  function toLocalISO(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  // Interactive Liquid Shimmer
   document.addEventListener('pointermove', (e) => {
-    const panels = document.querySelectorAll('.liquid-panel');
-    panels.forEach((panel) => {
+    document.querySelectorAll('.liquid-panel').forEach((panel) => {
       const rect = panel.getBoundingClientRect();
       if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
         panel.style.setProperty('--mx', `${e.clientX - rect.left}px`);
@@ -1301,31 +1238,18 @@
     });
   }, { passive: true });
 
-  // Theme Switching (Light / Dark)
+  // Theme Switching
   function applyTheme(mode) {
     currentTheme = mode === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', currentTheme);
     localStorage.setItem('pl_theme_mode', currentTheme);
     document.getElementById('metaThemeColor').setAttribute('content', currentTheme === 'dark' ? '#0B0F0D' : '#F3EFE8');
-
-    const headerBtn = document.getElementById('themeToggleBtn');
-    const sideBtn = document.getElementById('sidebarThemeBtn');
-    const setBtn = document.getElementById('settingsThemeBtn');
-    if (currentTheme === 'dark') {
-      headerBtn.textContent = '☀️ Light';
-      sideBtn.textContent = '☀️';
-      setBtn.textContent = 'Switch to Light';
-    } else {
-      headerBtn.textContent = '🌙 Dark';
-      sideBtn.textContent = '🌙';
-      setBtn.textContent = 'Switch to Dark';
-    }
+    document.getElementById('themeToggleBtn').textContent = currentTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    document.getElementById('sidebarThemeBtn').textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+    document.getElementById('settingsThemeBtn').textContent = currentTheme === 'dark' ? 'Switch to Light' : 'Switch to Dark';
     applySectionPalette(currentSectionIdx);
   }
-
-  function toggleTheme() {
-    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-  }
+  function toggleTheme() { applyTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
 
   function applySectionPalette(idx) {
     const list = sectionPalettes[currentTheme] || sectionPalettes.light;
@@ -1337,6 +1261,90 @@
     r.setProperty('--inner-accent', p.accent);
     r.setProperty('--inner-accent-text', p.text);
     r.setProperty('--inner-accent-soft', p.soft);
+  }
+
+  // =====================================================
+  // 4 AI VOICES ENGINE (Nova, Atlas, Aria, Orion)
+  // =====================================================
+  const aiVoiceProfiles = {
+    nova:  { label: 'Nova',  pitch: 1.08, rate: 0.98, hints: ['zira', 'samantha', 'google us english', 'female', 'en-in', 'heera'], sample: 'Nova voice ready. Calm and clear.' },
+    atlas: { label: 'Atlas', pitch: 0.80, rate: 0.92, hints: ['david', 'daniel', 'mark', 'male', 'ravi', 'en-gb'], sample: 'Atlas online. Stay steady and focused.' },
+    aria:  { label: 'Aria',  pitch: 1.20, rate: 1.08, hints: ['aria', 'jenny', 'hazel', 'victoria', 'female', 'en-au'], sample: 'Aria ready! Let us crush today’s goals.' },
+    orion: { label: 'Orion', pitch: 0.92, rate: 1.02, hints: ['george', 'guy', 'alex', 'google uk english male', 'en-gb', 'male'], sample: 'Orion standing by. All systems ready.' }
+  };
+
+  let activeAiVoice = localStorage.getItem('pl_ai_voice') || 'nova';
+  let cachedSystemVoices = [];
+
+  function loadSystemVoices() {
+    if ('speechSynthesis' in window) {
+      cachedSystemVoices = window.speechSynthesis.getVoices() || [];
+    }
+  }
+  if ('speechSynthesis' in window) {
+    loadSystemVoices();
+    window.speechSynthesis.onvoiceschanged = loadSystemVoices;
+  }
+
+  function pickSystemVoice(profileKey) {
+    loadSystemVoices();
+    const prof = aiVoiceProfiles[profileKey] || aiVoiceProfiles.nova;
+    const english = cachedSystemVoices.filter((v) => (v.lang || '').toLowerCase().startsWith('en'));
+    const pool = english.length ? english : cachedSystemVoices;
+    for (const hint of prof.hints) {
+      const match = pool.find((v) => `${v.name} ${v.lang}`.toLowerCase().includes(hint));
+      if (match) return match;
+    }
+    const keys = Object.keys(aiVoiceProfiles);
+    const idx = keys.indexOf(profileKey);
+    return pool.length ? pool[idx % pool.length] : null;
+  }
+
+  function cleanForSpeech(raw) {
+    return String(raw || '')
+      .replace(/[#*`_~]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function speakWithAiVoice(text, voiceKeyOverride) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      const clean = cleanForSpeech(text);
+      if (!clean) return;
+      window.speechSynthesis.cancel();
+      const key = voiceKeyOverride || activeAiVoice;
+      const prof = aiVoiceProfiles[key] || aiVoiceProfiles.nova;
+      const utter = new SpeechSynthesisUtterance(clean);
+      const sysVoice = pickSystemVoice(key);
+      if (sysVoice) utter.voice = sysVoice;
+      utter.pitch = prof.pitch;
+      utter.rate = prof.rate;
+      const btn = document.getElementById('speakReplyBtn');
+      utter.onstart = () => { if (btn) btn.textContent = '⏹️'; };
+      utter.onend = () => { if (btn) btn.textContent = '🔊'; };
+      utter.onerror = () => { if (btn) btn.textContent = '🔊'; };
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+
+  function selectAiVoice(key, preview) {
+    activeAiVoice = aiVoiceProfiles[key] ? key : 'nova';
+    localStorage.setItem('pl_ai_voice', activeAiVoice);
+    document.querySelectorAll('.voice-chip').forEach((chip) => {
+      chip.classList.toggle('active', chip.getAttribute('data-voice') === activeAiVoice);
+    });
+    if (preview) speakWithAiVoice(aiVoiceProfiles[activeAiVoice].sample, activeAiVoice);
+  }
+
+  function toggleSpeakReply() {
+    if (!('speechSynthesis' in window)) return;
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      document.getElementById('speakReplyBtn').textContent = '🔊';
+    } else {
+      speakWithAiVoice(document.getElementById('aiOutputBox').textContent);
+    }
   }
 
   // Top Greeting
@@ -1353,26 +1361,22 @@
     const dateStr = now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
     document.getElementById('greetingDateLine').textContent = `ProLife OS • ${dateStr}`;
   }
-
   function saveGreetingName() {
     localStorage.setItem('pl_user_name', document.getElementById('userNameInput').value.trim());
     updateGreeting();
   }
 
-  // Left Sidebar Drawer
+  // Sidebar & Navigation
   function toggleSidebar(open) {
     document.getElementById('sidebarBackdrop').classList.toggle('open', open);
     document.getElementById('leftSidebar').classList.toggle('open', open);
   }
 
-  // Navigation (Bulletproof Top Tabs + Left Sidebar + Mobile Bottom Dock)
   function selectTopSection(idx) {
     currentSectionIdx = Number(idx);
     applySectionPalette(currentSectionIdx);
-
     document.getElementById('topIndicator').style.transform = `translateX(${currentSectionIdx * 100}%)`;
     document.querySelectorAll('.top-tab-btn').forEach((btn, bIdx) => btn.classList.toggle('active', bIdx === currentSectionIdx));
-
     document.querySelectorAll('.section-pane').forEach((pane, pIdx) => {
       pane.classList.toggle('is-open', pIdx === currentSectionIdx);
       if (pIdx === currentSectionIdx) {
@@ -1389,33 +1393,19 @@
 
   function selectMainMode(mode) {
     const m = Number(mode);
-    if (m === 2) {
-      toggleSidebar(true);
-      return;
-    }
+    if (m === 2) { toggleSidebar(true); return; }
     const paneMap = { 0: 'modePane0', 1: 'modePane1', 3: 'modePane3' };
     document.querySelectorAll('.mode-pane').forEach((p) => p.classList.remove('is-open'));
     const target = document.getElementById(paneMap[m] || 'modePane0');
     if (target) target.classList.add('is-open');
-
-    document.querySelectorAll('.bottom-btn').forEach((btn) => {
-      btn.classList.toggle('active', Number(btn.getAttribute('data-bottom')) === m);
-    });
-    document.querySelectorAll('.side-nav-btn').forEach((btn) => {
-      btn.classList.toggle('active', Number(btn.getAttribute('data-mode')) === m);
-    });
+    document.querySelectorAll('.bottom-btn').forEach((btn) => btn.classList.toggle('active', Number(btn.getAttribute('data-bottom')) === m));
+    document.querySelectorAll('.side-nav-btn').forEach((btn) => btn.classList.toggle('active', Number(btn.getAttribute('data-mode')) === m));
     if (window.innerWidth < 920) toggleSidebar(false);
   }
 
-  document.querySelectorAll('.top-tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => selectTopSection(btn.getAttribute('data-top')));
-  });
-  document.querySelectorAll('.bottom-btn').forEach((btn) => {
-    btn.addEventListener('click', () => selectMainMode(btn.getAttribute('data-bottom')));
-  });
-  document.querySelectorAll('.side-nav-btn').forEach((btn) => {
-    btn.addEventListener('click', () => selectMainMode(btn.getAttribute('data-mode')));
-  });
+  document.querySelectorAll('.top-tab-btn').forEach((btn) => btn.addEventListener('click', () => selectTopSection(btn.getAttribute('data-top'))));
+  document.querySelectorAll('.bottom-btn').forEach((btn) => btn.addEventListener('click', () => selectMainMode(btn.getAttribute('data-bottom'))));
+  document.querySelectorAll('.side-nav-btn').forEach((btn) => btn.addEventListener('click', () => selectMainMode(btn.getAttribute('data-mode'))));
 
   // SECTION 0: STUDY
   const defaultSubjects = [
@@ -1437,10 +1427,7 @@
     document.getElementById('studyAvgChip').textContent = `${avg}% Avg`;
     localStorage.setItem('pl_nat_subjects', JSON.stringify(subjects));
   }
-  function pickSubjectIndex(i) {
-    document.getElementById('studyPicker').value = String(i);
-    syncStudyBar();
-  }
+  function pickSubjectIndex(i) { document.getElementById('studyPicker').value = String(i); syncStudyBar(); }
   function bumpStudy(delta) {
     const idx = Number(document.getElementById('studyPicker').value) || 0;
     subjects[idx].pct = Math.max(0, Math.min(100, subjects[idx].pct + delta));
@@ -1472,16 +1459,10 @@
     `).join('');
     localStorage.setItem('pl_nat_athlete', JSON.stringify(athleteData));
   }
-  function addReps(key, amt) {
-    athleteData[key] = (athleteData[key] || 0) + amt;
-    renderAthlete();
-  }
-  function toggleMeal(i) {
-    athleteData.meals[i].done = !athleteData.meals[i].done;
-    renderAthlete();
-  }
+  function addReps(key, amt) { athleteData[key] = (athleteData[key] || 0) + amt; renderAthlete(); }
+  function toggleMeal(i) { athleteData.meals[i].done = !athleteData.meals[i].done; renderAthlete(); }
 
-  // SECTION 2: LEGEND DUAL-MODE TIMER
+  // SECTION 2: LEGEND DUAL-MODE TIMER & ALARMS
   let timerMode = 'countdown';
   let customMins = 60;
   let totalSecs = 60 * 60;
@@ -1509,15 +1490,12 @@
       arc.style.strokeDashoffset = ARC_CIRC * (1 - ratio);
     } else {
       document.getElementById('timerDisplay').textContent = formatTime(swSecs);
-      const cycleRatio = (swSecs % 60) / 60;
-      arc.style.strokeDashoffset = ARC_CIRC * (1 - cycleRatio);
+      arc.style.strokeDashoffset = ARC_CIRC * (1 - ((swSecs % 60) / 60));
     }
   }
 
   function setTimerMode(mode) {
-    clearInterval(timerRef);
-    timerRef = null;
-    timerMode = mode;
+    clearInterval(timerRef); timerRef = null; timerMode = mode;
     document.getElementById('timerStage').classList.remove('running');
     document.getElementById('startPauseBtn').textContent = 'Start';
     document.getElementById('timerStatusText').textContent = 'Ready';
@@ -1533,35 +1511,23 @@
 
   function applyCustomMinutes(mins) {
     const clean = Math.max(1, Math.min(999, Number(mins) || 1));
-    clearInterval(timerRef);
-    timerRef = null;
-    customMins = clean;
-    totalSecs = clean * 60;
-    secs = totalSecs;
+    clearInterval(timerRef); timerRef = null;
+    customMins = clean; totalSecs = clean * 60; secs = totalSecs;
     document.getElementById('customMinutesInput').value = clean;
     document.getElementById('timerStage').classList.remove('running');
     document.getElementById('startPauseBtn').textContent = 'Start';
     document.getElementById('timerStatusText').textContent = `${clean}m Ready`;
     drawTimer();
   }
-
   function setFromInput() { applyCustomMinutes(document.getElementById('customMinutesInput').value); }
 
   function resetTimerAction() {
-    clearInterval(timerRef);
-    timerRef = null;
+    clearInterval(timerRef); timerRef = null;
     document.getElementById('timerStage').classList.remove('running');
     document.getElementById('startPauseBtn').textContent = 'Start';
     document.getElementById('timerStatusText').textContent = 'Ready';
-    if (timerMode === 'countdown') {
-      secs = customMins * 60;
-      totalSecs = secs;
-    } else {
-      swSecs = 0;
-      laps = [];
-      document.getElementById('lapItems').innerHTML = '';
-      document.getElementById('lapListBox').style.display = 'none';
-    }
+    if (timerMode === 'countdown') { secs = customMins * 60; totalSecs = secs; }
+    else { swSecs = 0; laps = []; document.getElementById('lapItems').innerHTML = ''; document.getElementById('lapListBox').style.display = 'none'; }
     drawTimer();
   }
 
@@ -1569,35 +1535,25 @@
     const btn = document.getElementById('startPauseBtn');
     const stage = document.getElementById('timerStage');
     if (timerRef) {
-      clearInterval(timerRef);
-      timerRef = null;
-      stage.classList.remove('running');
-      btn.textContent = 'Start';
+      clearInterval(timerRef); timerRef = null;
+      stage.classList.remove('running'); btn.textContent = 'Start';
       document.getElementById('timerStatusText').textContent = 'Paused';
     } else {
-      stage.classList.add('running');
-      btn.textContent = 'Pause';
+      stage.classList.add('running'); btn.textContent = 'Pause';
       document.getElementById('timerStatusText').textContent = 'Running';
       timerRef = setInterval(() => {
         if (timerMode === 'countdown') {
-          if (secs > 0) {
-            secs--;
-            drawTimer();
-          } else {
-            clearInterval(timerRef);
-            timerRef = null;
-            stage.classList.remove('running');
-            btn.textContent = 'Start';
+          if (secs > 0) { secs--; drawTimer(); }
+          else {
+            clearInterval(timerRef); timerRef = null;
+            stage.classList.remove('running'); btn.textContent = 'Start';
             document.getElementById('timerStatusText').textContent = 'Complete';
             focusMinutesToday += customMins;
             localStorage.setItem('pl_focus_mins', String(focusMinutesToday));
             drawTimer();
-            showRinging(`Focus Session Complete (${customMins}m)`);
+            showRinging(`Focus Session Complete (${customMins} minutes)`);
           }
-        } else {
-          swSecs++;
-          drawTimer();
-        }
+        } else { swSecs++; drawTimer(); }
       }, 1000);
     }
   }
@@ -1613,7 +1569,6 @@
     `).join('');
   }
 
-  // UPGRADED MULTI-TONE ALARMS
   let alarmLoop = null;
   let lastAlarmMsg = 'Alarm Ringing';
 
@@ -1621,11 +1576,7 @@
     const tone = toneOverride || document.getElementById('alarmToneSelect').value;
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const patterns = {
-        forest: [523.25, 659.25, 783.99],
-        bell: [880, 1174.66],
-        pulse: [740, 740, 987.77]
-      };
+      const patterns = { forest: [523.25, 659.25, 783.99], bell: [880, 1174.66], pulse: [740, 740, 987.77] };
       (patterns[tone] || patterns.forest).forEach((freq, i) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -1634,20 +1585,9 @@
         osc.frequency.setValueAtTime(freq, start);
         gain.gain.setValueAtTime(0.22, start);
         gain.gain.exponentialRampToValueAtTime(0.001, start + 0.48);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(start);
-        osc.stop(start + 0.5);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(start); osc.stop(start + 0.5);
       });
-    } catch (e) {}
-  }
-
-  function speakAlarm(msg) {
-    try {
-      if (document.getElementById('voiceAlarmToggle').checked && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(new SpeechSynthesisUtterance(msg));
-      }
     } catch (e) {}
   }
 
@@ -1656,7 +1596,7 @@
     document.getElementById('ringAlertText').textContent = msg;
     document.getElementById('ringAlert').classList.add('show');
     playSelectedTone(tone);
-    speakAlarm(msg);
+    if (document.getElementById('voiceAlarmToggle').checked) speakWithAiVoice(msg);
     if (navigator.vibrate) navigator.vibrate([320, 140, 320, 140, 380]);
     clearInterval(alarmLoop);
     alarmLoop = setInterval(() => {
@@ -1664,13 +1604,11 @@
       if (navigator.vibrate) navigator.vibrate([300, 140, 300]);
     }, 2200);
   }
-
   function dismissAlarm() {
     clearInterval(alarmLoop);
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     document.getElementById('ringAlert').classList.remove('show');
   }
-
   function snoozeAlarm(mins) {
     dismissAlarm();
     const d = new Date(Date.now() + mins * 60000);
@@ -1701,7 +1639,6 @@
     `).join('');
     localStorage.setItem('pl_nat_alarms', JSON.stringify(examAlarms));
   }
-
   function saveExamAlarm() {
     const time = document.getElementById('examAlarmTime').value;
     const label = document.getElementById('examAlarmLabel').value.trim() || 'Exam Alarm';
@@ -1727,24 +1664,36 @@
     }
   }, 1000);
 
-  // SECTION 3: GOALS
- // SECTION 3: GOALS + INTERACTIVE MONTHLY CALENDAR
-  function toLocalISO(d) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
-  }
-
+  // =====================================================
+  // SECTION 3: CALENDAR & ASCENDING DATE REMINDERS
+  // =====================================================
   let calViewDate = new Date();
   let selectedCalDate = toLocalISO(new Date());
   let filterByCalDate = false;
+  const tagDotColors = { Exam: '#C25A3E', Target: '#2E8B57', Practice: '#C27D2C' };
 
   let goals = safeParse('pl_nat_goals', [
     { date: selectedCalDate, tag: 'Target', text: 'Complete 25 Math & Science Practice Questions' }
   ]);
 
-  const tagDotColors = { Exam: '#C25A3E', Target: '#2E8B57', Practice: '#C27D2C' };
+  // Always sort reminders in ascending chronological order (earliest date first -> next -> next)
+  function sortGoalsAscending() {
+    goals.sort((a, b) => {
+      const da = a.date || '9999-12-31';
+      const db = b.date || '9999-12-31';
+      return da.localeCompare(db);
+    });
+  }
+
+  function getRelativeDayLabel(isoDate) {
+    if (!isoDate) return 'No Date';
+    const todayISO = toLocalISO(new Date());
+    const diff = Math.round((new Date(`${isoDate}T00:00:00`) - new Date(`${todayISO}T00:00:00`)) / 86400000);
+    if (diff === 0) return 'Today';
+    if (diff === 1) return 'Tomorrow';
+    if (diff > 1) return `In ${diff}d`;
+    return `${Math.abs(diff)}d ago`;
+  }
 
   function renderCalendar() {
     const grid = document.getElementById('calGrid');
@@ -1768,62 +1717,50 @@
       const dots = dayGoals.slice(0, 3).map((g) =>
         `<span class="cal-dot" style="background:${tagDotColors[g.tag] || '#2E8B57'};"></span>`
       ).join('');
-
-      const classes = ['cal-day'];
-      if (iso === todayISO) classes.push('is-today');
-      if (iso === selectedCalDate) classes.push('is-selected');
-
-      html += `
-        <div class="${classes.join(' ')}" onclick="pickCalDate('${iso}')">
-          <span>${d}</span>
-          <div class="cal-dots">${dots}</div>
-        </div>
-      `;
+      const cls = ['cal-day'];
+      if (iso === todayISO) cls.push('is-today');
+      if (iso === selectedCalDate) cls.push('is-selected');
+      html += `<div class="${cls.join(' ')}" onclick="pickCalDate('${iso}')"><span>${d}</span><div class="cal-dots">${dots}</div></div>`;
     }
     grid.innerHTML = html;
-
-    const todayMs = new Date(`${todayISO}T00:00:00`).getTime();
-    const pickMs = new Date(`${selectedCalDate}T00:00:00`).getTime();
-    const diff = Math.round((pickMs - todayMs) / 86400000);
-    const away = diff === 0 ? 'Today' : (diff > 0 ? `In ${diff}d` : `${Math.abs(diff)}d ago`);
-    document.getElementById('calPickedLabel').textContent = `${selectedCalDate} • ${away}`;
+    document.getElementById('calPickedLabel').textContent = `${selectedCalDate} • ${getRelativeDayLabel(selectedCalDate)}`;
   }
 
   function shiftCalMonth(delta) {
     calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + delta, 1);
     renderCalendar();
   }
-
   function pickCalDate(iso) {
     selectedCalDate = iso;
     document.getElementById('goalDateInput').value = iso;
     renderCalendar();
     renderGoals();
   }
-
   function toggleCalFilter() {
     filterByCalDate = !filterByCalDate;
-    document.getElementById('calFilterBtn').textContent = filterByCalDate ? 'Showing: Day' : 'Showing: All';
+    document.getElementById('calFilterBtn').textContent = filterByCalDate ? 'Showing: Selected Day' : 'Showing: All (Ascending)';
     renderGoals();
   }
 
   function renderGoals() {
+    sortGoalsAscending();
     const visible = filterByCalDate
       ? goals.map((g, idx) => ({ g, idx })).filter((item) => item.g.date === selectedCalDate)
       : goals.map((g, idx) => ({ g, idx }));
 
-    document.getElementById('goalCountChip').textContent = `${goals.length} Active`;
+    document.getElementById('goalCountChip').textContent = `${goals.length} Sorted ↑`;
     document.getElementById('goalList').innerHTML = visible.length
       ? visible.map(({ g, idx }) => `
         <div class="stat-row">
           <div>
             <span style="font-size:0.7rem;font-weight:800;color:var(--inner-accent);text-transform:uppercase;">${g.tag || 'Goal'} • ${g.date || 'Soon'}</span>
-            <div style="font-weight:600;margin-top:2px;">${g.text}</div>
+            <span class="countdown-pill">${getRelativeDayLabel(g.date)}</span>
+            <div style="font-weight:600;margin-top:3px;">${g.text}</div>
           </div>
           <button type="button" class="ghost-btn" style="padding:5px 9px;" onclick="removeGoal(${idx})">✕</button>
         </div>
       `).join('')
-      : `<div class="stat-row" style="justify-content:center;color:var(--ink-faint);">No goals pinned on ${selectedCalDate} yet.</div>`;
+      : `<div class="stat-row" style="justify-content:center;color:var(--ink-faint);">No reminders pinned on ${selectedCalDate} yet.</div>`;
 
     localStorage.setItem('pl_nat_goals', JSON.stringify(goals));
     renderCalendar();
@@ -1834,18 +1771,14 @@
     const tag = document.getElementById('goalTagInput').value;
     const text = document.getElementById('goalTextInput').value.trim();
     if (!text) return;
-    goals.unshift({ date, tag, text });
+    goals.push({ date, tag, text });
     selectedCalDate = date;
     const parts = date.split('-');
     if (parts.length === 3) calViewDate = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
     document.getElementById('goalTextInput').value = '';
     renderGoals();
   }
-
-  function removeGoal(i) {
-    goals.splice(i, 1);
-    renderGoals();
-  }
+  function removeGoal(i) { goals.splice(i, 1); renderGoals(); }
 
   document.getElementById('goalDateInput').addEventListener('change', (e) => {
     if (!e.target.value) return;
@@ -1854,7 +1787,6 @@
     if (parts.length === 3) calViewDate = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
     renderGoals();
   });
-  function removeGoal(i) { goals.splice(i, 1); renderGoals(); }
 
   // LEFT SIDEBAR AI STUDIO
   let activeAiMode = 'coach';
@@ -1867,9 +1799,7 @@
 
   function useQuickPrompt(mode, promptText) {
     activeAiMode = mode;
-    document.querySelectorAll('.ai-mode-btn').forEach((b) => {
-      b.classList.toggle('active', b.getAttribute('data-aimode') === mode);
-    });
+    document.querySelectorAll('.ai-mode-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-aimode') === mode));
     document.getElementById('aiPromptInput').value = promptText;
     runAiStudio();
   }
@@ -1878,17 +1808,11 @@
     const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
     const btn = document.getElementById('voiceDictateBtn');
     const out = document.getElementById('aiOutputBox');
-    if (!Rec) {
-      out.textContent = 'Voice dictation requires Chrome over HTTPS.';
-      return;
-    }
+    if (!Rec) { out.textContent = 'Voice dictation requires Chrome over HTTPS.'; return; }
     const rec = new Rec();
     rec.lang = 'en-IN';
     btn.classList.add('mic-listening');
-    rec.onresult = (e) => {
-      document.getElementById('aiPromptInput').value = e.results[0][0].transcript;
-      btn.classList.remove('mic-listening');
-    };
+    rec.onresult = (e) => { document.getElementById('aiPromptInput').value = e.results[0][0].transcript; btn.classList.remove('mic-listening'); };
     rec.onerror = () => btn.classList.remove('mic-listening');
     rec.onend = () => btn.classList.remove('mic-listening');
     rec.start();
@@ -1911,14 +1835,10 @@
     const q = document.getElementById('aiPromptInput').value.trim();
     const out = document.getElementById('aiOutputBox');
     const btn = document.getElementById('aiRunBtn');
-    if (!key) {
-      out.textContent = 'Save your Gemini API key (AIza...) in Setup / Settings first.';
-      return;
-    }
+    if (!key) { out.textContent = 'Save your Gemini API key (AIza...) in Setup / Settings first.'; return; }
     if (!q) return;
 
-    btn.disabled = true;
-    btn.textContent = 'Thinking...';
+    btn.disabled = true; btn.textContent = 'Thinking...';
     out.textContent = 'Contacting Gemini...';
 
     const instructions = {
@@ -1939,22 +1859,24 @@
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error?.message || 'API request failed');
-      out.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
+      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
+      out.textContent = reply;
+      if (document.getElementById('autoSpeakAiToggle').checked) {
+        speakWithAiVoice(reply);
+      }
     } catch (e) {
       out.textContent = 'Error: ' + e.message;
     } finally {
-      btn.disabled = false;
-      btn.textContent = 'Ask AI';
+      btn.disabled = false; btn.textContent = 'Ask AI';
     }
   }
 
   // Initialize Everything
   applyTheme(currentTheme);
+  selectAiVoice(activeAiVoice, false);
   updateGreeting();
-  document.getElementById('goalDateInput').value = new Date().toISOString().slice(0, 10);
-  if (localStorage.getItem('pl_user_name')) {
-    document.getElementById('userNameInput').value = localStorage.getItem('pl_user_name');
-  }
+  document.getElementById('goalDateInput').value = selectedCalDate;
+  if (localStorage.getItem('pl_user_name')) document.getElementById('userNameInput').value = localStorage.getItem('pl_user_name');
   if (localStorage.getItem('acc_gemini_key')) {
     document.getElementById('apiKeyInput').value = localStorage.getItem('acc_gemini_key');
     document.getElementById('keyStatus').textContent = 'Gemini API key active.';
