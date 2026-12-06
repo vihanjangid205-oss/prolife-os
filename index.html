@@ -12,12 +12,13 @@
       --surface: #F8FAFC;
       --border: #E2E8F0;
       --ink: #0F172A;
-      --muted: #64748B;
+      --muted: #475569;
 
       /* Inner Box Color — Changes per Top Section */
-      --inner-bg: #EEF2FF;
-      --inner-border: #C7D2FE;
-      --inner-accent: #4F46E5;
+      --inner-bg: #E0E7FF;
+      --inner-tint: #C7D2FE;
+      --inner-border: #818CF8;
+      --inner-accent: #4338CA;
 
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -44,18 +45,18 @@
       margin: 0 auto;
     }
 
-    /* Top Section Switcher with Smooth Sliding Indicator */
+    /* Top Section Switcher */
     .top-bar-wrap {
       position: sticky;
       top: 10px;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 5px;
       margin-bottom: 16px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
     }
 
     .top-tabs {
@@ -71,9 +72,9 @@
       left: 0;
       width: 25%;
       background: var(--inner-bg);
-      border: 1px solid var(--inner-border);
+      border: 1.5px solid var(--inner-border);
       border-radius: 15px;
-      transition: transform 0.42s var(--spring), background 0.35s var(--smooth), border-color 0.35s var(--smooth);
+      transition: transform 0.48s var(--spring), background 0.38s var(--smooth), border-color 0.38s var(--smooth);
       pointer-events: none;
     }
 
@@ -87,36 +88,36 @@
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
-      transition: color 0.25s ease, transform 0.2s var(--spring);
+      transition: color 0.25s ease, transform 0.22s var(--spring);
     }
 
     .top-tab-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .top-tab-btn.active {
       color: var(--inner-accent);
     }
 
-    /* Outer Card Stays Clean White */
+    /* Clean White Outer Card */
     .white-card {
       background: var(--page-bg);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-      animation: fadeSlideIn 0.38s var(--smooth);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+      animation: cardGlideIn 0.45s var(--spring);
     }
 
-    @keyframes fadeSlideIn {
+    @keyframes cardGlideIn {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(14px) scale(0.985);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
@@ -128,7 +129,7 @@
     }
 
     .card-title {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--ink);
     }
@@ -136,21 +137,88 @@
     .badge-chip {
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       background: var(--inner-bg);
       color: var(--inner-accent);
       border: 1px solid var(--inner-border);
-      transition: background 0.35s ease, color 0.35s ease;
+      transition: all 0.35s var(--smooth);
     }
 
-    /* ONLY Inside Box Changes Color When Switching Sections */
+    /* Filled Colored Inner Box */
     .colored-inner-box {
-      background: var(--inner-bg);
+      background: linear-gradient(160deg, var(--inner-bg) 0%, var(--inner-tint) 100%);
       border: 1.5px solid var(--inner-border);
-      border-radius: 18px;
-      padding: 15px;
-      transition: background 0.42s var(--smooth), border-color 0.42s var(--smooth), transform 0.35s var(--spring);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 6px 18px rgba(15, 23, 42, 0.04);
+      transition: background 0.45s var(--smooth), border-color 0.45s var(--smooth), transform 0.35s var(--spring);
+      animation: boxPop 0.42s var(--spring);
+    }
+
+    @keyframes boxPop {
+      from {
+        opacity: 0.65;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Animated Legend Bar */
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #FFFFFF;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.28s var(--spring), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .legend-chip:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      border-color: var(--inner-accent);
+    }
+
+    .legend-chip:active {
+      transform: scale(0.95);
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: dotPulse 2.2s ease-in-out infinite;
+    }
+
+    .legend-chip:nth-child(2) .legend-dot { animation-delay: 0.35s; }
+    .legend-chip:nth-child(3) .legend-dot { animation-delay: 0.7s; }
+    .legend-chip:nth-child(4) .legend-dot { animation-delay: 1.05s; }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.35); opacity: 0.65; }
     }
 
     .section-pane, .bottom-pane {
@@ -160,7 +228,7 @@
       display: block;
     }
 
-    /* Controls */
+    /* Buttons & Inputs */
     button.action-btn {
       background: var(--inner-accent);
       color: #FFFFFF;
@@ -170,15 +238,17 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.22s var(--spring), opacity 0.2s, background 0.35s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      transition: transform 0.25s var(--spring), filter 0.2s, background 0.35s ease;
     }
 
     button.action-btn:hover {
-      opacity: 0.92;
+      filter: brightness(1.07);
+      transform: translateY(-1px);
     }
 
     button.action-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
     }
 
     button.ghost-btn {
@@ -190,11 +260,15 @@
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.22s var(--spring), background 0.2s;
+      transition: transform 0.25s var(--spring), background 0.2s;
+    }
+
+    button.ghost-btn:hover {
+      background: #F8FAFC;
     }
 
     button.ghost-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
     }
 
     input, select, textarea {
@@ -207,39 +281,46 @@
       font-size: 0.88rem;
       margin-bottom: 10px;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.22s, box-shadow 0.22s;
     }
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--inner-accent);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.06);
     }
 
     .progress-track {
-      height: 9px;
+      height: 11px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.09);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(15, 23, 42, 0.08);
       overflow: hidden;
-      margin-top: 5px;
+      margin-top: 6px;
     }
 
     .progress-fill {
       height: 100%;
       border-radius: 999px;
       background: var(--inner-accent);
-      transition: width 0.55s var(--spring), background 0.35s ease;
+      transition: width 0.65s var(--spring), background 0.35s ease;
     }
 
     .stat-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid var(--inner-border);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 10px 13px;
       margin-bottom: 8px;
       font-size: 0.85rem;
-      transition: transform 0.22s var(--spring);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: transform 0.25s var(--spring);
+    }
+
+    .stat-row:hover {
+      transform: translateX(2px);
     }
 
     .stat-row:active {
@@ -247,15 +328,19 @@
     }
 
     .clock-readout {
-      font-size: 2.3rem;
+      font-size: 2.35rem;
       font-weight: 800;
       text-align: center;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
-      margin: 6px 0 12px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 16px;
+      padding: 10px;
+      margin: 4px 0 12px;
+      transition: transform 0.25s var(--spring);
     }
 
-    /* 4 Options Below: Home, Settings, Coach, Plan */
+    /* 4 Bottom Tabs */
     .bottom-dock {
       position: fixed;
       bottom: 0;
@@ -289,12 +374,12 @@
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.28s var(--spring);
+      transition: all 0.3s var(--spring);
     }
 
     .bottom-btn .ico {
-      font-size: 1.1rem;
-      transition: transform 0.28s var(--spring);
+      font-size: 1.12rem;
+      transition: transform 0.32s var(--spring);
     }
 
     .bottom-btn.active {
@@ -304,7 +389,7 @@
     }
 
     .bottom-btn.active .ico {
-      transform: translateY(-2px) scale(1.1);
+      transform: translateY(-2px) scale(1.14);
     }
   </style>
 </head>
@@ -323,18 +408,24 @@
     </div>
   </div>
 
-  <!-- BOTTOM MODE A: HOME (Shows Active Top Section Inside Colored Box) -->
+  <!-- BOTTOM MODE A: HOME -->
   <div id="bottomPane0" class="bottom-pane active">
 
-    <!-- Top Section 0: Study (Soft Indigo Inner Box) -->
+    <!-- Top Section 0: Study -->
     <section id="sec0" class="section-pane active">
       <div class="white-card">
         <div class="card-top">
           <span class="card-title">Study & Subject Progress</span>
-          <span class="badge-chip" id="secLabel0">Indigo Box</span>
+          <span class="badge-chip">Indigo Fill</span>
         </div>
-        <div class="colored-inner-box" id="innerBox0">
-          <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;">
+        <div class="colored-inner-box">
+          <div class="legend-strip">
+            <span class="legend-chip" onclick="pickSubjectIndex(0)"><span class="legend-dot" style="background:#4338CA;"></span>IOQM Math</span>
+            <span class="legend-chip" onclick="pickSubjectIndex(1)"><span class="legend-dot" style="background:#0EA5E9;"></span>Science</span>
+            <span class="legend-chip" onclick="pickSubjectIndex(2)"><span class="legend-dot" style="background:#8B5CF6;"></span>Eng / Hindi</span>
+            <span class="legend-chip" onclick="pickSubjectIndex(3)"><span class="legend-dot" style="background:#EC4899;"></span>Soc. Sci</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:800;">
             <span id="studySubjName">Mathematics (IOQM)</span>
             <span id="studyPctText">75%</span>
           </div>
@@ -354,14 +445,19 @@
       </div>
     </section>
 
-    <!-- Top Section 1: Athlete & Diet (Soft Emerald Inner Box) -->
+    <!-- Top Section 1: Athlete & Diet -->
     <section id="sec1" class="section-pane">
       <div class="white-card">
         <div class="card-top">
           <span class="card-title">Athlete & Veg Diet</span>
-          <span class="badge-chip" id="secLabel1">Emerald Box</span>
+          <span class="badge-chip">Emerald Fill</span>
         </div>
-        <div class="colored-inner-box" id="innerBox1">
+        <div class="colored-inner-box">
+          <div class="legend-strip">
+            <span class="legend-chip" onclick="logQuickWorkout()"><span class="legend-dot" style="background:#059669;"></span>Push-ups / Core</span>
+            <span class="legend-chip" onclick="logQuickMeal()"><span class="legend-dot" style="background:#D97706;"></span>Sprouts & Chapatis</span>
+            <span class="legend-chip" onclick="logQuickMeal()"><span class="legend-dot" style="background:#0284C7;"></span>Chaas & Water</span>
+          </div>
           <div class="stat-row">
             <span>Push-ups / Abs / Leg Raises</span>
             <strong id="workoutScore">20 / 15 / 10</strong>
@@ -370,7 +466,7 @@
             <span>Veg Diet (Sprouts, Chapatis, Chaas)</span>
             <strong id="mealScore">3 / 5 Done</strong>
           </div>
-          <div style="display:flex;gap:8px;margin-top:8px;">
+          <div style="display:flex;gap:8px;margin-top:10px;">
             <button class="action-btn" style="flex:1;" onclick="logQuickWorkout()">+10 Workout Reps</button>
             <button class="ghost-btn" style="flex:1;" onclick="logQuickMeal()">+1 Meal Logged</button>
           </div>
@@ -378,14 +474,19 @@
       </div>
     </section>
 
-    <!-- Top Section 2: Timer & Alarm (Soft Amber Inner Box) -->
+    <!-- Top Section 2: Timer & Alarm -->
     <section id="sec2" class="section-pane">
       <div class="white-card">
         <div class="card-top">
           <span class="card-title">Practice & Exam Timer</span>
-          <span class="badge-chip" id="secLabel2">Amber Box</span>
+          <span class="badge-chip">Amber Fill</span>
         </div>
-        <div class="colored-inner-box" id="innerBox2">
+        <div class="colored-inner-box">
+          <div class="legend-strip">
+            <span class="legend-chip" onclick="setPresetMins(180)"><span class="legend-dot" style="background:#D97706;"></span>3h Exam</span>
+            <span class="legend-chip" onclick="setPresetMins(45)"><span class="legend-dot" style="background:#EA580C;"></span>45m Sprint</span>
+            <span class="legend-chip" onclick="beepNow()"><span class="legend-dot" style="background:#16A34A;"></span>Alarm Chime</span>
+          </div>
           <div class="clock-readout" id="timerDisplay">45:00</div>
           <div style="display:flex;gap:8px;justify-content:center;">
             <button class="action-btn" onclick="toggleTimer()">Start / Pause</button>
@@ -396,14 +497,19 @@
       </div>
     </section>
 
-    <!-- Top Section 3: Calendar & Goals (Soft Rose Inner Box) -->
+    <!-- Top Section 3: Calendar & Goals -->
     <section id="sec3" class="section-pane">
       <div class="white-card">
         <div class="card-top">
           <span class="card-title">Exam & Goal Marks</span>
-          <span class="badge-chip" id="secLabel3">Rose Box</span>
+          <span class="badge-chip">Rose Fill</span>
         </div>
-        <div class="colored-inner-box" id="innerBox3">
+        <div class="colored-inner-box">
+          <div class="legend-strip">
+            <span class="legend-chip"><span class="legend-dot" style="background:#E11D48;"></span>Exam Date</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:#059669;"></span>Target Mark</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:#4F46E5;"></span>Practice Milestone</span>
+          </div>
           <input type="date" id="goalDateInput" />
           <div style="display:flex;gap:8px;">
             <input type="text" id="goalTextInput" placeholder="Enter target or exam date..." style="margin:0;flex:1;" />
@@ -424,6 +530,10 @@
         <span class="badge-chip">App Config</span>
       </div>
       <div class="colored-inner-box">
+        <div class="legend-strip">
+          <span class="legend-chip"><span class="legend-dot" style="background:#4338CA;"></span>Local Key Storage</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#059669;"></span>PWA Standalone</span>
+        </div>
         <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:6px;">Gemini API Key</label>
         <div style="display:flex;gap:8px;">
           <input type="password" id="apiKeyInput" placeholder="Paste AIza... key" style="margin:0;flex:1;" />
@@ -442,6 +552,10 @@
         <span class="badge-chip">Study & Drills</span>
       </div>
       <div class="colored-inner-box">
+        <div class="legend-strip">
+          <span class="legend-chip"><span class="legend-dot" style="background:#4338CA;"></span>Concept Help</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#059669;"></span>Workout Tips</span>
+        </div>
         <textarea rows="2" id="coachPrompt" placeholder="Ask a study question or drill tip..."></textarea>
         <button class="action-btn" onclick="runCoach()" id="coachBtn" style="width:100%;">Ask Coach</button>
         <div id="coachReply" style="margin-top:10px;font-size:0.85rem;line-height:1.5;white-space:pre-wrap;"></div>
@@ -457,6 +571,10 @@
         <span class="badge-chip">Routine</span>
       </div>
       <div class="colored-inner-box">
+        <div class="legend-strip">
+          <span class="legend-chip"><span class="legend-dot" style="background:#059669;"></span>Sprouts & Chapatis</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#D97706;"></span>Timed Study</span>
+        </div>
         <div class="stat-row"><span>Morning</span><strong>Sprouts + Study</strong></div>
         <div class="stat-row"><span>10:30 AM</span><strong>2 Chapatis</strong></div>
         <div class="stat-row"><span>1:45 PM</span><strong>2 Chapatis + Chaas</strong></div>
@@ -467,7 +585,7 @@
 
 </div>
 
-<!-- 4 OPTIONS BELOW: HOME, SETTINGS, COACH, PLAN -->
+<!-- 4 BOTTOM TABS -->
 <nav class="bottom-dock">
   <div class="bottom-grid">
     <button class="bottom-btn active" id="bBtn0" onclick="selectBottomTab(0)">
@@ -490,18 +608,19 @@
 </nav>
 
 <script>
-  // Only the inner box color changes when switching top sections
+  // Filled Inner Box Palettes per Top Section
   const innerPalettes = [
-    { bg: '#EEF2FF', border: '#C7D2FE', accent: '#4F46E5' }, // Soft Indigo
-    { bg: '#ECFDF5', border: '#A7F3D0', accent: '#059669' }, // Soft Emerald
-    { bg: '#FFFBEB', border: '#FDE68A', accent: '#D97706' }, // Soft Amber
-    { bg: '#FFF1F2', border: '#FECDD3', accent: '#E11D48' }  // Soft Rose
+    { bg: '#E0E7FF', tint: '#C7D2FE', border: '#818CF8', accent: '#4338CA' }, // Rich Soft Indigo
+    { bg: '#D1FAE5', tint: '#A7F3D0', border: '#34D399', accent: '#047857' }, // Rich Soft Emerald
+    { bg: '#FEF3C7', tint: '#FDE68A', border: '#FBBF24', accent: '#B45309' }, // Rich Soft Amber
+    { bg: '#FFE4E6', tint: '#FECDD3', border: '#FB7185', accent: '#BE123C' }  // Rich Soft Rose
   ];
 
   function selectTopSection(idx) {
     const p = innerPalettes[idx];
     const root = document.documentElement.style;
     root.setProperty('--inner-bg', p.bg);
+    root.setProperty('--inner-tint', p.tint);
     root.setProperty('--inner-border', p.border);
     root.setProperty('--inner-accent', p.accent);
 
@@ -509,7 +628,6 @@
     document.querySelectorAll('.top-tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
     document.querySelectorAll('.section-pane').forEach((s, i) => s.classList.toggle('active', i === idx));
 
-    // Jump back to Home view so the selected section's colored inner box is visible
     selectBottomTab(0);
   }
 
@@ -526,6 +644,11 @@
     document.getElementById('studySubjName').textContent = label;
     document.getElementById('studyPctText').textContent = `${pct}%`;
     document.getElementById('studyBar').style.width = `${pct}%`;
+  }
+  function pickSubjectIndex(i) {
+    const sel = document.getElementById('studyPicker');
+    sel.selectedIndex = i;
+    syncStudyBar();
   }
   function bumpStudy(delta) {
     const sel = document.getElementById('studyPicker');
@@ -557,6 +680,12 @@
     const s = String(secs % 60).padStart(2, '0');
     document.getElementById('timerDisplay').textContent = `${m}:${s}`;
   }
+  function setPresetMins(mins) {
+    clearInterval(timerRef);
+    timerRef = null;
+    secs = mins * 60;
+    drawTimer();
+  }
   function toggleTimer() {
     if (timerRef) {
       clearInterval(timerRef);
@@ -569,10 +698,7 @@
     }
   }
   function resetTimer() {
-    clearInterval(timerRef);
-    timerRef = null;
-    secs = 45 * 60;
-    drawTimer();
+    setPresetMins(45);
   }
   function beepNow() {
     try {
