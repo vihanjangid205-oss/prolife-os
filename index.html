@@ -796,6 +796,74 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
     .ring-alert.show { display: flex; animation: smoothRise 0.45s var(--spring); }
+    /* Interactive Liquid Glass Calendar */
+    .cal-box {
+      background: var(--glass-ultra);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-rim-soft);
+      border-radius: 20px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .cal-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+    .cal-head {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--ink-faint);
+      padding-bottom: 3px;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 13px;
+      background: var(--row-bg);
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.24s var(--spring), background 0.2s ease, border-color 0.2s ease;
+    }
+    .cal-day:hover {
+      background: var(--row-hover);
+      transform: translateY(-2px);
+    }
+    .cal-day:active { transform: scale(0.9); }
+    .cal-day.is-today {
+      border-color: var(--inner-accent);
+      color: var(--inner-accent);
+    }
+    .cal-day.is-selected {
+      background: var(--inner-accent);
+      color: var(--inner-accent-text);
+      box-shadow: 0 6px 16px var(--inner-accent-soft);
+    }
+    .cal-dots {
+      display: flex;
+      gap: 2px;
+      margin-top: 2px;
+      min-height: 5px;
+    }
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
   </style>
 </head>
 <body>
@@ -1072,7 +1140,22 @@
               <span class="legend-chip"><span class="legend-dot" style="background:#2E8B57;"></span>Target Score</span>
               <span class="legend-chip"><span class="legend-dot" style="background:#C27D2C;"></span>Practice Milestone</span>
             </div>
-
+<div class="cal-box">
+              <div class="cal-nav">
+                <button type="button" class="ghost-btn" style="padding:5px 12px;" onclick="shiftCalMonth(-1)">‹</button>
+                <strong id="calMonthLabel" style="font-size:0.9rem;">Month</strong>
+                <button type="button" class="ghost-btn" style="padding:5px 12px;" onclick="shiftCalMonth(1)">›</button>
+              </div>
+              <div class="cal-grid" style="margin-bottom:5px;">
+                <div class="cal-head">Sun</div><div class="cal-head">Mon</div><div class="cal-head">Tue</div>
+                <div class="cal-head">Wed</div><div class="cal-head">Thu</div><div class="cal-head">Fri</div><div class="cal-head">Sat</div>
+              </div>
+              <div class="cal-grid" id="calGrid"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:8px;font-size:0.75rem;color:var(--ink-soft);">
+                <span id="calPickedLabel">Selected Date</span>
+                <button type="button" class="ghost-btn" style="padding:4px 10px;font-size:0.72rem;" id="calFilterBtn" onclick="toggleCalFilter()">Showing: All</button>
+              </div>
+            </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <input type="date" id="goalDateInput" style="margin:0;" />
               <select id="goalTagInput" style="margin:0;">
@@ -1645,31 +1728,132 @@
   }, 1000);
 
   // SECTION 3: GOALS
-  let goals = safeParse('pl_nat_goals', [
-    { date: new Date().toISOString().slice(0, 10), tag: 'Target', text: 'Complete 25 Math & Science Practice Questions' }
-  ]);
-  function renderGoals() {
-    document.getElementById('goalCountChip').textContent = `${goals.length} Active`;
-    document.getElementById('goalList').innerHTML = goals.map((g, i) => `
-      <div class="stat-row">
-        <div>
-          <span style="font-size:0.7rem;font-weight:800;color:var(--inner-accent);text-transform:uppercase;">${g.tag || 'Goal'} • ${g.date || 'Soon'}</span>
-          <div style="font-weight:600;margin-top:2px;">${g.text}</div>
-        </div>
-        <button type="button" class="ghost-btn" style="padding:5px 9px;" onclick="removeGoal(${i})">✕</button>
-      </div>
-    `).join('');
-    localStorage.setItem('pl_nat_goals', JSON.stringify(goals));
+ // SECTION 3: GOALS + INTERACTIVE MONTHLY CALENDAR
+  function toLocalISO(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
   }
+
+  let calViewDate = new Date();
+  let selectedCalDate = toLocalISO(new Date());
+  let filterByCalDate = false;
+
+  let goals = safeParse('pl_nat_goals', [
+    { date: selectedCalDate, tag: 'Target', text: 'Complete 25 Math & Science Practice Questions' }
+  ]);
+
+  const tagDotColors = { Exam: '#C25A3E', Target: '#2E8B57', Practice: '#C27D2C' };
+
+  function renderCalendar() {
+    const grid = document.getElementById('calGrid');
+    if (!grid) return;
+
+    const year = calViewDate.getFullYear();
+    const month = calViewDate.getMonth();
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('calMonthLabel').textContent = `${months[month]} ${year}`;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const todayISO = toLocalISO(new Date());
+
+    let html = '';
+    for (let i = 0; i < firstDay; i++) html += '<div></div>';
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const dayGoals = goals.filter((g) => g.date === iso);
+      const dots = dayGoals.slice(0, 3).map((g) =>
+        `<span class="cal-dot" style="background:${tagDotColors[g.tag] || '#2E8B57'};"></span>`
+      ).join('');
+
+      const classes = ['cal-day'];
+      if (iso === todayISO) classes.push('is-today');
+      if (iso === selectedCalDate) classes.push('is-selected');
+
+      html += `
+        <div class="${classes.join(' ')}" onclick="pickCalDate('${iso}')">
+          <span>${d}</span>
+          <div class="cal-dots">${dots}</div>
+        </div>
+      `;
+    }
+    grid.innerHTML = html;
+
+    const todayMs = new Date(`${todayISO}T00:00:00`).getTime();
+    const pickMs = new Date(`${selectedCalDate}T00:00:00`).getTime();
+    const diff = Math.round((pickMs - todayMs) / 86400000);
+    const away = diff === 0 ? 'Today' : (diff > 0 ? `In ${diff}d` : `${Math.abs(diff)}d ago`);
+    document.getElementById('calPickedLabel').textContent = `${selectedCalDate} • ${away}`;
+  }
+
+  function shiftCalMonth(delta) {
+    calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + delta, 1);
+    renderCalendar();
+  }
+
+  function pickCalDate(iso) {
+    selectedCalDate = iso;
+    document.getElementById('goalDateInput').value = iso;
+    renderCalendar();
+    renderGoals();
+  }
+
+  function toggleCalFilter() {
+    filterByCalDate = !filterByCalDate;
+    document.getElementById('calFilterBtn').textContent = filterByCalDate ? 'Showing: Day' : 'Showing: All';
+    renderGoals();
+  }
+
+  function renderGoals() {
+    const visible = filterByCalDate
+      ? goals.map((g, idx) => ({ g, idx })).filter((item) => item.g.date === selectedCalDate)
+      : goals.map((g, idx) => ({ g, idx }));
+
+    document.getElementById('goalCountChip').textContent = `${goals.length} Active`;
+    document.getElementById('goalList').innerHTML = visible.length
+      ? visible.map(({ g, idx }) => `
+        <div class="stat-row">
+          <div>
+            <span style="font-size:0.7rem;font-weight:800;color:var(--inner-accent);text-transform:uppercase;">${g.tag || 'Goal'} • ${g.date || 'Soon'}</span>
+            <div style="font-weight:600;margin-top:2px;">${g.text}</div>
+          </div>
+          <button type="button" class="ghost-btn" style="padding:5px 9px;" onclick="removeGoal(${idx})">✕</button>
+        </div>
+      `).join('')
+      : `<div class="stat-row" style="justify-content:center;color:var(--ink-faint);">No goals pinned on ${selectedCalDate} yet.</div>`;
+
+    localStorage.setItem('pl_nat_goals', JSON.stringify(goals));
+    renderCalendar();
+  }
+
   function saveGoal() {
-    const date = document.getElementById('goalDateInput').value;
+    const date = document.getElementById('goalDateInput').value || selectedCalDate;
     const tag = document.getElementById('goalTagInput').value;
     const text = document.getElementById('goalTextInput').value.trim();
     if (!text) return;
     goals.unshift({ date, tag, text });
+    selectedCalDate = date;
+    const parts = date.split('-');
+    if (parts.length === 3) calViewDate = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
     document.getElementById('goalTextInput').value = '';
     renderGoals();
   }
+
+  function removeGoal(i) {
+    goals.splice(i, 1);
+    renderGoals();
+  }
+
+  document.getElementById('goalDateInput').addEventListener('change', (e) => {
+    if (!e.target.value) return;
+    selectedCalDate = e.target.value;
+    const parts = selectedCalDate.split('-');
+    if (parts.length === 3) calViewDate = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+    renderGoals();
+  });
   function removeGoal(i) { goals.splice(i, 1); renderGoals(); }
 
   // LEFT SIDEBAR AI STUDIO
