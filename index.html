@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#000000" />
-  <title>ProLife OS</title>
+  <meta name="theme-color" content="#140c1c" />
+  <title>ProLife OS • Chroma Pro</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #000000;
-      --glass: rgba(28, 28, 30, 0.72);
-      --glass-strong: rgba(44, 44, 46, 0.85);
-      --border: rgba(255, 255, 255, 0.14);
-      --text: #FFFFFF;
-      --muted: #8E8E93;
-      --indigo: #5E5CE6;
-      --cyan: #64D2FF;
-      --green: #30D158;
-      --orange: #FF9F0A;
-      --pink: #FF375F;
+      /* Dynamic Theme Variables — Updated Automatically per Section */
+      --bg-base: #140c1c;
+      --orb-a: #c026d3;
+      --orb-b: #fb7185;
+      --orb-c: #f59e0b;
+      --glass-bg: rgba(38, 22, 52, 0.68);
+      --glass-border: rgba(244, 114, 182, 0.26);
+      --accent-1: #e879f9;
+      --accent-2: #fb7185;
+      --btn-grad: linear-gradient(135deg, #c026d3, #e11d48);
+      --text: #fff7ed;
+      --muted: #d6c7d8;
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -32,35 +33,39 @@
     }
 
     body {
-      background: var(--bg);
+      background: var(--bg-base);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      padding: 76px 16px 110px;
+      padding: 78px 16px 115px;
+      transition: background 0.75s var(--smooth);
     }
 
-    /* Ambient iOS Mesh Glow */
+    /* Animated Aurora Mesh Background */
     .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       overflow: hidden;
-      background: #000;
+      background: var(--bg-base);
+      transition: background 0.75s var(--smooth);
     }
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.38;
-      animation: floatOrb 14s ease-in-out infinite alternate;
+      filter: blur(85px);
+      opacity: 0.48;
+      transition: background 0.8s var(--smooth);
+      animation: orbitDrift 12s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 260px; height: 260px; background: var(--indigo); top: -40px; left: -60px; }
-    .orb-2 { width: 240px; height: 240px; background: var(--cyan); bottom: 15%; right: -70px; animation-delay: -5s; }
-    .orb-3 { width: 200px; height: 200px; background: var(--pink); top: 42%; left: 20%; opacity: 0.22; animation-delay: -9s; }
+    .orb-1 { width: 290px; height: 290px; background: var(--orb-a); top: -60px; left: -60px; }
+    .orb-2 { width: 270px; height: 270px; background: var(--orb-b); bottom: 10%; right: -60px; animation-delay: -4s; }
+    .orb-3 { width: 230px; height: 230px; background: var(--orb-c); top: 38%; left: 22%; opacity: 0.32; animation-delay: -8s; }
 
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(28px, 36px) scale(1.15); }
+    @keyframes orbitDrift {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      50% { transform: translate(35px, -25px) scale(1.16) rotate(12deg); }
+      100% { transform: translate(-20px, 40px) scale(0.95) rotate(-10deg); }
     }
 
     /* Dynamic Island */
@@ -76,76 +81,67 @@
     }
     .dynamic-island {
       pointer-events: auto;
-      background: #0a0a0c;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(20, 14, 24, 0.9);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
       border-radius: 999px;
       padding: 9px 18px;
-      min-width: 190px;
+      min-width: 205px;
       max-width: 92vw;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
-      transition: all 0.45s var(--spring);
+      gap: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 255, 255, 0.06);
+      transition: all 0.48s var(--spring);
       cursor: pointer;
     }
+    .dynamic-island:hover { transform: scale(1.03); }
     .dynamic-island.expanded {
-      padding: 12px 22px;
-      min-width: 310px;
-      border-color: var(--cyan);
-      box-shadow: 0 12px 36px rgba(100, 210, 255, 0.28);
+      padding: 13px 24px;
+      min-width: 325px;
+      border-color: var(--accent-1);
     }
     .island-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-      animation: pulseDot 2s infinite;
+      background: var(--accent-1);
+      box-shadow: 0 0 12px var(--accent-1);
+      animation: beacon 1.8s infinite;
     }
-    @keyframes pulseDot {
+    @keyframes beacon {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.65; }
+      50% { transform: scale(1.45); opacity: 0.6; }
     }
-    .island-text {
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .island-sub {
-      font-size: 0.75rem;
-      color: var(--cyan);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
+    .island-text { font-size: 0.83rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .island-sub { font-size: 0.76rem; color: var(--accent-1); font-weight: 800; font-variant-numeric: tabular-nums; }
 
-    /* Liquid Glass Cards */
-    .container { max-width: 540px; margin: 0 auto; }
+    /* Container & Staggered Spring Cards */
+    .container { max-width: 580px; margin: 0 auto; }
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
     .glass-card {
-      background: var(--glass);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
       opacity: 0;
-      transform: translateY(18px) scale(0.98);
-      animation: cardEnter 0.55s var(--spring) forwards;
+      transform: translateY(26px) scale(0.95);
+      animation: springRise 0.65s var(--spring) forwards;
+      transition: transform 0.35s var(--spring), background 0.7s var(--smooth), border-color 0.7s var(--smooth);
     }
-    .glass-card:nth-child(2) { animation-delay: 0.06s; }
-    .glass-card:nth-child(3) { animation-delay: 0.12s; }
-    .glass-card:nth-child(4) { animation-delay: 0.18s; }
+    .glass-card:hover { transform: translateY(-3px) scale(1.005); }
+    .glass-card:nth-child(2) { animation-delay: 0.08s; }
+    .glass-card:nth-child(3) { animation-delay: 0.16s; }
+    .glass-card:nth-child(4) { animation-delay: 0.24s; }
 
-    @keyframes cardEnter {
+    @keyframes springRise {
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -155,66 +151,62 @@
       align-items: center;
       margin-bottom: 14px;
     }
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
+    .card-title { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.2px; }
     .pill-tag {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--cyan);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--accent-1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.25s var(--spring);
     }
+    .pill-tag:active { transform: scale(0.92); }
 
-    /* Spring Buttons & Inputs */
+    /* Tactile Pro Buttons & Inputs */
     button {
       border: none;
       border-radius: 16px;
       padding: 11px 16px;
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
       color: #fff;
-      background: linear-gradient(135deg, var(--indigo), #4845d2);
+      background: var(--btn-grad);
       cursor: pointer;
-      transition: transform 0.25s var(--spring), filter 0.2s;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      transition: transform 0.28s var(--spring), filter 0.25s, background 0.6s;
     }
-    button:active { transform: scale(0.93); }
-    button.glass-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    button:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    button:active { transform: scale(0.92); }
+    button.soft-btn {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: none;
     }
-    button.green-btn { background: linear-gradient(135deg, #30D158, #24a844); color: #000; font-weight: 700; }
-    button.orange-btn { background: linear-gradient(135deg, #FF9F0A, #e08200); color: #000; font-weight: 700; }
-    button.pink-btn { background: linear-gradient(135deg, #FF375F, #d62449); }
 
     input, select, textarea {
       width: 100%;
-      background: rgba(15, 15, 18, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(18, 12, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 16px;
       padding: 11px 14px;
-      color: #fff;
+      color: var(--text);
       font-size: 0.9rem;
       margin-bottom: 10px;
       outline: none;
-      transition: border-color 0.25s;
+      transition: border-color 0.3s, box-shadow 0.3s;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+    }
 
-    /* Subject Mastery Bars */
+    /* Shimmer Subject Mastery Bars */
     .subj-row { margin-bottom: 12px; }
-    .subj-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
+    .subj-meta { display: flex; justify-content: space-between; font-size: 0.83rem; margin-bottom: 5px; font-weight: 700; }
     .bar-track {
-      height: 9px;
+      height: 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
       overflow: hidden;
@@ -222,73 +214,90 @@
     .bar-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.7s var(--spring);
+      position: relative;
+      transition: width 0.75s var(--spring);
+      overflow: hidden;
+    }
+    .bar-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: shimmerSweep 2.4s infinite;
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
     }
 
     /* 3D Flip Flashcard */
-    .flip-scene { perspective: 1000px; height: 145px; margin-top: 8px; cursor: pointer; }
+    .flip-scene { perspective: 1100px; height: 150px; margin-top: 8px; cursor: pointer; }
     .flip-card {
       width: 100%;
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.65s var(--spring);
+      transition: transform 0.72s var(--spring);
     }
     .flip-card.flipped { transform: rotateY(180deg); }
     .flip-face {
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
     .flip-back {
       transform: rotateY(180deg);
-      background: linear-gradient(135deg, rgba(94, 92, 230, 0.35), rgba(100, 210, 255, 0.2));
-      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(192, 38, 211, 0.35), rgba(251, 113, 133, 0.28));
+      border-color: var(--accent-1);
     }
 
-    /* Concentric Apple Watch Activity Rings */
+    /* Concentric Activity Rings */
     .rings-layout {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
       justify-content: center;
     }
-    .ring-svg { width: 175px; height: 175px; transform: rotate(-90deg); }
-    .ring-bg { fill: none; stroke-width: 13; opacity: 0.2; }
+    .ring-svg { width: 178px; height: 178px; transform: rotate(-90deg); filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.25)); }
+    .ring-bg { fill: none; stroke-width: 13; opacity: 0.22; }
     .ring-val {
       fill: none;
       stroke-width: 13;
       stroke-linecap: round;
-      transition: stroke-dashoffset 0.8s var(--spring);
+      transition: stroke-dashoffset 0.85s var(--spring);
     }
-    .ring-legend { flex: 1; min-width: 170px; display: flex; flex-direction: column; gap: 8px; }
+    .ring-legend { flex: 1; min-width: 175px; display: flex; flex-direction: column; gap: 8px; }
     .legend-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 8px 12px;
-      border-radius: 14px;
-      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 9px 13px;
+      border-radius: 15px;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring), background 0.2s;
     }
+    .legend-item:hover { background: rgba(255, 255, 255, 0.13); transform: translateX(3px); }
+    .legend-item:active { transform: scale(0.95); }
 
-    /* Liquid Wave Diet & Hydration Box */
+    /* Warm Emerald & Gold Liquid Wave */
     .wave-box {
       position: relative;
-      height: 110px;
-      border-radius: 20px;
-      background: rgba(15, 20, 30, 0.85);
-      border: 1px solid rgba(100, 210, 255, 0.25);
+      height: 114px;
+      border-radius: 22px;
+      background: rgba(12, 24, 18, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.32);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -302,89 +311,96 @@
       width: 200%;
       height: 200%;
       border-radius: 42%;
-      background: linear-gradient(180deg, rgba(48, 209, 88, 0.45), rgba(100, 210, 255, 0.55));
-      transition: top 0.8s var(--smooth);
-      animation: spinWave 7s linear infinite;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.55), rgba(245, 158, 11, 0.55));
+      transition: top 0.85s var(--smooth);
+      animation: spinWave 6.5s linear infinite;
       z-index: 0;
     }
     @keyframes spinWave {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
-    .wave-label { position: relative; z-index: 1; font-size: 1.45rem; font-weight: 800; }
-    .wave-sub { position: relative; z-index: 1; font-size: 0.78rem; color: #e2e8f0; }
+    .wave-label { position: relative; z-index: 1; font-size: 1.5rem; font-weight: 800; }
+    .wave-sub { position: relative; z-index: 1; font-size: 0.78rem; color: #ecfdf5; }
 
-    .meal-item {
+    .list-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
+      padding: 10px 13px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       margin-bottom: 8px;
-      transition: all 0.25s;
       cursor: pointer;
+      transition: transform 0.25s var(--spring), background 0.25s;
     }
-    .meal-item.checked {
-      background: rgba(48, 209, 88, 0.16);
-      border: 1px solid rgba(48, 209, 88, 0.35);
+    .list-row:hover { background: rgba(255, 255, 255, 0.11); }
+    .list-row.checked {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.4);
     }
 
-    /* Timer & Alarm Digits */
+    /* Animated Sunset Timer Halo */
+    .timer-halo {
+      position: relative;
+      padding: 18px 10px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(251, 146, 60, 0.28);
+      margin: 10px 0 14px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .timer-halo.running {
+      animation: haloPulse 2s ease-in-out infinite;
+    }
+    @keyframes haloPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(251, 146, 60, 0); }
+      50% { box-shadow: 0 0 28px rgba(251, 146, 60, 0.35); }
+    }
     .big-clock {
       font-size: 3.1rem;
       font-weight: 800;
-      text-align: center;
       letter-spacing: -1px;
       font-variant-numeric: tabular-nums;
-      margin: 10px 0;
-      background: linear-gradient(180deg, #fff, #a1a1aa);
+      background: linear-gradient(180deg, #fff7ed, #fdba74);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .chip-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
     .chip {
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.1);
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: transform 0.2s var(--spring), background 0.2s;
     }
+    .chip:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-2px); }
 
-    /* Calendar Grid */
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      text-align: center;
-    }
-    .cal-head { font-size: 0.72rem; color: var(--muted); font-weight: 700; padding-bottom: 4px; }
+    /* Golden Calendar Grid */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-head { font-size: 0.73rem; color: var(--muted); font-weight: 700; padding-bottom: 4px; }
     .cal-day {
       aspect-ratio: 1;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.06);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
-      position: relative;
-      transition: transform 0.2s var(--spring), background 0.2s;
+      transition: transform 0.25s var(--spring), background 0.25s;
     }
-    .cal-day:active { transform: scale(0.88); }
-    .cal-day.today { border: 1.5px solid var(--cyan); color: var(--cyan); }
-    .cal-day.selected { background: var(--indigo); color: #fff; }
-    .cal-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      margin-top: 2px;
-    }
+    .cal-day:hover { transform: scale(1.08); background: rgba(255, 255, 255, 0.14); }
+    .cal-day.today { border: 1.5px solid #fbbf24; color: #fbbf24; }
+    .cal-day.selected { background: linear-gradient(135deg, #f59e0b, #d97706); color: #1a1205; }
+    .cal-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 2px; }
 
-    /* Floating Frosted iOS Dock */
+    /* Floating Frosted Dock */
     .dock-wrap {
       position: fixed;
       bottom: 14px;
@@ -396,17 +412,17 @@
     }
     .ios-dock {
       width: 100%;
-      max-width: 480px;
-      background: rgba(28, 28, 30, 0.82);
+      max-width: 500px;
+      background: rgba(26, 20, 30, 0.84);
       backdrop-filter: blur(28px);
       -webkit-backdrop-filter: blur(28px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 28px;
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
       padding: 6px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       position: relative;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
     }
     .dock-pill {
       position: absolute;
@@ -414,34 +430,37 @@
       bottom: 6px;
       left: 6px;
       width: calc(25% - 6px);
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 22px;
-      transition: transform 0.42s var(--spring);
+      background: var(--btn-grad);
+      opacity: 0.88;
+      border-radius: 24px;
+      transition: transform 0.46s var(--spring), background 0.6s;
       pointer-events: none;
     }
     .dock-btn {
       background: transparent;
-      border-radius: 22px;
+      box-shadow: none;
+      border-radius: 24px;
       padding: 8px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--muted);
       z-index: 1;
     }
-    .dock-btn.active { color: #fff; font-weight: 700; }
-    .dock-icon { font-size: 1.15rem; }
+    .dock-btn.active { color: #fff; font-weight: 800; }
+    .dock-icon { font-size: 1.18rem; transition: transform 0.3s var(--spring); }
+    .dock-btn.active .dock-icon { transform: scale(1.18); }
 
     .ai-box {
-      background: rgba(10, 10, 14, 0.85);
-      border: 1px solid rgba(100, 210, 255, 0.25);
+      background: rgba(16, 10, 22, 0.78);
+      border: 1px solid var(--glass-border);
       border-radius: 18px;
       padding: 13px;
       margin-top: 10px;
-      font-size: 0.86rem;
-      line-height: 1.5;
+      font-size: 0.87rem;
+      line-height: 1.55;
       white-space: pre-wrap;
     }
 
@@ -449,8 +468,8 @@
     .alarm-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(24px);
+      background: rgba(24, 10, 14, 0.92);
+      backdrop-filter: blur(26px);
       z-index: 2000;
       display: none;
       flex-direction: column;
@@ -459,7 +478,21 @@
       padding: 24px;
       text-align: center;
     }
-    .alarm-modal.show { display: flex; animation: cardEnter 0.4s var(--spring); }
+    .alarm-modal.show { display: flex; animation: springRise 0.45s var(--spring); }
+    .eq-bars { display: flex; gap: 6px; height: 34px; align-items: flex-end; margin-bottom: 16px; }
+    .eq-bars span {
+      width: 6px;
+      background: #fb7185;
+      border-radius: 99px;
+      animation: eqBounce 0.6s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.15s; background: #fb923c; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.3s; background: #facc15; }
+    .eq-bars span:nth-child(4) { animation-delay: 0.45s; background: #fb7185; }
+    @keyframes eqBounce {
+      0% { height: 8px; }
+      100% { height: 34px; }
+    }
   </style>
 </head>
 <body>
@@ -473,17 +506,17 @@
 <!-- Dynamic Island -->
 <div class="island-wrap">
   <div class="dynamic-island" id="dynamicIsland" onclick="toggleIsland()">
-    <div style="display:flex;align-items:center;gap:8px;overflow:hidden;">
+    <div style="display:flex;align-items:center;gap:9px;overflow:hidden;">
       <span class="island-dot" id="islandDot"></span>
-      <span class="island-text" id="islandText">ProLife OS Ready</span>
+      <span class="island-text" id="islandText">Study Studio • Amethyst</span>
     </div>
-    <span class="island-sub" id="islandSub">iOS Pro</span>
+    <span class="island-sub" id="islandSub">Pro</span>
   </div>
 </div>
 
 <div class="container">
 
-  <!-- TAB 1: ALL-SUBJECT STUDY & EXAM STUDIO -->
+  <!-- TAB 1: ALL-SUBJECT STUDY STUDIO (AMETHYST & ROSE GOLD) -->
   <section id="view-0" class="tab-view active">
     <div class="glass-card">
       <div class="card-header">
@@ -500,8 +533,8 @@
           <option value="4">Social Science</option>
           <option value="5">Computer / AI</option>
         </select>
-        <button onclick="boostSubject(5)" class="green-btn">+5%</button>
-        <button onclick="boostSubject(-5)" class="glass-btn">-5%</button>
+        <button onclick="boostSubject(5)">+5%</button>
+        <button onclick="boostSubject(-5)" class="soft-btn">-5%</button>
       </div>
     </div>
 
@@ -514,11 +547,11 @@
         <div class="flip-card" id="flipCard">
           <div class="flip-face">
             <span class="pill-tag" id="cardSubjBadge" style="margin-bottom:8px;">Mathematics</span>
-            <strong id="cardFront" style="font-size:0.95rem;">Tap card to flip</strong>
-            <span style="font-size:0.72rem;color:var(--muted);margin-top:8px;">Tap to reveal answer</span>
+            <strong id="cardFront" style="font-size:0.96rem;">Tap card to flip</strong>
+            <span style="font-size:0.73rem;color:var(--muted);margin-top:8px;">Tap to reveal answer</span>
           </div>
           <div class="flip-face flip-back">
-            <strong id="cardBack" style="font-size:0.92rem;">Answer</strong>
+            <strong id="cardBack" style="font-size:0.94rem;">Answer</strong>
           </div>
         </div>
       </div>
@@ -548,53 +581,49 @@
     </div>
   </section>
 
-  <!-- TAB 2: ATHLETE, WORKOUT & VEGETARIAN DIET PRO -->
+  <!-- TAB 2: ATHLETE & DIET PRO (EMERALD & AMBER) -->
   <section id="view-1" class="tab-view">
     <div class="glass-card">
       <div class="card-header">
         <span class="card-title">Workout & Basketball Rings</span>
-        <span class="pill-tag" id="streakBadge">🔥 0 Day Streak</span>
+        <span class="pill-tag" id="streakBadge">🔥 1 Day Streak</span>
       </div>
 
       <div class="rings-layout">
         <svg class="ring-svg" viewBox="0 0 180 180">
-          <!-- Outer: Push-ups -->
-          <circle class="ring-bg" cx="90" cy="90" r="76" stroke="#FF375F" />
-          <circle class="ring-val" id="ring0" cx="90" cy="90" r="76" stroke="#FF375F" stroke-dasharray="477.5" stroke-dashoffset="477.5" />
-          <!-- Mid-Outer: Abs -->
-          <circle class="ring-bg" cx="90" cy="90" r="60" stroke="#30D158" />
-          <circle class="ring-val" id="ring1" cx="90" cy="90" r="60" stroke="#30D158" stroke-dasharray="377" stroke-dashoffset="377" />
-          <!-- Mid-Inner: Leg Raises -->
-          <circle class="ring-bg" cx="90" cy="90" r="44" stroke="#64D2FF" />
-          <circle class="ring-val" id="ring2" cx="90" cy="90" r="44" stroke="#64D2FF" stroke-dasharray="276.5" stroke-dashoffset="276.5" />
-          <!-- Inner: Basketball Drills -->
-          <circle class="ring-bg" cx="90" cy="90" r="28" stroke="#FF9F0A" />
-          <circle class="ring-val" id="ring3" cx="90" cy="90" r="28" stroke="#FF9F0A" stroke-dasharray="175.9" stroke-dashoffset="175.9" />
+          <circle class="ring-bg" cx="90" cy="90" r="76" stroke="#fb7185" />
+          <circle class="ring-val" id="ring0" cx="90" cy="90" r="76" stroke="#fb7185" stroke-dasharray="477.5" stroke-dashoffset="477.5" />
+          <circle class="ring-bg" cx="90" cy="90" r="60" stroke="#34d399" />
+          <circle class="ring-val" id="ring1" cx="90" cy="90" r="60" stroke="#34d399" stroke-dasharray="377" stroke-dashoffset="377" />
+          <circle class="ring-bg" cx="90" cy="90" r="44" stroke="#facc15" />
+          <circle class="ring-val" id="ring2" cx="90" cy="90" r="44" stroke="#facc15" stroke-dasharray="276.5" stroke-dashoffset="276.5" />
+          <circle class="ring-bg" cx="90" cy="90" r="28" stroke="#fb923c" />
+          <circle class="ring-val" id="ring3" cx="90" cy="90" r="28" stroke="#fb923c" stroke-dasharray="175.9" stroke-dashoffset="175.9" />
         </svg>
 
         <div class="ring-legend">
           <div class="legend-item" onclick="addWorkout(0, 10)">
-            <span style="color:#FF375F;font-weight:700;">Push-ups</span>
+            <span style="color:#fb7185;font-weight:800;">Push-ups</span>
             <span id="wVal0">0 / 50</span>
           </div>
           <div class="legend-item" onclick="addWorkout(1, 15)">
-            <span style="color:#30D158;font-weight:700;">Abs</span>
+            <span style="color:#34d399;font-weight:800;">Abs</span>
             <span id="wVal1">0 / 60</span>
           </div>
           <div class="legend-item" onclick="addWorkout(2, 10)">
-            <span style="color:#64D2FF;font-weight:700;">Leg Raises</span>
+            <span style="color:#facc15;font-weight:800;">Leg Raises</span>
             <span id="wVal2">0 / 40</span>
           </div>
           <div class="legend-item" onclick="addWorkout(3, 15)">
-            <span style="color:#FF9F0A;font-weight:700;">Basketball</span>
+            <span style="color:#fb923c;font-weight:800;">Basketball</span>
             <span id="wVal3">0 / 45m</span>
           </div>
         </div>
       </div>
 
       <div style="display:flex;gap:8px;margin-top:12px;">
-        <button onclick="logShotStreak()" class="orange-btn" style="flex:1;">🏀 +10 Made Shots (<span id="shotCount">0</span>)</button>
-        <button onclick="resetDailyWorkout()" class="glass-btn">Reset Day</button>
+        <button onclick="logShotStreak()" style="flex:1;">🏀 +10 Made Shots (<span id="shotCount">0</span>)</button>
+        <button onclick="resetDailyWorkout()" class="soft-btn">Reset Day</button>
       </div>
     </div>
 
@@ -613,20 +642,22 @@
       <div id="mealList"></div>
 
       <div style="display:flex;gap:8px;margin-top:10px;">
-        <button onclick="addWater(1)" class="green-btn" style="flex:1;">+1 Glass Water / Chaas</button>
-        <button onclick="resetMeals()" class="glass-btn">Reset Diet</button>
+        <button onclick="addWater(1)" style="flex:1;">+1 Glass Water / Chaas</button>
+        <button onclick="resetMeals()" class="soft-btn">Reset Diet</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: EXAM TIMERS & LIVE ALARMS -->
+  <!-- TAB 3: EXAM TIMERS & ALARMS (SUNSET CRIMSON & TANGERINE) -->
   <section id="view-2" class="tab-view">
     <div class="glass-card">
       <div class="card-header">
         <span class="card-title">Practice & Exam Countdown</span>
         <span class="pill-tag" id="timerLabel">Ready</span>
       </div>
-      <div class="big-clock" id="countdownClock">03:00:00</div>
+      <div class="timer-halo" id="timerHalo">
+        <div class="big-clock" id="countdownClock">03:00:00</div>
+      </div>
       <div class="chip-row">
         <span class="chip" onclick="setExamTimer(180, '3h Full Sample Paper')">3h Exam</span>
         <span class="chip" onclick="setExamTimer(150, '2.5h Mock Test')">2.5h Mock</span>
@@ -634,9 +665,9 @@
         <span class="chip" onclick="setExamTimer(1, '60s Exercise Rest')">60s Rest</span>
       </div>
       <div style="display:flex;gap:8px;justify-content:center;">
-        <button onclick="startExamTimer()" class="green-btn" style="flex:1;">Start</button>
-        <button onclick="pauseExamTimer()" class="glass-btn" style="flex:1;">Pause</button>
-        <button onclick="testAlarmTone()" class="orange-btn">🔔 Test Tone</button>
+        <button onclick="startExamTimer()" style="flex:1;">Start</button>
+        <button onclick="pauseExamTimer()" class="soft-btn" style="flex:1;">Pause</button>
+        <button onclick="testAlarmTone()" class="soft-btn">🔔 Test Tone</button>
       </div>
     </div>
 
@@ -654,13 +685,13 @@
     </div>
   </section>
 
-  <!-- TAB 4: STUDENT GOAL & EXAM CALENDAR -->
+  <!-- TAB 4: STUDENT GOAL CALENDAR (GOLDEN CHAMPAGNE & TEAL-BRONZE) -->
   <section id="view-3" class="tab-view">
     <div class="glass-card">
       <div class="card-header">
-        <button class="glass-btn" onclick="changeMonth(-1)" style="padding:6px 12px;">‹</button>
+        <button class="soft-btn" onclick="changeMonth(-1)" style="padding:6px 12px;">‹</button>
         <span class="card-title" id="calMonthTitle">December 2026</span>
-        <button class="glass-btn" onclick="changeMonth(1)" style="padding:6px 12px;">›</button>
+        <button class="soft-btn" onclick="changeMonth(1)" style="padding:6px 12px;">›</button>
       </div>
 
       <div class="cal-grid" style="margin-bottom:6px;">
@@ -677,10 +708,10 @@
       </div>
       <div style="display:flex;gap:8px;">
         <select id="goalType" style="margin:0;width:36%;">
-          <option value="#FF375F">Exam</option>
-          <option value="#30D158">Goal</option>
-          <option value="#FF9F0A">Sports</option>
-          <option value="#64D2FF">Study</option>
+          <option value="#fb7185">Exam</option>
+          <option value="#34d399">Goal</option>
+          <option value="#fb923c">Sports</option>
+          <option value="#facc15">Study</option>
         </select>
         <input type="text" id="goalInput" placeholder="Set exam mark, target, or reminder..." style="margin:0;flex:1;" />
         <button onclick="addCalendarGoal()">Pin</button>
@@ -691,15 +722,15 @@
 
 </div>
 
-<!-- Full-Screen Ringing Alarm Modal -->
+<!-- Full-Screen Alarm Modal -->
 <div class="alarm-modal" id="alarmModal">
-  <div style="font-size:3rem;margin-bottom:10px;">⏰</div>
-  <h2 id="ringingTitle" style="font-size:1.6rem;margin-bottom:6px;">Timer Complete!</h2>
+  <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
+  <h2 id="ringingTitle" style="font-size:1.65rem;margin-bottom:6px;">Timer Complete!</h2>
   <p style="color:var(--muted);margin-bottom:24px;">Tap below to dismiss alarm</p>
-  <button onclick="stopAlarmSound()" class="pink-btn" style="padding:16px 36px;font-size:1.05rem;border-radius:999px;">Dismiss Alarm</button>
+  <button onclick="stopAlarmSound()" style="padding:16px 38px;font-size:1.05rem;border-radius:999px;">Dismiss Alarm</button>
 </div>
 
-<!-- Floating Frosted iOS Dock -->
+<!-- Floating Frosted Dock -->
 <div class="dock-wrap">
   <nav class="ios-dock">
     <div class="dock-pill" id="dockPill"></div>
@@ -711,7 +742,69 @@
 </div>
 
 <script>
-  // Haptic & Dynamic Island Feedback
+  // Distinct Non-Blue/Black Section Color Worlds
+  const sectionThemes = [
+    {
+      name: 'Study Studio • Amethyst',
+      bg: '#140c1c',
+      orbA: '#c026d3',
+      orbB: '#fb7185',
+      orbC: '#f59e0b',
+      glass: 'rgba(38, 22, 52, 0.68)',
+      border: 'rgba(244, 114, 182, 0.28)',
+      accent1: '#e879f9',
+      grad: 'linear-gradient(135deg, #c026d3, #e11d48)'
+    },
+    {
+      name: 'Athlete & Fuel • Emerald',
+      bg: '#0c1712',
+      orbA: '#10b981',
+      orbB: '#f59e0b',
+      orbC: '#84cc16',
+      glass: 'rgba(18, 38, 29, 0.70)',
+      border: 'rgba(52, 211, 153, 0.28)',
+      accent1: '#34d399',
+      grad: 'linear-gradient(135deg, #059669, #d97706)'
+    },
+    {
+      name: 'Alarms & Focus • Sunset',
+      bg: '#1a0d0e',
+      orbA: '#f43f5e',
+      orbB: '#fb923c',
+      orbC: '#facc15',
+      glass: 'rgba(46, 20, 22, 0.70)',
+      border: 'rgba(251, 146, 60, 0.28)',
+      accent1: '#fb923c',
+      grad: 'linear-gradient(135deg, #e11d48, #ea580c)'
+    },
+    {
+      name: 'Goal Calendar • Champagne',
+      bg: '#17140d',
+      orbA: '#eab308',
+      orbB: '#14b8a6',
+      orbC: '#f97316',
+      glass: 'rgba(40, 34, 20, 0.70)',
+      border: 'rgba(250, 204, 21, 0.28)',
+      accent1: '#facc15',
+      grad: 'linear-gradient(135deg, #d97706, #0d9488)'
+    }
+  ];
+
+  function applySectionTheme(idx) {
+    const t = sectionThemes[idx];
+    const r = document.documentElement.style;
+    r.setProperty('--bg-base', t.bg);
+    r.setProperty('--orb-a', t.orbA);
+    r.setProperty('--orb-b', t.orbB);
+    r.setProperty('--orb-c', t.orbC);
+    r.setProperty('--glass-bg', t.glass);
+    r.setProperty('--glass-border', t.border);
+    r.setProperty('--accent-1', t.accent1);
+    r.setProperty('--btn-grad', t.grad);
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', t.bg);
+    notifyIsland(t.name, 'Chroma Pro', false);
+  }
+
   function haptic(ms = 18) {
     if (navigator.vibrate) navigator.vibrate(ms);
   }
@@ -721,7 +814,7 @@
     document.getElementById('islandSub').textContent = sub;
     if (expand) {
       island.classList.add('expanded');
-      setTimeout(() => island.classList.remove('expanded'), 2600);
+      setTimeout(() => island.classList.remove('expanded'), 2500);
     }
   }
   function toggleIsland() {
@@ -729,15 +822,15 @@
     document.getElementById('dynamicIsland').classList.toggle('expanded');
   }
 
-  // Tab Navigation with Spring Pill
   function switchTab(idx) {
     haptic(15);
     document.querySelectorAll('.tab-view').forEach((v, i) => v.classList.toggle('active', i === idx));
     document.querySelectorAll('.dock-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
     document.getElementById('dockPill').style.transform = `translateX(${idx * 100}%)`;
+    applySectionTheme(idx);
   }
 
-  // Web Audio Synthesizer Alarm (Works offline without external MP3s)
+  // Web Audio Synthesizer Alarm
   let audioCtx = null;
   let alarmLoop = null;
   function playChimeOnce() {
@@ -783,12 +876,12 @@
 
   // TAB 1: ALL SUBJECTS & 3D FLASHCARDS
   const defaultSubjects = [
-    { name: 'Mathematics (IOQM)', pct: 72, color: '#5E5CE6' },
-    { name: 'Science', pct: 65, color: '#30D158' },
-    { name: 'English', pct: 70, color: '#64D2FF' },
-    { name: 'Hindi', pct: 68, color: '#FF9F0A' },
-    { name: 'Social Science', pct: 60, color: '#FF375F' },
-    { name: 'Computer / AI', pct: 80, color: '#BF5AF2' }
+    { name: 'Mathematics (IOQM)', pct: 72, color: '#e879f9' },
+    { name: 'Science', pct: 65, color: '#34d399' },
+    { name: 'English', pct: 70, color: '#fb7185' },
+    { name: 'Hindi', pct: 68, color: '#fbbf24' },
+    { name: 'Social Science', pct: 60, color: '#fb923c' },
+    { name: 'Computer / AI', pct: 80, color: '#2dd4bf' }
   ];
   let subjects = JSON.parse(localStorage.getItem('pro_subjects') || JSON.stringify(defaultSubjects));
 
@@ -826,15 +919,8 @@
     document.getElementById('cardFront').textContent = c.q;
     document.getElementById('cardBack').textContent = c.a;
   }
-  function flipCard() {
-    haptic(12);
-    document.getElementById('flipCard').classList.toggle('flipped');
-  }
-  function nextCard() {
-    haptic(15);
-    cardIdx = (cardIdx + 1) % flashcards.length;
-    renderCard();
-  }
+  function flipCard() { haptic(12); document.getElementById('flipCard').classList.toggle('flipped'); }
+  function nextCard() { haptic(15); cardIdx = (cardIdx + 1) % flashcards.length; renderCard(); }
   function addFlashcard() {
     const q = document.getElementById('newCardQ').value.trim();
     const a = document.getElementById('newCardA').value.trim();
@@ -907,8 +993,7 @@
   function renderWorkout() {
     workout.vals.forEach((v, i) => {
       const pct = Math.min(1, v / ringSpecs[i].goal);
-      const offset = ringSpecs[i].circ * (1 - pct);
-      document.getElementById('ring' + i).style.strokeDashoffset = offset;
+      document.getElementById('ring' + i).style.strokeDashoffset = ringSpecs[i].circ * (1 - pct);
       document.getElementById('wVal' + i).textContent = `${v} / ${ringSpecs[i].goal}${i === 3 ? 'm' : ''}`;
     });
     document.getElementById('shotCount').textContent = workout.shots;
@@ -946,10 +1031,10 @@
   function renderDiet() {
     const list = document.getElementById('mealList');
     list.innerHTML = dietState.meals.map((m, i) => `
-      <div class="meal-item ${m.done ? 'checked' : ''}" onclick="toggleMeal(${i})">
+      <div class="list-row ${m.done ? 'checked' : ''}" onclick="toggleMeal(${i})">
         <div>
-          <strong style="font-size:0.86rem;">${m.label}</strong>
-          <div style="font-size:0.73rem;color:var(--muted);">${m.time}</div>
+          <strong style="font-size:0.87rem;">${m.label}</strong>
+          <div style="font-size:0.74rem;color:var(--muted);">${m.time}</div>
         </div>
         <span style="font-size:1.1rem;">${m.done ? '✅' : '⭕'}</span>
       </div>
@@ -995,6 +1080,7 @@
     haptic();
     clearInterval(examInterval);
     examInterval = null;
+    document.getElementById('timerHalo').classList.remove('running');
     examSecs = mins * 60;
     currentTimerName = label;
     document.getElementById('timerLabel').textContent = label;
@@ -1004,6 +1090,7 @@
   function startExamTimer() {
     haptic(20);
     if (examInterval) return;
+    document.getElementById('timerHalo').classList.add('running');
     document.getElementById('timerLabel').textContent = 'Running • ' + currentTimerName;
     examInterval = setInterval(() => {
       if (examSecs > 0) {
@@ -1015,6 +1102,7 @@
       } else {
         clearInterval(examInterval);
         examInterval = null;
+        document.getElementById('timerHalo').classList.remove('running');
         triggerAlarmModal(currentTimerName + ' Finished!');
       }
     }, 1000);
@@ -1023,6 +1111,7 @@
     haptic();
     clearInterval(examInterval);
     examInterval = null;
+    document.getElementById('timerHalo').classList.remove('running');
     document.getElementById('timerLabel').textContent = 'Paused';
     notifyIsland('Timer Paused', formatHMS(examSecs));
   }
@@ -1036,13 +1125,13 @@
   function renderAlarms() {
     const list = document.getElementById('alarmList');
     list.innerHTML = alarms.map((a, i) => `
-      <div class="meal-item ${a.on ? 'checked' : ''}">
+      <div class="list-row ${a.on ? 'checked' : ''}">
         <div onclick="toggleAlarm(${i})" style="flex:1;">
           <strong style="font-size:1.05rem;">${a.time}</strong>
           <div style="font-size:0.76rem;color:var(--muted);">${a.label}</div>
         </div>
-        <button onclick="toggleAlarm(${i})" class="${a.on ? 'green-btn' : 'glass-btn'}" style="padding:6px 12px;margin-right:6px;">${a.on ? 'ON' : 'OFF'}</button>
-        <button onclick="deleteAlarm(${i})" class="pink-btn" style="padding:6px 10px;">✕</button>
+        <button onclick="toggleAlarm(${i})" class="${a.on ? '' : 'soft-btn'}" style="padding:6px 12px;margin-right:6px;">${a.on ? 'ON' : 'OFF'}</button>
+        <button onclick="deleteAlarm(${i})" class="soft-btn" style="padding:6px 10px;">✕</button>
       </div>
     `).join('');
     localStorage.setItem('pro_alarms', JSON.stringify(alarms));
@@ -1107,16 +1196,8 @@
     renderDateGoals();
   }
 
-  function changeMonth(delta) {
-    haptic(12);
-    viewDate.setMonth(viewDate.getMonth() + delta);
-    renderCalendar();
-  }
-  function selectCalDate(iso) {
-    haptic(15);
-    selectedISO = iso;
-    renderCalendar();
-  }
+  function changeMonth(delta) { haptic(12); viewDate.setMonth(viewDate.getMonth() + delta); renderCalendar(); }
+  function selectCalDate(iso) { haptic(15); selectedISO = iso; renderCalendar(); }
   function renderDateGoals() {
     document.getElementById('selectedDateTitle').textContent = `Goals • ${selectedISO}`;
     const diffDays = Math.round((new Date(selectedISO) - new Date(new Date().toISOString().slice(0, 10))) / 86400000);
@@ -1125,14 +1206,14 @@
     const items = calGoals[selectedISO] || [];
     const list = document.getElementById('dateGoalsList');
     list.innerHTML = items.length ? items.map((g, i) => `
-      <div class="meal-item ${g.done ? 'checked' : ''}">
+      <div class="list-row ${g.done ? 'checked' : ''}">
         <div onclick="toggleCalGoal(${i})" style="display:flex;align-items:center;gap:8px;flex:1;">
           <span style="width:10px;height:10px;border-radius:50%;background:${g.color};"></span>
-          <span style="text-decoration:${g.done ? 'line-through' : 'none'};font-size:0.86rem;">${g.text}</span>
+          <span style="text-decoration:${g.done ? 'line-through' : 'none'};font-size:0.87rem;">${g.text}</span>
         </div>
-        <button onclick="deleteCalGoal(${i})" class="pink-btn" style="padding:5px 9px;">✕</button>
+        <button onclick="deleteCalGoal(${i})" class="soft-btn" style="padding:5px 9px;">✕</button>
       </div>
-    `).join('') : `<p style="color:var(--muted);font-size:0.82rem;text-align:center;padding:8px;">No exams or goals pinned on this date yet.</p>`;
+    `).join('') : `<p style="color:var(--muted);font-size:0.83rem;text-align:center;padding:8px;">No exams or goals pinned on this date yet.</p>`;
   }
   function addCalendarGoal() {
     const text = document.getElementById('goalInput').value.trim();
@@ -1157,7 +1238,6 @@
     renderCalendar();
   }
 
-  // Init Everything
   if (localStorage.getItem('acc_gemini_key')) document.getElementById('apiBadge').textContent = 'Key Active';
   renderSubjects();
   renderCard();
