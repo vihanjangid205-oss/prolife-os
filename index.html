@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>ProLife OS</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #000000;
+      --glass: rgba(28, 28, 30, 0.72);
+      --glass-strong: rgba(44, 44, 46, 0.85);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #FFFFFF;
+      --muted: #8E8E93;
+      --indigo: #5E5CE6;
+      --cyan: #64D2FF;
+      --green: #30D158;
+      --orange: #FF9F0A;
+      --pink: #FF375F;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 76px 16px 110px;
+    }
+
+    /* Ambient iOS Mesh Glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: #000;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.38;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 260px; height: 260px; background: var(--indigo); top: -40px; left: -60px; }
+    .orb-2 { width: 240px; height: 240px; background: var(--cyan); bottom: 15%; right: -70px; animation-delay: -5s; }
+    .orb-3 { width: 200px; height: 200px; background: var(--pink); top: 42%; left: 20%; opacity: 0.22; animation-delay: -9s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, 36px) scale(1.15); }
+    }
+
+    /* Dynamic Island */
+    .island-wrap {
+      position: fixed;
+      top: 12px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      z-index: 1000;
+      pointer-events: none;
+    }
+    .dynamic-island {
+      pointer-events: auto;
+      background: #0a0a0c;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 9px 18px;
+      min-width: 190px;
+      max-width: 92vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      transition: all 0.45s var(--spring);
+      cursor: pointer;
+    }
+    .dynamic-island.expanded {
+      padding: 12px 22px;
+      min-width: 310px;
+      border-color: var(--cyan);
+      box-shadow: 0 12px 36px rgba(100, 210, 255, 0.28);
+    }
+    .island-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    .island-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .island-sub {
+      font-size: 0.75rem;
+      color: var(--cyan);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Liquid Glass Cards */
+    .container { max-width: 540px; margin: 0 auto; }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      animation: cardEnter 0.55s var(--spring) forwards;
+    }
+    .glass-card:nth-child(2) { animation-delay: 0.06s; }
+    .glass-card:nth-child(3) { animation-delay: 0.12s; }
+    .glass-card:nth-child(4) { animation-delay: 0.18s; }
+
+    @keyframes cardEnter {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .pill-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--cyan);
+    }
+
+    /* Spring Buttons & Inputs */
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 11px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--indigo), #4845d2);
+      cursor: pointer;
+      transition: transform 0.25s var(--spring), filter 0.2s;
+    }
+    button:active { transform: scale(0.93); }
+    button.glass-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    button.green-btn { background: linear-gradient(135deg, #30D158, #24a844); color: #000; font-weight: 700; }
+    button.orange-btn { background: linear-gradient(135deg, #FF9F0A, #e08200); color: #000; font-weight: 700; }
+    button.pink-btn { background: linear-gradient(135deg, #FF375F, #d62449); }
+
+    input, select, textarea {
+      width: 100%;
+      background: rgba(15, 15, 18, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 11px 14px;
+      color: #fff;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+
+    /* Subject Mastery Bars */
+    .subj-row { margin-bottom: 12px; }
+    .subj-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.7s var(--spring);
+    }
+
+    /* 3D Flip Flashcard */
+    .flip-scene { perspective: 1000px; height: 145px; margin-top: 8px; cursor: pointer; }
+    .flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--spring);
+    }
+    .flip-card.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, rgba(94, 92, 230, 0.35), rgba(100, 210, 255, 0.2));
+      border-color: var(--cyan);
+    }
+
+    /* Concentric Apple Watch Activity Rings */
+    .rings-layout {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .ring-svg { width: 175px; height: 175px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke-width: 13; opacity: 0.2; }
+    .ring-val {
+      fill: none;
+      stroke-width: 13;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s var(--spring);
+    }
+    .ring-legend { flex: 1; min-width: 170px; display: flex; flex-direction: column; gap: 8px; }
+    .legend-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+    }
+
+    /* Liquid Wave Diet & Hydration Box */
+    .wave-box {
+      position: relative;
+      height: 110px;
+      border-radius: 20px;
+      background: rgba(15, 20, 30, 0.85);
+      border: 1px solid rgba(100, 210, 255, 0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .wave-fill {
+      position: absolute;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      border-radius: 42%;
+      background: linear-gradient(180deg, rgba(48, 209, 88, 0.45), rgba(100, 210, 255, 0.55));
+      transition: top 0.8s var(--smooth);
+      animation: spinWave 7s linear infinite;
+      z-index: 0;
+    }
+    @keyframes spinWave {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .wave-label { position: relative; z-index: 1; font-size: 1.45rem; font-weight: 800; }
+    .wave-sub { position: relative; z-index: 1; font-size: 0.78rem; color: #e2e8f0; }
+
+    .meal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      margin-bottom: 8px;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .meal-item.checked {
+      background: rgba(48, 209, 88, 0.16);
+      border: 1px solid rgba(48, 209, 88, 0.35);
+    }
+
+    /* Timer & Alarm Digits */
+    .big-clock {
+      font-size: 3.1rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+      margin: 10px 0;
+      background: linear-gradient(180deg, #fff, #a1a1aa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Calendar Grid */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .cal-head { font-size: 0.72rem; color: var(--muted); font-weight: 700; padding-bottom: 4px; }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s var(--spring), background 0.2s;
+    }
+    .cal-day:active { transform: scale(0.88); }
+    .cal-day.today { border: 1.5px solid var(--cyan); color: var(--cyan); }
+    .cal-day.selected { background: var(--indigo); color: #fff; }
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      margin-top: 2px;
+    }
+
+    /* Floating Frosted iOS Dock */
+    .dock-wrap {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: center;
+      z-index: 999;
+    }
+    .ios-dock {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(28, 28, 30, 0.82);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 28px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+    }
+    .dock-pill {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      width: calc(25% - 6px);
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      transition: transform 0.42s var(--spring);
+      pointer-events: none;
+    }
+    .dock-btn {
+      background: transparent;
+      border-radius: 22px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      z-index: 1;
+    }
+    .dock-btn.active { color: #fff; font-weight: 700; }
+    .dock-icon { font-size: 1.15rem; }
+
+    .ai-box {
+      background: rgba(10, 10, 14, 0.85);
+      border: 1px solid rgba(100, 210, 255, 0.25);
+      border-radius: 18px;
+      padding: 13px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    /* Full-Screen Alarm Overlay */
+    .alarm-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(24px);
+      z-index: 2000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .alarm-modal.show { display: flex; animation: cardEnter 0.4s var(--spring); }
+  </style>
+</head>
+<body>
+
+<div class="ambient-bg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Dynamic Island -->
+<div class="island-wrap">
+  <div class="dynamic-island" id="dynamicIsland" onclick="toggleIsland()">
+    <div style="display:flex;align-items:center;gap:8px;overflow:hidden;">
+      <span class="island-dot" id="islandDot"></span>
+      <span class="island-text" id="islandText">ProLife OS Ready</span>
+    </div>
+    <span class="island-sub" id="islandSub">iOS Pro</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TAB 1: ALL-SUBJECT STUDY & EXAM STUDIO -->
+  <section id="view-0" class="tab-view active">
+    <div class="glass-card">
+      <div class="card-header">
+        <span class="card-title">All-Subject Mastery</span>
+        <span class="pill-tag" id="overallAvgTag">0% Avg</span>
+      </div>
+      <div id="subjectBars"></div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <select id="subjSelect" style="margin:0;flex:1;">
+          <option value="0">Mathematics (IOQM)</option>
+          <option value="1">Science</option>
+          <option value="2">English</option>
+          <option value="3">Hindi</option>
+          <option value="4">Social Science</option>
+          <option value="5">Computer / AI</option>
+        </select>
+        <button onclick="boostSubject(5)" class="green-btn">+5%</button>
+        <button onclick="boostSubject(-5)" class="glass-btn">-5%</button>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <span class="card-title">3D Revision Flashcards</span>
+        <span class="pill-tag" onclick="nextCard()" style="cursor:pointer;">Next Card →</span>
+      </div>
+      <div class="flip-scene" onclick="flipCard()">
+        <div class="flip-card" id="flipCard">
+          <div class="flip-face">
+            <span class="pill-tag" id="cardSubjBadge" style="margin-bottom:8px;">Mathematics</span>
+            <strong id="cardFront" style="font-size:0.95rem;">Tap card to flip</strong>
+            <span style="font-size:0.72rem;color:var(--muted);margin-top:8px;">Tap to reveal answer</span>
+          </div>
+          <div class="flip-face flip-back">
+            <strong id="cardBack" style="font-size:0.92rem;">Answer</strong>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <input type="text" id="newCardQ" placeholder="New question..." style="margin:0;" />
+        <input type="text" id="newCardA" placeholder="Answer..." style="margin:0;" />
+        <button onclick="addFlashcard()">+</button>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <span class="card-title">Gemini Multi-Subject Tutor</span>
+        <span class="pill-tag" id="apiBadge" onclick="setApiKeyPrompt()" style="cursor:pointer;">Set Key</span>
+      </div>
+      <select id="aiSubj">
+        <option value="All Subjects">General / Any Subject</option>
+        <option value="Mathematics & IOQM">Mathematics & IOQM</option>
+        <option value="Science (Physics/Chem/Bio)">Science</option>
+        <option value="English & Hindi Grammar">English & Hindi Grammar</option>
+        <option value="Social Science">Social Science</option>
+        <option value="Python & AI">Python & AI</option>
+      </select>
+      <textarea rows="2" id="aiInput" placeholder="Ask any concept, grammar rule, or exam question..."></textarea>
+      <button onclick="askProTutor()" id="aiAskBtn" style="width:100%;">Solve with Gemini Pro</button>
+      <div class="ai-box" id="aiOutput" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ATHLETE, WORKOUT & VEGETARIAN DIET PRO -->
+  <section id="view-1" class="tab-view">
+    <div class="glass-card">
+      <div class="card-header">
+        <span class="card-title">Workout & Basketball Rings</span>
+        <span class="pill-tag" id="streakBadge">🔥 0 Day Streak</span>
+      </div>
+
+      <div class="rings-layout">
+        <svg class="ring-svg" viewBox="0 0 180 180">
+          <!-- Outer: Push-ups -->
+          <circle class="ring-bg" cx="90" cy="90" r="76" stroke="#FF375F" />
+          <circle class="ring-val" id="ring0" cx="90" cy="90" r="76" stroke="#FF375F" stroke-dasharray="477.5" stroke-dashoffset="477.5" />
+          <!-- Mid-Outer: Abs -->
+          <circle class="ring-bg" cx="90" cy="90" r="60" stroke="#30D158" />
+          <circle class="ring-val" id="ring1" cx="90" cy="90" r="60" stroke="#30D158" stroke-dasharray="377" stroke-dashoffset="377" />
+          <!-- Mid-Inner: Leg Raises -->
+          <circle class="ring-bg" cx="90" cy="90" r="44" stroke="#64D2FF" />
+          <circle class="ring-val" id="ring2" cx="90" cy="90" r="44" stroke="#64D2FF" stroke-dasharray="276.5" stroke-dashoffset="276.5" />
+          <!-- Inner: Basketball Drills -->
+          <circle class="ring-bg" cx="90" cy="90" r="28" stroke="#FF9F0A" />
+          <circle class="ring-val" id="ring3" cx="90" cy="90" r="28" stroke="#FF9F0A" stroke-dasharray="175.9" stroke-dashoffset="175.9" />
+        </svg>
+
+        <div class="ring-legend">
+          <div class="legend-item" onclick="addWorkout(0, 10)">
+            <span style="color:#FF375F;font-weight:700;">Push-ups</span>
+            <span id="wVal0">0 / 50</span>
+          </div>
+          <div class="legend-item" onclick="addWorkout(1, 15)">
+            <span style="color:#30D158;font-weight:700;">Abs</span>
+            <span id="wVal1">0 / 60</span>
+          </div>
+          <div class="legend-item" onclick="addWorkout(2, 10)">
+            <span style="color:#64D2FF;font-weight:700;">Leg Raises</span>
+            <span id="wVal2">0 / 40</span>
+          </div>
+          <div class="legend-item" onclick="addWorkout(3, 15)">
+            <span style="color:#FF9F0A;font-weight:700;">Basketball</span>
+            <span id="wVal3">0 / 45m</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button onclick="logShotStreak()" class="orange-btn" style="flex:1;">🏀 +10 Made Shots (<span id="shotCount">0</span>)</button>
+        <button onclick="resetDailyWorkout()" class="glass-btn">Reset Day</button>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <span class="card-title">Daily Veg Diet & Hydration</span>
+        <span class="pill-tag" id="waterTag">💧 0 / 8 Glasses</span>
+      </div>
+
+      <div class="wave-box">
+        <div class="wave-fill" id="waveFill" style="top: 85%;"></div>
+        <div class="wave-label" id="dietPct">0% Fuel</div>
+        <div class="wave-sub">Tap meals below & add water glasses</div>
+      </div>
+
+      <div id="mealList"></div>
+
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button onclick="addWater(1)" class="green-btn" style="flex:1;">+1 Glass Water / Chaas</button>
+        <button onclick="resetMeals()" class="glass-btn">Reset Diet</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: EXAM TIMERS & LIVE ALARMS -->
+  <section id="view-2" class="tab-view">
+    <div class="glass-card">
+      <div class="card-header">
+        <span class="card-title">Practice & Exam Countdown</span>
+        <span class="pill-tag" id="timerLabel">Ready</span>
+      </div>
+      <div class="big-clock" id="countdownClock">03:00:00</div>
+      <div class="chip-row">
+        <span class="chip" onclick="setExamTimer(180, '3h Full Sample Paper')">3h Exam</span>
+        <span class="chip" onclick="setExamTimer(150, '2.5h Mock Test')">2.5h Mock</span>
+        <span class="chip" onclick="setExamTimer(45, '45m Olympiad Sprint')">45m Sprint</span>
+        <span class="chip" onclick="setExamTimer(1, '60s Exercise Rest')">60s Rest</span>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button onclick="startExamTimer()" class="green-btn" style="flex:1;">Start</button>
+        <button onclick="pauseExamTimer()" class="glass-btn" style="flex:1;">Pause</button>
+        <button onclick="testAlarmTone()" class="orange-btn">🔔 Test Tone</button>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <span class="card-title">Daily Schedule Alarms</span>
+        <span class="pill-tag" id="liveNowClock">--:--</span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <input type="time" id="alarmTimeInput" style="margin:0;flex:1;" />
+        <input type="text" id="alarmNameInput" placeholder="Label (e.g., 10:30 Lunch / Practice)" style="margin:0;flex:1.4;" />
+        <button onclick="addAlarm()">Add</button>
+      </div>
+      <div id="alarmList" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: STUDENT GOAL & EXAM CALENDAR -->
+  <section id="view-3" class="tab-view">
+    <div class="glass-card">
+      <div class="card-header">
+        <button class="glass-btn" onclick="changeMonth(-1)" style="padding:6px 12px;">‹</button>
+        <span class="card-title" id="calMonthTitle">December 2026</span>
+        <button class="glass-btn" onclick="changeMonth(1)" style="padding:6px 12px;">›</button>
+      </div>
+
+      <div class="cal-grid" style="margin-bottom:6px;">
+        <div class="cal-head">Sun</div><div class="cal-head">Mon</div><div class="cal-head">Tue</div>
+        <div class="cal-head">Wed</div><div class="cal-head">Thu</div><div class="cal-head">Fri</div><div class="cal-head">Sat</div>
+      </div>
+      <div class="cal-grid" id="calDaysGrid"></div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <span class="card-title" id="selectedDateTitle">Goals for Selected Date</span>
+        <span class="pill-tag" id="daysAwayTag">Today</span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <select id="goalType" style="margin:0;width:36%;">
+          <option value="#FF375F">Exam</option>
+          <option value="#30D158">Goal</option>
+          <option value="#FF9F0A">Sports</option>
+          <option value="#64D2FF">Study</option>
+        </select>
+        <input type="text" id="goalInput" placeholder="Set exam mark, target, or reminder..." style="margin:0;flex:1;" />
+        <button onclick="addCalendarGoal()">Pin</button>
+      </div>
+      <div id="dateGoalsList" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Full-Screen Ringing Alarm Modal -->
+<div class="alarm-modal" id="alarmModal">
+  <div style="font-size:3rem;margin-bottom:10px;">⏰</div>
+  <h2 id="ringingTitle" style="font-size:1.6rem;margin-bottom:6px;">Timer Complete!</h2>
+  <p style="color:var(--muted);margin-bottom:24px;">Tap below to dismiss alarm</p>
+  <button onclick="stopAlarmSound()" class="pink-btn" style="padding:16px 36px;font-size:1.05rem;border-radius:999px;">Dismiss Alarm</button>
+</div>
+
+<!-- Floating Frosted iOS Dock -->
+<div class="dock-wrap">
+  <nav class="ios-dock">
+    <div class="dock-pill" id="dockPill"></div>
+    <button class="dock-btn active" id="dBtn0" onclick="switchTab(0)"><span class="dock-icon">📚</span>Study</button>
+    <button class="dock-btn" id="dBtn1" onclick="switchTab(1)"><span class="dock-icon">🏀</span>Athlete</button>
+    <button class="dock-btn" id="dBtn2" onclick="switchTab(2)"><span class="dock-icon">⏱️</span>Alarms</button>
+    <button class="dock-btn" id="dBtn3" onclick="switchTab(3)"><span class="dock-icon">📅</span>Calendar</button>
+  </nav>
+</div>
+
+<script>
+  // Haptic & Dynamic Island Feedback
+  function haptic(ms = 18) {
+    if (navigator.vibrate) navigator.vibrate(ms);
+  }
+  function notifyIsland(title, sub = 'Active', expand = true) {
+    const island = document.getElementById('dynamicIsland');
+    document.getElementById('islandText').textContent = title;
+    document.getElementById('islandSub').textContent = sub;
+    if (expand) {
+      island.classList.add('expanded');
+      setTimeout(() => island.classList.remove('expanded'), 2600);
+    }
+  }
+  function toggleIsland() {
+    haptic();
+    document.getElementById('dynamicIsland').classList.toggle('expanded');
+  }
+
+  // Tab Navigation with Spring Pill
+  function switchTab(idx) {
+    haptic(15);
+    document.querySelectorAll('.tab-view').forEach((v, i) => v.classList.toggle('active', i === idx));
+    document.querySelectorAll('.dock-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.getElementById('dockPill').style.transform = `translateX(${idx * 100}%)`;
+  }
+
+  // Web Audio Synthesizer Alarm (Works offline without external MP3s)
+  let audioCtx = null;
+  let alarmLoop = null;
+  function playChimeOnce() {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [587.33, 880, 1174.66];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.14);
+        gain.gain.setValueAtTime(0.22, audioCtx.currentTime + idx * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.14 + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + idx * 0.14);
+        osc.stop(audioCtx.currentTime + idx * 0.14 + 0.46);
+      });
+    } catch (e) {}
+  }
+  function triggerAlarmModal(title) {
+    document.getElementById('ringingTitle').textContent = title;
+    document.getElementById('alarmModal').classList.add('show');
+    notifyIsland(title, 'ALARM', true);
+    playChimeOnce();
+    if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 400]);
+    clearInterval(alarmLoop);
+    alarmLoop = setInterval(() => {
+      playChimeOnce();
+      if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+    }, 1800);
+  }
+  function stopAlarmSound() {
+    haptic(25);
+    clearInterval(alarmLoop);
+    document.getElementById('alarmModal').classList.remove('show');
+  }
+  function testAlarmTone() {
+    haptic();
+    playChimeOnce();
+    notifyIsland('Alarm Tone Tested', '🔊 Ready');
+  }
+
+  // TAB 1: ALL SUBJECTS & 3D FLASHCARDS
+  const defaultSubjects = [
+    { name: 'Mathematics (IOQM)', pct: 72, color: '#5E5CE6' },
+    { name: 'Science', pct: 65, color: '#30D158' },
+    { name: 'English', pct: 70, color: '#64D2FF' },
+    { name: 'Hindi', pct: 68, color: '#FF9F0A' },
+    { name: 'Social Science', pct: 60, color: '#FF375F' },
+    { name: 'Computer / AI', pct: 80, color: '#BF5AF2' }
+  ];
+  let subjects = JSON.parse(localStorage.getItem('pro_subjects') || JSON.stringify(defaultSubjects));
+
+  function renderSubjects() {
+    const wrap = document.getElementById('subjectBars');
+    wrap.innerHTML = subjects.map(s => `
+      <div class="subj-row">
+        <div class="subj-meta"><span>${s.name}</span><span style="color:${s.color}">${s.pct}%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${s.pct}%;background:${s.color};"></div></div>
+      </div>
+    `).join('');
+    const avg = Math.round(subjects.reduce((a, b) => a + b.pct, 0) / subjects.length);
+    document.getElementById('overallAvgTag').textContent = `${avg}% Avg`;
+    localStorage.setItem('pro_subjects', JSON.stringify(subjects));
+  }
+  function boostSubject(delta) {
+    haptic();
+    const idx = Number(document.getElementById('subjSelect').value);
+    subjects[idx].pct = Math.max(0, Math.min(100, subjects[idx].pct + delta));
+    renderSubjects();
+    notifyIsland(subjects[idx].name, `${subjects[idx].pct}%`);
+  }
+
+  let flashcards = JSON.parse(localStorage.getItem('pro_cards') || JSON.stringify([
+    { subj: 'Mathematics', q: 'Sum of first n odd natural numbers?', a: 'n² (e.g., 1 + 3 + 5 = 3² = 9)' },
+    { subj: 'Science', q: 'SI unit of Pressure and its formula?', a: 'Pascal (Pa) = Force / Area (N/m²)' },
+    { subj: 'Hindi Grammar', q: 'विशेषण की तीन अवस्थाएँ कौन-सी हैं?', a: 'मूलावस्था, उत्तरावस्था, और उत्तमावस्था' },
+    { subj: 'English', q: 'Difference between "Must" and "Have to"?', a: '"Must" shows internal obligation; "Have to" shows external rule.' }
+  ]));
+  let cardIdx = 0;
+  function renderCard() {
+    const c = flashcards[cardIdx % flashcards.length];
+    document.getElementById('flipCard').classList.remove('flipped');
+    document.getElementById('cardSubjBadge').textContent = c.subj;
+    document.getElementById('cardFront').textContent = c.q;
+    document.getElementById('cardBack').textContent = c.a;
+  }
+  function flipCard() {
+    haptic(12);
+    document.getElementById('flipCard').classList.toggle('flipped');
+  }
+  function nextCard() {
+    haptic(15);
+    cardIdx = (cardIdx + 1) % flashcards.length;
+    renderCard();
+  }
+  function addFlashcard() {
+    const q = document.getElementById('newCardQ').value.trim();
+    const a = document.getElementById('newCardA').value.trim();
+    const subj = document.getElementById('subjSelect').selectedOptions[0].text;
+    if (!q || !a) return;
+    flashcards.unshift({ subj, q, a });
+    localStorage.setItem('pro_cards', JSON.stringify(flashcards));
+    document.getElementById('newCardQ').value = '';
+    document.getElementById('newCardA').value = '';
+    cardIdx = 0;
+    renderCard();
+    notifyIsland('Flashcard Saved', subj);
+  }
+
+  // Gemini Multi-Subject Solver
+  function setApiKeyPrompt() {
+    const current = localStorage.getItem('acc_gemini_key') || '';
+    const key = prompt('Paste your Gemini API key (AIza...):', current);
+    if (key && key.trim()) {
+      localStorage.setItem('acc_gemini_key', key.trim());
+      document.getElementById('apiBadge').textContent = 'Key Active';
+      notifyIsland('Gemini Connected', 'Pro Ready');
+    }
+  }
+  async function askProTutor() {
+    const key = (localStorage.getItem('acc_gemini_key') || '').trim();
+    if (!key) return setApiKeyPrompt();
+    const subj = document.getElementById('aiSubj').value;
+    const q = document.getElementById('aiInput').value.trim();
+    if (!q) return;
+    const out = document.getElementById('aiOutput');
+    const btn = document.getElementById('aiAskBtn');
+    btn.disabled = true;
+    btn.textContent = 'Thinking...';
+    out.style.display = 'block';
+    out.textContent = 'Contacting Gemini...';
+    notifyIsland('Gemini Solving...', subj);
+
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: `You are an expert student tutor for ${subj}. Give clear, structured explanations and exam tips.` }] },
+          contents: [{ role: 'user', parts: [{ text: q }] }]
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || 'API Error');
+      out.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response.';
+      notifyIsland('Solution Ready', subj);
+    } catch (err) {
+      out.textContent = 'Error: ' + err.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Solve with Gemini Pro';
+    }
+  }
+
+  // TAB 2: ATHLETE RINGS & VEGETARIAN DIET
+  const ringSpecs = [
+    { name: 'Push-ups', goal: 50, circ: 477.5 },
+    { name: 'Abs', goal: 60, circ: 377.0 },
+    { name: 'Leg Raises', goal: 40, circ: 276.5 },
+    { name: 'Basketball', goal: 45, circ: 175.9 }
+  ];
+  let workout = JSON.parse(localStorage.getItem('pro_workout') || '{"vals":[0,0,0,0],"shots":0,"streak":1}');
+
+  function renderWorkout() {
+    workout.vals.forEach((v, i) => {
+      const pct = Math.min(1, v / ringSpecs[i].goal);
+      const offset = ringSpecs[i].circ * (1 - pct);
+      document.getElementById('ring' + i).style.strokeDashoffset = offset;
+      document.getElementById('wVal' + i).textContent = `${v} / ${ringSpecs[i].goal}${i === 3 ? 'm' : ''}`;
+    });
+    document.getElementById('shotCount').textContent = workout.shots;
+    document.getElementById('streakBadge').textContent = `🔥 ${workout.streak} Day Streak`;
+    localStorage.setItem('pro_workout', JSON.stringify(workout));
+  }
+  function addWorkout(idx, step) {
+    haptic(20);
+    workout.vals[idx] += step;
+    renderWorkout();
+    notifyIsland(`+${step} ${ringSpecs[idx].name}`, `${workout.vals[idx]}/${ringSpecs[idx].goal}`);
+  }
+  function logShotStreak() {
+    haptic(25);
+    workout.shots += 10;
+    renderWorkout();
+    notifyIsland('Basketball Shots', `${workout.shots} Made 🏀`);
+  }
+  function resetDailyWorkout() {
+    haptic();
+    workout.vals = [0, 0, 0, 0];
+    workout.shots = 0;
+    renderWorkout();
+  }
+
+  const defaultMeals = [
+    { time: 'Morning', label: 'Sprouts (Breakfast)', done: false },
+    { time: '10:30 AM', label: '2 Chapatis (School Lunch)', done: false },
+    { time: '1:45 PM', label: '2 Chapatis with Chaas', done: false },
+    { time: 'Evening', label: 'Sprouts (Evening Snack)', done: false },
+    { time: 'Dinner', label: '2 Chapatis with Less Butter', done: false }
+  ];
+  let dietState = JSON.parse(localStorage.getItem('pro_diet') || JSON.stringify({ meals: defaultMeals, water: 0 }));
+
+  function renderDiet() {
+    const list = document.getElementById('mealList');
+    list.innerHTML = dietState.meals.map((m, i) => `
+      <div class="meal-item ${m.done ? 'checked' : ''}" onclick="toggleMeal(${i})">
+        <div>
+          <strong style="font-size:0.86rem;">${m.label}</strong>
+          <div style="font-size:0.73rem;color:var(--muted);">${m.time}</div>
+        </div>
+        <span style="font-size:1.1rem;">${m.done ? '✅' : '⭕'}</span>
+      </div>
+    `).join('');
+
+    const doneCount = dietState.meals.filter(m => m.done).length;
+    const totalScore = Math.min(100, Math.round(((doneCount / dietState.meals.length) * 70) + ((Math.min(8, dietState.water) / 8) * 30)));
+    document.getElementById('dietPct').textContent = `${totalScore}% Fuel`;
+    document.getElementById('waterTag').textContent = `💧 ${dietState.water} / 8 Glasses`;
+    document.getElementById('waveFill').style.top = `${92 - (totalScore * 0.85)}%`;
+    localStorage.setItem('pro_diet', JSON.stringify(dietState));
+  }
+  function toggleMeal(i) {
+    haptic(18);
+    dietState.meals[i].done = !dietState.meals[i].done;
+    renderDiet();
+    notifyIsland(dietState.meals[i].label, dietState.meals[i].done ? 'Completed' : 'Unchecked');
+  }
+  function addWater(n) {
+    haptic(15);
+    dietState.water = Math.min(12, dietState.water + n);
+    renderDiet();
+    notifyIsland('Hydration Logged', `${dietState.water} Glasses`);
+  }
+  function resetMeals() {
+    dietState.meals.forEach(m => m.done = false);
+    dietState.water = 0;
+    renderDiet();
+  }
+
+  // TAB 3: EXAM TIMERS & SCHEDULE ALARMS
+  let examSecs = 180 * 60;
+  let examInterval = null;
+  let currentTimerName = '3h Full Sample Paper';
+
+  function formatHMS(sec) {
+    const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${h}:${m}:${s}`;
+  }
+  function setExamTimer(mins, label) {
+    haptic();
+    clearInterval(examInterval);
+    examInterval = null;
+    examSecs = mins * 60;
+    currentTimerName = label;
+    document.getElementById('timerLabel').textContent = label;
+    document.getElementById('countdownClock').textContent = formatHMS(examSecs);
+    notifyIsland(label, formatHMS(examSecs));
+  }
+  function startExamTimer() {
+    haptic(20);
+    if (examInterval) return;
+    document.getElementById('timerLabel').textContent = 'Running • ' + currentTimerName;
+    examInterval = setInterval(() => {
+      if (examSecs > 0) {
+        examSecs--;
+        const str = formatHMS(examSecs);
+        document.getElementById('countdownClock').textContent = str;
+        document.getElementById('islandText').textContent = currentTimerName;
+        document.getElementById('islandSub').textContent = str;
+      } else {
+        clearInterval(examInterval);
+        examInterval = null;
+        triggerAlarmModal(currentTimerName + ' Finished!');
+      }
+    }, 1000);
+  }
+  function pauseExamTimer() {
+    haptic();
+    clearInterval(examInterval);
+    examInterval = null;
+    document.getElementById('timerLabel').textContent = 'Paused';
+    notifyIsland('Timer Paused', formatHMS(examSecs));
+  }
+
+  let alarms = JSON.parse(localStorage.getItem('pro_alarms') || JSON.stringify([
+    { time: '10:30', label: 'School Lunch (2 Chapatis)', on: true },
+    { time: '13:45', label: 'After School Meal + Chaas', on: true }
+  ]));
+  let lastTriggeredMinute = '';
+
+  function renderAlarms() {
+    const list = document.getElementById('alarmList');
+    list.innerHTML = alarms.map((a, i) => `
+      <div class="meal-item ${a.on ? 'checked' : ''}">
+        <div onclick="toggleAlarm(${i})" style="flex:1;">
+          <strong style="font-size:1.05rem;">${a.time}</strong>
+          <div style="font-size:0.76rem;color:var(--muted);">${a.label}</div>
+        </div>
+        <button onclick="toggleAlarm(${i})" class="${a.on ? 'green-btn' : 'glass-btn'}" style="padding:6px 12px;margin-right:6px;">${a.on ? 'ON' : 'OFF'}</button>
+        <button onclick="deleteAlarm(${i})" class="pink-btn" style="padding:6px 10px;">✕</button>
+      </div>
+    `).join('');
+    localStorage.setItem('pro_alarms', JSON.stringify(alarms));
+  }
+  function addAlarm() {
+    const time = document.getElementById('alarmTimeInput').value;
+    const label = document.getElementById('alarmNameInput').value.trim() || 'Practice Alarm';
+    if (!time) return;
+    alarms.push({ time, label, on: true });
+    document.getElementById('alarmNameInput').value = '';
+    renderAlarms();
+    notifyIsland('Alarm Set', time);
+  }
+  function toggleAlarm(i) { haptic(); alarms[i].on = !alarms[i].on; renderAlarms(); }
+  function deleteAlarm(i) { alarms.splice(i, 1); renderAlarms(); }
+
+  setInterval(() => {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const cur = `${hh}:${mm}`;
+    document.getElementById('liveNowClock').textContent = cur;
+    if (cur !== lastTriggeredMinute) {
+      alarms.forEach(a => {
+        if (a.on && a.time === cur) {
+          lastTriggeredMinute = cur;
+          triggerAlarmModal(`⏰ ${a.time} — ${a.label}`);
+        }
+      });
+    }
+  }, 1000);
+
+  // TAB 4: STUDENT GOAL & EXAM CALENDAR
+  let viewDate = new Date();
+  let selectedISO = new Date().toISOString().slice(0, 10);
+  let calGoals = JSON.parse(localStorage.getItem('pro_cal_goals') || '{}');
+
+  function renderCalendar() {
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('calMonthTitle').textContent = `${monthNames[month]} ${year}`;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const todayISO = new Date().toISOString().slice(0, 10);
+
+    let cells = '';
+    for (let i = 0; i < firstDay; i++) cells += `<div></div>`;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const items = calGoals[iso] || [];
+      const dot = items.length ? `<span class="cal-dot" style="background:${items[0].color}"></span>` : '';
+      cells += `
+        <div class="cal-day ${iso === todayISO ? 'today' : ''} ${iso === selectedISO ? 'selected' : ''}" onclick="selectCalDate('${iso}')">
+          <span>${d}</span>
+          ${dot}
+        </div>
+      `;
+    }
+    document.getElementById('calDaysGrid').innerHTML = cells;
+    renderDateGoals();
+  }
+
+  function changeMonth(delta) {
+    haptic(12);
+    viewDate.setMonth(viewDate.getMonth() + delta);
+    renderCalendar();
+  }
+  function selectCalDate(iso) {
+    haptic(15);
+    selectedISO = iso;
+    renderCalendar();
+  }
+  function renderDateGoals() {
+    document.getElementById('selectedDateTitle').textContent = `Goals • ${selectedISO}`;
+    const diffDays = Math.round((new Date(selectedISO) - new Date(new Date().toISOString().slice(0, 10))) / 86400000);
+    document.getElementById('daysAwayTag').textContent = diffDays === 0 ? 'Today' : (diffDays > 0 ? `In ${diffDays}d` : `${Math.abs(diffDays)}d ago`);
+
+    const items = calGoals[selectedISO] || [];
+    const list = document.getElementById('dateGoalsList');
+    list.innerHTML = items.length ? items.map((g, i) => `
+      <div class="meal-item ${g.done ? 'checked' : ''}">
+        <div onclick="toggleCalGoal(${i})" style="display:flex;align-items:center;gap:8px;flex:1;">
+          <span style="width:10px;height:10px;border-radius:50%;background:${g.color};"></span>
+          <span style="text-decoration:${g.done ? 'line-through' : 'none'};font-size:0.86rem;">${g.text}</span>
+        </div>
+        <button onclick="deleteCalGoal(${i})" class="pink-btn" style="padding:5px 9px;">✕</button>
+      </div>
+    `).join('') : `<p style="color:var(--muted);font-size:0.82rem;text-align:center;padding:8px;">No exams or goals pinned on this date yet.</p>`;
+  }
+  function addCalendarGoal() {
+    const text = document.getElementById('goalInput').value.trim();
+    const color = document.getElementById('goalType').value;
+    if (!text) return;
+    if (!calGoals[selectedISO]) calGoals[selectedISO] = [];
+    calGoals[selectedISO].push({ text, color, done: false });
+    localStorage.setItem('pro_cal_goals', JSON.stringify(calGoals));
+    document.getElementById('goalInput').value = '';
+    renderCalendar();
+    notifyIsland('Pinned to Calendar', selectedISO);
+  }
+  function toggleCalGoal(i) {
+    haptic();
+    calGoals[selectedISO][i].done = !calGoals[selectedISO][i].done;
+    localStorage.setItem('pro_cal_goals', JSON.stringify(calGoals));
+    renderDateGoals();
+  }
+  function deleteCalGoal(i) {
+    calGoals[selectedISO].splice(i, 1);
+    localStorage.setItem('pro_cal_goals', JSON.stringify(calGoals));
+    renderCalendar();
+  }
+
+  // Init Everything
+  if (localStorage.getItem('acc_gemini_key')) document.getElementById('apiBadge').textContent = 'Key Active';
+  renderSubjects();
+  renderCard();
+  renderWorkout();
+  renderDiet();
+  renderAlarms();
+  renderCalendar();
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+</body>
+</html>
